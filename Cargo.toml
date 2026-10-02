@@ -51,28 +51,40 @@ debug-assertions = true
 rustc-hash = "2.1.0"
 # These crates define the fields, challengers and Merkle trees used by the transcript.
 # For Git dependencies, Cargo.lock records the revisions selected during resolution.
-# Enabling the local path overrides below uses checkout contents instead. Dependency 
-# changes can change the transcript and verifying keys.
-p3-air = { git = "https://github.com/ProjectZKM/Plonky3" }
-p3-field = { git = "https://github.com/ProjectZKM/Plonky3" }
-p3-challenger = { git = "https://github.com/ProjectZKM/Plonky3" }
-p3-commit = { git = "https://github.com/ProjectZKM/Plonky3" }
-p3-dft = { git = "https://github.com/ProjectZKM/Plonky3" }
-p3-matrix = { git = "https://github.com/ProjectZKM/Plonky3" }
-p3-maybe-rayon = { git = "https://github.com/ProjectZKM/Plonky3" }
-p3-util = { git = "https://github.com/ProjectZKM/Plonky3" }
-p3-fri = { git = "https://github.com/ProjectZKM/Plonky3" }
-p3-koala-bear = { git = "https://github.com/ProjectZKM/Plonky3" }
-p3-circle = { git = "https://github.com/ProjectZKM/Plonky3" }
-p3-keccak = { git = "https://github.com/ProjectZKM/Plonky3" }
-p3-keccak-air = { git = "https://github.com/ProjectZKM/Plonky3" }
-p3-merkle-tree = { git = "https://github.com/ProjectZKM/Plonky3" }
-p3-mersenne-31 = { git = "https://github.com/ProjectZKM/Plonky3" }
-p3-monty-31 = { git = "https://github.com/ProjectZKM/Plonky3" }
-p3-poseidon2 = { git = "https://github.com/ProjectZKM/Plonky3" }
-p3-symmetric = { git = "https://github.com/ProjectZKM/Plonky3" }
-p3-bn254-fr = { git = "https://github.com/ProjectZKM/Plonky3", package = "p3-bn254" }
-p3-uni-stark = { git = "https://github.com/ProjectZKM/Plonky3" }
+# The binary WHIR pin adds the binary prover to the same Plonky3 main used by Ziren.
+# Dependency changes can change the transcript and verifying keys.
+p3-air = { git = "https://github.com/ProjectZKM/Plonky3", rev = "bbeebecbe3ca44702bce3dc32a23a9055d2c5b74" }
+p3-field = { git = "https://github.com/ProjectZKM/Plonky3", rev = "bbeebecbe3ca44702bce3dc32a23a9055d2c5b74" }
+p3-challenger = { git = "https://github.com/ProjectZKM/Plonky3", rev = "bbeebecbe3ca44702bce3dc32a23a9055d2c5b74" }
+p3-commit = { git = "https://github.com/ProjectZKM/Plonky3", rev = "bbeebecbe3ca44702bce3dc32a23a9055d2c5b74" }
+p3-dft = { git = "https://github.com/ProjectZKM/Plonky3", rev = "bbeebecbe3ca44702bce3dc32a23a9055d2c5b74" }
+p3-matrix = { git = "https://github.com/ProjectZKM/Plonky3", rev = "bbeebecbe3ca44702bce3dc32a23a9055d2c5b74" }
+p3-maybe-rayon = { git = "https://github.com/ProjectZKM/Plonky3", rev = "bbeebecbe3ca44702bce3dc32a23a9055d2c5b74" }
+p3-util = { git = "https://github.com/ProjectZKM/Plonky3", rev = "bbeebecbe3ca44702bce3dc32a23a9055d2c5b74" }
+p3-fri = { git = "https://github.com/ProjectZKM/Plonky3", rev = "bbeebecbe3ca44702bce3dc32a23a9055d2c5b74" }
+p3-koala-bear = { git = "https://github.com/ProjectZKM/Plonky3", rev = "bbeebecbe3ca44702bce3dc32a23a9055d2c5b74" }
+p3-circle = { git = "https://github.com/ProjectZKM/Plonky3", rev = "bbeebecbe3ca44702bce3dc32a23a9055d2c5b74" }
+p3-keccak = { git = "https://github.com/ProjectZKM/Plonky3", rev = "bbeebecbe3ca44702bce3dc32a23a9055d2c5b74" }
+p3-keccak-air = { git = "https://github.com/ProjectZKM/Plonky3", rev = "bbeebecbe3ca44702bce3dc32a23a9055d2c5b74" }
+p3-merkle-tree = { git = "https://github.com/ProjectZKM/Plonky3", rev = "bbeebecbe3ca44702bce3dc32a23a9055d2c5b74" }
+p3-mersenne-31 = { git = "https://github.com/ProjectZKM/Plonky3", rev = "bbeebecbe3ca44702bce3dc32a23a9055d2c5b74" }
+p3-monty-31 = { git = "https://github.com/ProjectZKM/Plonky3", rev = "bbeebecbe3ca44702bce3dc32a23a9055d2c5b74" }
+p3-poseidon2 = { git = "https://github.com/ProjectZKM/Plonky3", rev = "bbeebecbe3ca44702bce3dc32a23a9055d2c5b74" }
+p3-symmetric = { git = "https://github.com/ProjectZKM/Plonky3", rev = "bbeebecbe3ca44702bce3dc32a23a9055d2c5b74" }
+p3-bn254-fr = { git = "https://github.com/ProjectZKM/Plonky3", rev = "bbeebecbe3ca44702bce3dc32a23a9055d2c5b74", package = "p3-bn254" }
+p3-uni-stark = { git = "https://github.com/ProjectZKM/Plonky3", rev = "bbeebecbe3ca44702bce3dc32a23a9055d2c5b74" }
+p3-binary-field = { git = "https://github.com/ProjectZKM/Plonky3", rev = "bbeebecbe3ca44702bce3dc32a23a9055d2c5b74" }
+p3-binary-pcs = { git = "https://github.com/ProjectZKM/Plonky3", rev = "bbeebecbe3ca44702bce3dc32a23a9055d2c5b74" }
+p3-multi-stark = { git = "https://github.com/ProjectZKM/Plonky3", rev = "bbeebecbe3ca44702bce3dc32a23a9055d2c5b74" }
+p3-sumcheck = { git = "https://github.com/ProjectZKM/Plonky3", rev = "bbeebecbe3ca44702bce3dc32a23a9055d2c5b74" }
+p3-blake3 = { git = "https://github.com/ProjectZKM/Plonky3", rev = "bbeebecbe3ca44702bce3dc32a23a9055d2c5b74" }
+p3-binary-dft = { git = "https://github.com/ProjectZKM/Plonky3", rev = "bbeebecbe3ca44702bce3dc32a23a9055d2c5b74" }
+p3-whir = { git = "https://github.com/ProjectZKM/Plonky3", rev = "bbeebecbe3ca44702bce3dc32a23a9055d2c5b74" }
+p3-multilinear-util = { git = "https://github.com/ProjectZKM/Plonky3", rev = "bbeebecbe3ca44702bce3dc32a23a9055d2c5b74" }
+p3-blake3-air = { git = "https://github.com/ProjectZKM/Plonky3", rev = "bbeebecbe3ca44702bce3dc32a23a9055d2c5b74" }
+p3-bus = { git = "https://github.com/ProjectZKM/Plonky3", rev = "bbeebecbe3ca44702bce3dc32a23a9055d2c5b74" }
+p3-lookup = { git = "https://github.com/ProjectZKM/Plonky3", rev = "bbeebecbe3ca44702bce3dc32a23a9055d2c5b74" }
+p3-examples = { git = "https://github.com/ProjectZKM/Plonky3", rev = "bbeebecbe3ca44702bce3dc32a23a9055d2c5b74" }
 
 itertools = "0.13.0"
 tracing = "0.1.37"
@@ -83,6 +95,7 @@ serde_json = "1.0.132"
 
 rand = "0.8.5"
 sha2 = { version = "0.10.8", default-features = false }
+blake3 = { version = "1.8.5", default-features = false }
 anyhow = "1.0.75"
 
 zkm-recursion-derive = { path = "crates/recursion/derive", default-features = false }

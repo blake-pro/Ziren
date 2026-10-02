@@ -1022,9 +1022,9 @@ dependencies = [
 
 [[package]]
 name = "clap"
-version = "4.6.0"
+version = "4.6.7"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "b193af5b67834b676abd72466a96c1024e6a6ad978a1f484bd90b85c94041351"
+checksum = "aa8876b300ab35ba921adea3dfd70157a46249b33f95c9084ae5709785478946"
 dependencies = [
  "clap_builder",
  "clap_derive",
@@ -1032,9 +1032,9 @@ dependencies = [
 
 [[package]]
 name = "clap_builder"
-version = "4.6.0"
+version = "4.6.7"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "714a53001bf66416adb0e2ef5ac857140e7dc3a0c48fb28b2f10762fc4b5069f"
+checksum = "ec0797fb7aeb1406c84efac526901f7ec3ead2124f946b494e72879d4b54704d"
 dependencies = [
  "anstream",
  "anstyle",
@@ -1044,14 +1044,14 @@ dependencies = [
 
 [[package]]
 name = "clap_derive"
-version = "4.6.0"
+version = "4.6.7"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "1110bd8a634a1ab8cb04345d8d878267d57c3cf1b38d91b71af6686408bbca6a"
+checksum = "f9c751b79415d4e559e3d1fcf128e09e720eb673a06d26cf6f392d37d75b66e0"
 dependencies = [
  "heck",
  "proc-macro2",
  "quote",
- "syn 2.0.117",
+ "syn 3.0.10",
 ]
 
 [[package]]
@@ -3747,11 +3747,11 @@ dependencies = [
 [[package]]
 name = "p3-air"
 version = "0.8.0"
-source = "git+https://github.com/ProjectZKM/Plonky3#5ccd557f5f1a21f5a4c4b0bad83da8729ba2f091"
+source = "git+https://github.com/ProjectZKM/Plonky3?rev=bbeebecbe3ca44702bce3dc32a23a9055d2c5b74#bbeebecbe3ca44702bce3dc32a23a9055d2c5b74"
 dependencies = [
  "hashbrown 0.17.1",
- "p3-field",
- "p3-matrix",
+ "p3-field 0.8.0 (git+https://github.com/ProjectZKM/Plonky3?rev=bbeebecbe3ca44702bce3dc32a23a9055d2c5b74)",
+ "p3-matrix 0.8.0 (git+https://github.com/ProjectZKM/Plonky3?rev=bbeebecbe3ca44702bce3dc32a23a9055d2c5b74)",
  "serde",
  "thiserror 2.0.18",
  "tracing",
@@ -3760,13 +3760,13 @@ dependencies = [
 [[package]]
 name = "p3-bn254"
 version = "0.8.0"
-source = "git+https://github.com/ProjectZKM/Plonky3#5ccd557f5f1a21f5a4c4b0bad83da8729ba2f091"
+source = "git+https://github.com/ProjectZKM/Plonky3?rev=bbeebecbe3ca44702bce3dc32a23a9055d2c5b74#bbeebecbe3ca44702bce3dc32a23a9055d2c5b74"
 dependencies = [
  "num-bigint 0.5.1",
- "p3-field",
- "p3-poseidon2",
- "p3-symmetric",
- "p3-util",
+ "p3-field 0.8.0 (git+https://github.com/ProjectZKM/Plonky3?rev=bbeebecbe3ca44702bce3dc32a23a9055d2c5b74)",
+ "p3-poseidon2 0.8.0 (git+https://github.com/ProjectZKM/Plonky3?rev=bbeebecbe3ca44702bce3dc32a23a9055d2c5b74)",
+ "p3-symmetric 0.8.0 (git+https://github.com/ProjectZKM/Plonky3?rev=bbeebecbe3ca44702bce3dc32a23a9055d2c5b74)",
+ "p3-util 0.8.0 (git+https://github.com/ProjectZKM/Plonky3?rev=bbeebecbe3ca44702bce3dc32a23a9055d2c5b74)",
  "rand 0.10.1",
  "serde",
 ]
@@ -3774,13 +3774,13 @@ dependencies = [
 [[package]]
 name = "p3-challenger"
 version = "0.8.0"
-source = "git+https://github.com/ProjectZKM/Plonky3#5ccd557f5f1a21f5a4c4b0bad83da8729ba2f091"
+source = "git+https://github.com/ProjectZKM/Plonky3?rev=bbeebecbe3ca44702bce3dc32a23a9055d2c5b74#bbeebecbe3ca44702bce3dc32a23a9055d2c5b74"
 dependencies = [
- "p3-field",
+ "p3-field 0.8.0 (git+https://github.com/ProjectZKM/Plonky3?rev=bbeebecbe3ca44702bce3dc32a23a9055d2c5b74)",
  "p3-keccak",
- "p3-maybe-rayon",
- "p3-symmetric",
- "p3-util",
+ "p3-maybe-rayon 0.8.0 (git+https://github.com/ProjectZKM/Plonky3?rev=bbeebecbe3ca44702bce3dc32a23a9055d2c5b74)",
+ "p3-symmetric 0.8.0 (git+https://github.com/ProjectZKM/Plonky3?rev=bbeebecbe3ca44702bce3dc32a23a9055d2c5b74)",
+ "p3-util 0.8.0 (git+https://github.com/ProjectZKM/Plonky3?rev=bbeebecbe3ca44702bce3dc32a23a9055d2c5b74)",
  "thiserror 2.0.18",
  "tracing",
 ]
@@ -3788,16 +3788,30 @@ dependencies = [
 [[package]]
 name = "p3-commit"
 version = "0.8.0"
-source = "git+https://github.com/ProjectZKM/Plonky3#5ccd557f5f1a21f5a4c4b0bad83da8729ba2f091"
+source = "git+https://github.com/ProjectZKM/Plonky3?rev=bbeebecbe3ca44702bce3dc32a23a9055d2c5b74#bbeebecbe3ca44702bce3dc32a23a9055d2c5b74"
 dependencies = [
  "itertools 0.15.0",
- "p3-dft",
- "p3-field",
- "p3-matrix",
- "p3-maybe-rayon",
- "p3-util",
+ "p3-dft 0.8.0 (git+https://github.com/ProjectZKM/Plonky3?rev=bbeebecbe3ca44702bce3dc32a23a9055d2c5b74)",
+ "p3-field 0.8.0 (git+https://github.com/ProjectZKM/Plonky3?rev=bbeebecbe3ca44702bce3dc32a23a9055d2c5b74)",
+ "p3-matrix 0.8.0 (git+https://github.com/ProjectZKM/Plonky3?rev=bbeebecbe3ca44702bce3dc32a23a9055d2c5b74)",
+ "p3-maybe-rayon 0.8.0 (git+https://github.com/ProjectZKM/Plonky3?rev=bbeebecbe3ca44702bce3dc32a23a9055d2c5b74)",
+ "p3-util 0.8.0 (git+https://github.com/ProjectZKM/Plonky3?rev=bbeebecbe3ca44702bce3dc32a23a9055d2c5b74)",
  "serde",
  "thiserror 2.0.18",
+]
+
+[[package]]
+name = "p3-dft"
+version = "0.8.0"
+source = "git+https://github.com/ProjectZKM/Plonky3?rev=bbeebecbe3ca44702bce3dc32a23a9055d2c5b74#bbeebecbe3ca44702bce3dc32a23a9055d2c5b74"
+dependencies = [
+ "itertools 0.15.0",
+ "p3-field 0.8.0 (git+https://github.com/ProjectZKM/Plonky3?rev=bbeebecbe3ca44702bce3dc32a23a9055d2c5b74)",
+ "p3-matrix 0.8.0 (git+https://github.com/ProjectZKM/Plonky3?rev=bbeebecbe3ca44702bce3dc32a23a9055d2c5b74)",
+ "p3-maybe-rayon 0.8.0 (git+https://github.com/ProjectZKM/Plonky3?rev=bbeebecbe3ca44702bce3dc32a23a9055d2c5b74)",
+ "p3-util 0.8.0 (git+https://github.com/ProjectZKM/Plonky3?rev=bbeebecbe3ca44702bce3dc32a23a9055d2c5b74)",
+ "spin 0.12.3",
+ "tracing",
 ]
 
 [[package]]
@@ -3806,11 +3820,26 @@ version = "0.8.0"
 source = "git+https://github.com/ProjectZKM/Plonky3#5ccd557f5f1a21f5a4c4b0bad83da8729ba2f091"
 dependencies = [
  "itertools 0.15.0",
- "p3-field",
- "p3-matrix",
- "p3-maybe-rayon",
- "p3-util",
+ "p3-field 0.8.0 (git+https://github.com/ProjectZKM/Plonky3)",
+ "p3-matrix 0.8.0 (git+https://github.com/ProjectZKM/Plonky3)",
+ "p3-maybe-rayon 0.8.0 (git+https://github.com/ProjectZKM/Plonky3)",
+ "p3-util 0.8.0 (git+https://github.com/ProjectZKM/Plonky3)",
  "spin 0.12.3",
+ "tracing",
+]
+
+[[package]]
+name = "p3-field"
+version = "0.8.0"
+source = "git+https://github.com/ProjectZKM/Plonky3?rev=bbeebecbe3ca44702bce3dc32a23a9055d2c5b74#bbeebecbe3ca44702bce3dc32a23a9055d2c5b74"
+dependencies = [
+ "itertools 0.15.0",
+ "num-bigint 0.5.1",
+ "p3-maybe-rayon 0.8.0 (git+https://github.com/ProjectZKM/Plonky3?rev=bbeebecbe3ca44702bce3dc32a23a9055d2c5b74)",
+ "p3-util 0.8.0 (git+https://github.com/ProjectZKM/Plonky3?rev=bbeebecbe3ca44702bce3dc32a23a9055d2c5b74)",
+ "paste",
+ "rand 0.10.1",
+ "serde",
  "tracing",
 ]
 
@@ -3821,8 +3850,8 @@ source = "git+https://github.com/ProjectZKM/Plonky3#5ccd557f5f1a21f5a4c4b0bad83d
 dependencies = [
  "itertools 0.15.0",
  "num-bigint 0.5.1",
- "p3-maybe-rayon",
- "p3-util",
+ "p3-maybe-rayon 0.8.0 (git+https://github.com/ProjectZKM/Plonky3)",
+ "p3-util 0.8.0 (git+https://github.com/ProjectZKM/Plonky3)",
  "paste",
  "rand 0.10.1",
  "serde",
@@ -3832,17 +3861,17 @@ dependencies = [
 [[package]]
 name = "p3-fri"
 version = "0.8.0"
-source = "git+https://github.com/ProjectZKM/Plonky3#5ccd557f5f1a21f5a4c4b0bad83da8729ba2f091"
+source = "git+https://github.com/ProjectZKM/Plonky3?rev=bbeebecbe3ca44702bce3dc32a23a9055d2c5b74#bbeebecbe3ca44702bce3dc32a23a9055d2c5b74"
 dependencies = [
  "itertools 0.15.0",
  "p3-challenger",
  "p3-commit",
- "p3-dft",
- "p3-field",
- "p3-matrix",
- "p3-maybe-rayon",
+ "p3-dft 0.8.0 (git+https://github.com/ProjectZKM/Plonky3?rev=bbeebecbe3ca44702bce3dc32a23a9055d2c5b74)",
+ "p3-field 0.8.0 (git+https://github.com/ProjectZKM/Plonky3?rev=bbeebecbe3ca44702bce3dc32a23a9055d2c5b74)",
+ "p3-matrix 0.8.0 (git+https://github.com/ProjectZKM/Plonky3?rev=bbeebecbe3ca44702bce3dc32a23a9055d2c5b74)",
+ "p3-maybe-rayon 0.8.0 (git+https://github.com/ProjectZKM/Plonky3?rev=bbeebecbe3ca44702bce3dc32a23a9055d2c5b74)",
  "p3-security",
- "p3-util",
+ "p3-util 0.8.0 (git+https://github.com/ProjectZKM/Plonky3?rev=bbeebecbe3ca44702bce3dc32a23a9055d2c5b74)",
  "rand 0.10.1",
  "serde",
  "spin 0.12.3",
@@ -3853,24 +3882,24 @@ dependencies = [
 [[package]]
 name = "p3-keccak"
 version = "0.8.0"
-source = "git+https://github.com/ProjectZKM/Plonky3#5ccd557f5f1a21f5a4c4b0bad83da8729ba2f091"
+source = "git+https://github.com/ProjectZKM/Plonky3?rev=bbeebecbe3ca44702bce3dc32a23a9055d2c5b74#bbeebecbe3ca44702bce3dc32a23a9055d2c5b74"
 dependencies = [
  "cpufeatures 0.3.0",
- "p3-symmetric",
- "p3-util",
+ "p3-symmetric 0.8.0 (git+https://github.com/ProjectZKM/Plonky3?rev=bbeebecbe3ca44702bce3dc32a23a9055d2c5b74)",
+ "p3-util 0.8.0 (git+https://github.com/ProjectZKM/Plonky3?rev=bbeebecbe3ca44702bce3dc32a23a9055d2c5b74)",
  "tiny-keccak",
 ]
 
 [[package]]
 name = "p3-keccak-air"
 version = "0.8.0"
-source = "git+https://github.com/ProjectZKM/Plonky3#5ccd557f5f1a21f5a4c4b0bad83da8729ba2f091"
+source = "git+https://github.com/ProjectZKM/Plonky3?rev=bbeebecbe3ca44702bce3dc32a23a9055d2c5b74#bbeebecbe3ca44702bce3dc32a23a9055d2c5b74"
 dependencies = [
  "p3-air",
- "p3-field",
- "p3-matrix",
- "p3-maybe-rayon",
- "p3-util",
+ "p3-field 0.8.0 (git+https://github.com/ProjectZKM/Plonky3?rev=bbeebecbe3ca44702bce3dc32a23a9055d2c5b74)",
+ "p3-matrix 0.8.0 (git+https://github.com/ProjectZKM/Plonky3?rev=bbeebecbe3ca44702bce3dc32a23a9055d2c5b74)",
+ "p3-maybe-rayon 0.8.0 (git+https://github.com/ProjectZKM/Plonky3?rev=bbeebecbe3ca44702bce3dc32a23a9055d2c5b74)",
+ "p3-util 0.8.0 (git+https://github.com/ProjectZKM/Plonky3?rev=bbeebecbe3ca44702bce3dc32a23a9055d2c5b74)",
  "rand 0.10.1",
  "tracing",
 ]
@@ -3878,15 +3907,43 @@ dependencies = [
 [[package]]
 name = "p3-koala-bear"
 version = "0.8.0"
+source = "git+https://github.com/ProjectZKM/Plonky3?rev=bbeebecbe3ca44702bce3dc32a23a9055d2c5b74#bbeebecbe3ca44702bce3dc32a23a9055d2c5b74"
+dependencies = [
+ "p3-field 0.8.0 (git+https://github.com/ProjectZKM/Plonky3?rev=bbeebecbe3ca44702bce3dc32a23a9055d2c5b74)",
+ "p3-mds 0.8.0 (git+https://github.com/ProjectZKM/Plonky3?rev=bbeebecbe3ca44702bce3dc32a23a9055d2c5b74)",
+ "p3-monty-31 0.8.0 (git+https://github.com/ProjectZKM/Plonky3?rev=bbeebecbe3ca44702bce3dc32a23a9055d2c5b74)",
+ "p3-poseidon1 0.8.0 (git+https://github.com/ProjectZKM/Plonky3?rev=bbeebecbe3ca44702bce3dc32a23a9055d2c5b74)",
+ "p3-poseidon2 0.8.0 (git+https://github.com/ProjectZKM/Plonky3?rev=bbeebecbe3ca44702bce3dc32a23a9055d2c5b74)",
+ "p3-symmetric 0.8.0 (git+https://github.com/ProjectZKM/Plonky3?rev=bbeebecbe3ca44702bce3dc32a23a9055d2c5b74)",
+ "rand 0.10.1",
+]
+
+[[package]]
+name = "p3-koala-bear"
+version = "0.8.0"
 source = "git+https://github.com/ProjectZKM/Plonky3#5ccd557f5f1a21f5a4c4b0bad83da8729ba2f091"
 dependencies = [
- "p3-field",
- "p3-mds",
- "p3-monty-31",
- "p3-poseidon1",
- "p3-poseidon2",
- "p3-symmetric",
+ "p3-field 0.8.0 (git+https://github.com/ProjectZKM/Plonky3)",
+ "p3-mds 0.8.0 (git+https://github.com/ProjectZKM/Plonky3)",
+ "p3-monty-31 0.8.0 (git+https://github.com/ProjectZKM/Plonky3)",
+ "p3-poseidon1 0.8.0 (git+https://github.com/ProjectZKM/Plonky3)",
+ "p3-poseidon2 0.8.0 (git+https://github.com/ProjectZKM/Plonky3)",
+ "p3-symmetric 0.8.0 (git+https://github.com/ProjectZKM/Plonky3)",
  "rand 0.10.1",
+]
+
+[[package]]
+name = "p3-matrix"
+version = "0.8.0"
+source = "git+https://github.com/ProjectZKM/Plonky3?rev=bbeebecbe3ca44702bce3dc32a23a9055d2c5b74#bbeebecbe3ca44702bce3dc32a23a9055d2c5b74"
+dependencies = [
+ "itertools 0.15.0",
+ "p3-field 0.8.0 (git+https://github.com/ProjectZKM/Plonky3?rev=bbeebecbe3ca44702bce3dc32a23a9055d2c5b74)",
+ "p3-maybe-rayon 0.8.0 (git+https://github.com/ProjectZKM/Plonky3?rev=bbeebecbe3ca44702bce3dc32a23a9055d2c5b74)",
+ "p3-util 0.8.0 (git+https://github.com/ProjectZKM/Plonky3?rev=bbeebecbe3ca44702bce3dc32a23a9055d2c5b74)",
+ "rand 0.10.1",
+ "serde",
+ "tracing",
 ]
 
 [[package]]
@@ -3895,9 +3952,9 @@ version = "0.8.0"
 source = "git+https://github.com/ProjectZKM/Plonky3#5ccd557f5f1a21f5a4c4b0bad83da8729ba2f091"
 dependencies = [
  "itertools 0.15.0",
- "p3-field",
- "p3-maybe-rayon",
- "p3-util",
+ "p3-field 0.8.0 (git+https://github.com/ProjectZKM/Plonky3)",
+ "p3-maybe-rayon 0.8.0 (git+https://github.com/ProjectZKM/Plonky3)",
+ "p3-util 0.8.0 (git+https://github.com/ProjectZKM/Plonky3)",
  "rand 0.10.1",
  "serde",
  "tracing",
@@ -3906,9 +3963,26 @@ dependencies = [
 [[package]]
 name = "p3-maybe-rayon"
 version = "0.8.0"
-source = "git+https://github.com/ProjectZKM/Plonky3#5ccd557f5f1a21f5a4c4b0bad83da8729ba2f091"
+source = "git+https://github.com/ProjectZKM/Plonky3?rev=bbeebecbe3ca44702bce3dc32a23a9055d2c5b74#bbeebecbe3ca44702bce3dc32a23a9055d2c5b74"
 dependencies = [
  "rayon",
+]
+
+[[package]]
+name = "p3-maybe-rayon"
+version = "0.8.0"
+source = "git+https://github.com/ProjectZKM/Plonky3#5ccd557f5f1a21f5a4c4b0bad83da8729ba2f091"
+
+[[package]]
+name = "p3-mds"
+version = "0.8.0"
+source = "git+https://github.com/ProjectZKM/Plonky3?rev=bbeebecbe3ca44702bce3dc32a23a9055d2c5b74#bbeebecbe3ca44702bce3dc32a23a9055d2c5b74"
+dependencies = [
+ "p3-dft 0.8.0 (git+https://github.com/ProjectZKM/Plonky3?rev=bbeebecbe3ca44702bce3dc32a23a9055d2c5b74)",
+ "p3-field 0.8.0 (git+https://github.com/ProjectZKM/Plonky3?rev=bbeebecbe3ca44702bce3dc32a23a9055d2c5b74)",
+ "p3-symmetric 0.8.0 (git+https://github.com/ProjectZKM/Plonky3?rev=bbeebecbe3ca44702bce3dc32a23a9055d2c5b74)",
+ "p3-util 0.8.0 (git+https://github.com/ProjectZKM/Plonky3?rev=bbeebecbe3ca44702bce3dc32a23a9055d2c5b74)",
+ "rand 0.10.1",
 ]
 
 [[package]]
@@ -3916,25 +3990,25 @@ name = "p3-mds"
 version = "0.8.0"
 source = "git+https://github.com/ProjectZKM/Plonky3#5ccd557f5f1a21f5a4c4b0bad83da8729ba2f091"
 dependencies = [
- "p3-dft",
- "p3-field",
- "p3-symmetric",
- "p3-util",
+ "p3-dft 0.8.0 (git+https://github.com/ProjectZKM/Plonky3)",
+ "p3-field 0.8.0 (git+https://github.com/ProjectZKM/Plonky3)",
+ "p3-symmetric 0.8.0 (git+https://github.com/ProjectZKM/Plonky3)",
+ "p3-util 0.8.0 (git+https://github.com/ProjectZKM/Plonky3)",
  "rand 0.10.1",
 ]
 
 [[package]]
 name = "p3-merkle-tree"
 version = "0.8.0"
-source = "git+https://github.com/ProjectZKM/Plonky3#5ccd557f5f1a21f5a4c4b0bad83da8729ba2f091"
+source = "git+https://github.com/ProjectZKM/Plonky3?rev=bbeebecbe3ca44702bce3dc32a23a9055d2c5b74#bbeebecbe3ca44702bce3dc32a23a9055d2c5b74"
 dependencies = [
  "itertools 0.15.0",
  "p3-commit",
- "p3-field",
- "p3-matrix",
- "p3-maybe-rayon",
- "p3-symmetric",
- "p3-util",
+ "p3-field 0.8.0 (git+https://github.com/ProjectZKM/Plonky3?rev=bbeebecbe3ca44702bce3dc32a23a9055d2c5b74)",
+ "p3-matrix 0.8.0 (git+https://github.com/ProjectZKM/Plonky3?rev=bbeebecbe3ca44702bce3dc32a23a9055d2c5b74)",
+ "p3-maybe-rayon 0.8.0 (git+https://github.com/ProjectZKM/Plonky3?rev=bbeebecbe3ca44702bce3dc32a23a9055d2c5b74)",
+ "p3-symmetric 0.8.0 (git+https://github.com/ProjectZKM/Plonky3?rev=bbeebecbe3ca44702bce3dc32a23a9055d2c5b74)",
+ "p3-util 0.8.0 (git+https://github.com/ProjectZKM/Plonky3?rev=bbeebecbe3ca44702bce3dc32a23a9055d2c5b74)",
  "rand 0.10.1",
  "serde",
  "spin 0.12.3",
@@ -3945,19 +4019,41 @@ dependencies = [
 [[package]]
 name = "p3-monty-31"
 version = "0.8.0"
+source = "git+https://github.com/ProjectZKM/Plonky3?rev=bbeebecbe3ca44702bce3dc32a23a9055d2c5b74#bbeebecbe3ca44702bce3dc32a23a9055d2c5b74"
+dependencies = [
+ "itertools 0.15.0",
+ "num-bigint 0.5.1",
+ "p3-dft 0.8.0 (git+https://github.com/ProjectZKM/Plonky3?rev=bbeebecbe3ca44702bce3dc32a23a9055d2c5b74)",
+ "p3-field 0.8.0 (git+https://github.com/ProjectZKM/Plonky3?rev=bbeebecbe3ca44702bce3dc32a23a9055d2c5b74)",
+ "p3-matrix 0.8.0 (git+https://github.com/ProjectZKM/Plonky3?rev=bbeebecbe3ca44702bce3dc32a23a9055d2c5b74)",
+ "p3-maybe-rayon 0.8.0 (git+https://github.com/ProjectZKM/Plonky3?rev=bbeebecbe3ca44702bce3dc32a23a9055d2c5b74)",
+ "p3-mds 0.8.0 (git+https://github.com/ProjectZKM/Plonky3?rev=bbeebecbe3ca44702bce3dc32a23a9055d2c5b74)",
+ "p3-poseidon1 0.8.0 (git+https://github.com/ProjectZKM/Plonky3?rev=bbeebecbe3ca44702bce3dc32a23a9055d2c5b74)",
+ "p3-poseidon2 0.8.0 (git+https://github.com/ProjectZKM/Plonky3?rev=bbeebecbe3ca44702bce3dc32a23a9055d2c5b74)",
+ "p3-symmetric 0.8.0 (git+https://github.com/ProjectZKM/Plonky3?rev=bbeebecbe3ca44702bce3dc32a23a9055d2c5b74)",
+ "p3-util 0.8.0 (git+https://github.com/ProjectZKM/Plonky3?rev=bbeebecbe3ca44702bce3dc32a23a9055d2c5b74)",
+ "rand 0.10.1",
+ "serde",
+ "spin 0.12.3",
+ "tracing",
+]
+
+[[package]]
+name = "p3-monty-31"
+version = "0.8.0"
 source = "git+https://github.com/ProjectZKM/Plonky3#5ccd557f5f1a21f5a4c4b0bad83da8729ba2f091"
 dependencies = [
  "itertools 0.15.0",
  "num-bigint 0.5.1",
- "p3-dft",
- "p3-field",
- "p3-matrix",
- "p3-maybe-rayon",
- "p3-mds",
- "p3-poseidon1",
- "p3-poseidon2",
- "p3-symmetric",
- "p3-util",
+ "p3-dft 0.8.0 (git+https://github.com/ProjectZKM/Plonky3)",
+ "p3-field 0.8.0 (git+https://github.com/ProjectZKM/Plonky3)",
+ "p3-matrix 0.8.0 (git+https://github.com/ProjectZKM/Plonky3)",
+ "p3-maybe-rayon 0.8.0 (git+https://github.com/ProjectZKM/Plonky3)",
+ "p3-mds 0.8.0 (git+https://github.com/ProjectZKM/Plonky3)",
+ "p3-poseidon1 0.8.0 (git+https://github.com/ProjectZKM/Plonky3)",
+ "p3-poseidon2 0.8.0 (git+https://github.com/ProjectZKM/Plonky3)",
+ "p3-symmetric 0.8.0 (git+https://github.com/ProjectZKM/Plonky3)",
+ "p3-util 0.8.0 (git+https://github.com/ProjectZKM/Plonky3)",
  "rand 0.10.1",
  "serde",
  "spin 0.12.3",
@@ -3967,12 +4063,36 @@ dependencies = [
 [[package]]
 name = "p3-poseidon1"
 version = "0.8.0"
+source = "git+https://github.com/ProjectZKM/Plonky3?rev=bbeebecbe3ca44702bce3dc32a23a9055d2c5b74#bbeebecbe3ca44702bce3dc32a23a9055d2c5b74"
+dependencies = [
+ "p3-field 0.8.0 (git+https://github.com/ProjectZKM/Plonky3?rev=bbeebecbe3ca44702bce3dc32a23a9055d2c5b74)",
+ "p3-mds 0.8.0 (git+https://github.com/ProjectZKM/Plonky3?rev=bbeebecbe3ca44702bce3dc32a23a9055d2c5b74)",
+ "p3-symmetric 0.8.0 (git+https://github.com/ProjectZKM/Plonky3?rev=bbeebecbe3ca44702bce3dc32a23a9055d2c5b74)",
+ "rand 0.10.1",
+]
+
+[[package]]
+name = "p3-poseidon1"
+version = "0.8.0"
 source = "git+https://github.com/ProjectZKM/Plonky3#5ccd557f5f1a21f5a4c4b0bad83da8729ba2f091"
 dependencies = [
- "p3-field",
- "p3-mds",
- "p3-symmetric",
+ "p3-field 0.8.0 (git+https://github.com/ProjectZKM/Plonky3)",
+ "p3-mds 0.8.0 (git+https://github.com/ProjectZKM/Plonky3)",
+ "p3-symmetric 0.8.0 (git+https://github.com/ProjectZKM/Plonky3)",
  "rand 0.10.1",
+]
+
+[[package]]
+name = "p3-poseidon2"
+version = "0.8.0"
+source = "git+https://github.com/ProjectZKM/Plonky3?rev=bbeebecbe3ca44702bce3dc32a23a9055d2c5b74#bbeebecbe3ca44702bce3dc32a23a9055d2c5b74"
+dependencies = [
+ "p3-field 0.8.0 (git+https://github.com/ProjectZKM/Plonky3?rev=bbeebecbe3ca44702bce3dc32a23a9055d2c5b74)",
+ "p3-mds 0.8.0 (git+https://github.com/ProjectZKM/Plonky3?rev=bbeebecbe3ca44702bce3dc32a23a9055d2c5b74)",
+ "p3-symmetric 0.8.0 (git+https://github.com/ProjectZKM/Plonky3?rev=bbeebecbe3ca44702bce3dc32a23a9055d2c5b74)",
+ "p3-util 0.8.0 (git+https://github.com/ProjectZKM/Plonky3?rev=bbeebecbe3ca44702bce3dc32a23a9055d2c5b74)",
+ "rand 0.10.1",
+ "thiserror 2.0.18",
 ]
 
 [[package]]
@@ -3980,10 +4100,10 @@ name = "p3-poseidon2"
 version = "0.8.0"
 source = "git+https://github.com/ProjectZKM/Plonky3#5ccd557f5f1a21f5a4c4b0bad83da8729ba2f091"
 dependencies = [
- "p3-field",
- "p3-mds",
- "p3-symmetric",
- "p3-util",
+ "p3-field 0.8.0 (git+https://github.com/ProjectZKM/Plonky3)",
+ "p3-mds 0.8.0 (git+https://github.com/ProjectZKM/Plonky3)",
+ "p3-symmetric 0.8.0 (git+https://github.com/ProjectZKM/Plonky3)",
+ "p3-util 0.8.0 (git+https://github.com/ProjectZKM/Plonky3)",
  "rand 0.10.1",
  "thiserror 2.0.18",
 ]
@@ -3991,12 +4111,24 @@ dependencies = [
 [[package]]
 name = "p3-security"
 version = "0.8.0"
-source = "git+https://github.com/ProjectZKM/Plonky3#5ccd557f5f1a21f5a4c4b0bad83da8729ba2f091"
+source = "git+https://github.com/ProjectZKM/Plonky3?rev=bbeebecbe3ca44702bce3dc32a23a9055d2c5b74#bbeebecbe3ca44702bce3dc32a23a9055d2c5b74"
 dependencies = [
  "libm",
  "p3-air",
  "p3-commit",
- "p3-field",
+ "p3-field 0.8.0 (git+https://github.com/ProjectZKM/Plonky3?rev=bbeebecbe3ca44702bce3dc32a23a9055d2c5b74)",
+ "serde",
+ "thiserror 2.0.18",
+]
+
+[[package]]
+name = "p3-symmetric"
+version = "0.8.0"
+source = "git+https://github.com/ProjectZKM/Plonky3?rev=bbeebecbe3ca44702bce3dc32a23a9055d2c5b74#bbeebecbe3ca44702bce3dc32a23a9055d2c5b74"
+dependencies = [
+ "itertools 0.15.0",
+ "p3-field 0.8.0 (git+https://github.com/ProjectZKM/Plonky3?rev=bbeebecbe3ca44702bce3dc32a23a9055d2c5b74)",
+ "p3-util 0.8.0 (git+https://github.com/ProjectZKM/Plonky3?rev=bbeebecbe3ca44702bce3dc32a23a9055d2c5b74)",
  "serde",
  "thiserror 2.0.18",
 ]
@@ -4007,8 +4139,8 @@ version = "0.8.0"
 source = "git+https://github.com/ProjectZKM/Plonky3#5ccd557f5f1a21f5a4c4b0bad83da8729ba2f091"
 dependencies = [
  "itertools 0.15.0",
- "p3-field",
- "p3-util",
+ "p3-field 0.8.0 (git+https://github.com/ProjectZKM/Plonky3)",
+ "p3-util 0.8.0 (git+https://github.com/ProjectZKM/Plonky3)",
  "serde",
  "thiserror 2.0.18",
 ]
@@ -4016,17 +4148,17 @@ dependencies = [
 [[package]]
 name = "p3-uni-stark"
 version = "0.8.0"
-source = "git+https://github.com/ProjectZKM/Plonky3#5ccd557f5f1a21f5a4c4b0bad83da8729ba2f091"
+source = "git+https://github.com/ProjectZKM/Plonky3?rev=bbeebecbe3ca44702bce3dc32a23a9055d2c5b74#bbeebecbe3ca44702bce3dc32a23a9055d2c5b74"
 dependencies = [
  "itertools 0.15.0",
  "p3-air",
  "p3-challenger",
  "p3-commit",
- "p3-field",
- "p3-matrix",
- "p3-maybe-rayon",
+ "p3-field 0.8.0 (git+https://github.com/ProjectZKM/Plonky3?rev=bbeebecbe3ca44702bce3dc32a23a9055d2c5b74)",
+ "p3-matrix 0.8.0 (git+https://github.com/ProjectZKM/Plonky3?rev=bbeebecbe3ca44702bce3dc32a23a9055d2c5b74)",
+ "p3-maybe-rayon 0.8.0 (git+https://github.com/ProjectZKM/Plonky3?rev=bbeebecbe3ca44702bce3dc32a23a9055d2c5b74)",
  "p3-security",
- "p3-util",
+ "p3-util 0.8.0 (git+https://github.com/ProjectZKM/Plonky3?rev=bbeebecbe3ca44702bce3dc32a23a9055d2c5b74)",
  "serde",
  "thiserror 2.0.18",
  "tracing",
@@ -4035,9 +4167,18 @@ dependencies = [
 [[package]]
 name = "p3-util"
 version = "0.8.0"
+source = "git+https://github.com/ProjectZKM/Plonky3?rev=bbeebecbe3ca44702bce3dc32a23a9055d2c5b74#bbeebecbe3ca44702bce3dc32a23a9055d2c5b74"
+dependencies = [
+ "p3-maybe-rayon 0.8.0 (git+https://github.com/ProjectZKM/Plonky3?rev=bbeebecbe3ca44702bce3dc32a23a9055d2c5b74)",
+ "serde",
+]
+
+[[package]]
+name = "p3-util"
+version = "0.8.0"
 source = "git+https://github.com/ProjectZKM/Plonky3#5ccd557f5f1a21f5a4c4b0bad83da8729ba2f091"
 dependencies = [
- "p3-maybe-rayon",
+ "p3-maybe-rayon 0.8.0 (git+https://github.com/ProjectZKM/Plonky3)",
  "serde",
 ]
 
@@ -5410,9 +5551,9 @@ dependencies = [
 
 [[package]]
 name = "serde_json"
-version = "1.0.149"
+version = "1.0.154"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "83fc039473c5595ace860d8c4fafa220ff474b3fc6bfdb4293327f1a37e94d86"
+checksum = "e7e9cc8b1b85264074fbcc02a88680c4096b1e47df8f739dceb03bf482f04bd6"
 dependencies = [
  "itoa",
  "memchr",
@@ -5814,6 +5955,17 @@ name = "syn"
 version = "2.0.117"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "e665b8803e7b1d2a727f4023456bbbbe74da67099c585258af0ad9c5013b9b99"
+dependencies = [
+ "proc-macro2",
+ "quote",
+ "unicode-ident",
+]
+
+[[package]]
+name = "syn"
+version = "3.0.10"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "4ae9ccbea3a7b0b09443036490c8f34a8b1b760fd345e5c0dae0aac718faea79"
 dependencies = [
  "proc-macro2",
  "quote",
@@ -7362,10 +7514,10 @@ dependencies = [
  "nohash-hasher",
  "num",
  "num_enum",
- "p3-field",
- "p3-koala-bear",
- "p3-maybe-rayon",
- "p3-symmetric",
+ "p3-field 0.8.0 (git+https://github.com/ProjectZKM/Plonky3?rev=bbeebecbe3ca44702bce3dc32a23a9055d2c5b74)",
+ "p3-koala-bear 0.8.0 (git+https://github.com/ProjectZKM/Plonky3?rev=bbeebecbe3ca44702bce3dc32a23a9055d2c5b74)",
+ "p3-maybe-rayon 0.8.0 (git+https://github.com/ProjectZKM/Plonky3?rev=bbeebecbe3ca44702bce3dc32a23a9055d2c5b74)",
+ "p3-symmetric 0.8.0 (git+https://github.com/ProjectZKM/Plonky3?rev=bbeebecbe3ca44702bce3dc32a23a9055d2c5b74)",
  "rustc-hash 2.1.2",
  "serde",
  "serde_json",
@@ -7413,14 +7565,14 @@ dependencies = [
  "p3-air",
  "p3-challenger",
  "p3-commit",
- "p3-field",
+ "p3-field 0.8.0 (git+https://github.com/ProjectZKM/Plonky3?rev=bbeebecbe3ca44702bce3dc32a23a9055d2c5b74)",
  "p3-keccak-air",
- "p3-koala-bear",
- "p3-matrix",
- "p3-maybe-rayon",
- "p3-poseidon2",
+ "p3-koala-bear 0.8.0 (git+https://github.com/ProjectZKM/Plonky3?rev=bbeebecbe3ca44702bce3dc32a23a9055d2c5b74)",
+ "p3-matrix 0.8.0 (git+https://github.com/ProjectZKM/Plonky3?rev=bbeebecbe3ca44702bce3dc32a23a9055d2c5b74)",
+ "p3-maybe-rayon 0.8.0 (git+https://github.com/ProjectZKM/Plonky3?rev=bbeebecbe3ca44702bce3dc32a23a9055d2c5b74)",
+ "p3-poseidon2 0.8.0 (git+https://github.com/ProjectZKM/Plonky3?rev=bbeebecbe3ca44702bce3dc32a23a9055d2c5b74)",
  "p3-uni-stark",
- "p3-util",
+ "p3-util 0.8.0 (git+https://github.com/ProjectZKM/Plonky3?rev=bbeebecbe3ca44702bce3dc32a23a9055d2c5b74)",
  "rayon",
  "rayon-scan",
  "serde",
@@ -7473,7 +7625,7 @@ dependencies = [
  "k256",
  "num",
  "p256",
- "p3-field",
+ "p3-field 0.8.0 (git+https://github.com/ProjectZKM/Plonky3?rev=bbeebecbe3ca44702bce3dc32a23a9055d2c5b74)",
  "serde",
  "snowbridge-amcl",
  "thiserror 1.0.69",
@@ -7530,17 +7682,17 @@ dependencies = [
  "p3-air",
  "p3-challenger",
  "p3-commit",
- "p3-dft",
- "p3-field",
+ "p3-dft 0.8.0 (git+https://github.com/ProjectZKM/Plonky3?rev=bbeebecbe3ca44702bce3dc32a23a9055d2c5b74)",
+ "p3-field 0.8.0 (git+https://github.com/ProjectZKM/Plonky3?rev=bbeebecbe3ca44702bce3dc32a23a9055d2c5b74)",
  "p3-fri",
- "p3-koala-bear",
- "p3-matrix",
- "p3-maybe-rayon",
+ "p3-koala-bear 0.8.0 (git+https://github.com/ProjectZKM/Plonky3?rev=bbeebecbe3ca44702bce3dc32a23a9055d2c5b74)",
+ "p3-matrix 0.8.0 (git+https://github.com/ProjectZKM/Plonky3?rev=bbeebecbe3ca44702bce3dc32a23a9055d2c5b74)",
+ "p3-maybe-rayon 0.8.0 (git+https://github.com/ProjectZKM/Plonky3?rev=bbeebecbe3ca44702bce3dc32a23a9055d2c5b74)",
  "p3-merkle-tree",
- "p3-poseidon2",
- "p3-symmetric",
+ "p3-poseidon2 0.8.0 (git+https://github.com/ProjectZKM/Plonky3?rev=bbeebecbe3ca44702bce3dc32a23a9055d2c5b74)",
+ "p3-symmetric 0.8.0 (git+https://github.com/ProjectZKM/Plonky3?rev=bbeebecbe3ca44702bce3dc32a23a9055d2c5b74)",
  "p3-uni-stark",
- "p3-util",
+ "p3-util 0.8.0 (git+https://github.com/ProjectZKM/Plonky3?rev=bbeebecbe3ca44702bce3dc32a23a9055d2c5b74)",
  "rayon",
  "rayon-scan",
  "rmp-serde",
@@ -7559,7 +7711,7 @@ name = "zkm-poly"
 version = "2.1.0"
 dependencies = [
  "itertools 0.13.0",
- "p3-field",
+ "p3-field 0.8.0 (git+https://github.com/ProjectZKM/Plonky3?rev=bbeebecbe3ca44702bce3dc32a23a9055d2c5b74)",
 ]
 
 [[package]]
@@ -7572,11 +7724,11 @@ dependencies = [
  "hex",
  "lazy_static",
  "num-bigint 0.5.1",
- "p3-field",
- "p3-koala-bear",
- "p3-monty-31",
- "p3-poseidon2",
- "p3-symmetric",
+ "p3-field 0.8.0 (git+https://github.com/ProjectZKM/Plonky3)",
+ "p3-koala-bear 0.8.0 (git+https://github.com/ProjectZKM/Plonky3)",
+ "p3-monty-31 0.8.0 (git+https://github.com/ProjectZKM/Plonky3)",
+ "p3-poseidon2 0.8.0 (git+https://github.com/ProjectZKM/Plonky3)",
+ "p3-symmetric 0.8.0 (git+https://github.com/ProjectZKM/Plonky3)",
  "serde",
  "sha2 0.10.8",
  "tracing",
@@ -7591,11 +7743,11 @@ dependencies = [
  "hex",
  "lazy_static",
  "num-bigint 0.5.1",
- "p3-field",
- "p3-koala-bear",
- "p3-monty-31",
- "p3-poseidon2",
- "p3-symmetric",
+ "p3-field 0.8.0 (git+https://github.com/ProjectZKM/Plonky3?rev=bbeebecbe3ca44702bce3dc32a23a9055d2c5b74)",
+ "p3-koala-bear 0.8.0 (git+https://github.com/ProjectZKM/Plonky3?rev=bbeebecbe3ca44702bce3dc32a23a9055d2c5b74)",
+ "p3-monty-31 0.8.0 (git+https://github.com/ProjectZKM/Plonky3?rev=bbeebecbe3ca44702bce3dc32a23a9055d2c5b74)",
+ "p3-poseidon2 0.8.0 (git+https://github.com/ProjectZKM/Plonky3?rev=bbeebecbe3ca44702bce3dc32a23a9055d2c5b74)",
+ "p3-symmetric 0.8.0 (git+https://github.com/ProjectZKM/Plonky3?rev=bbeebecbe3ca44702bce3dc32a23a9055d2c5b74)",
  "serde",
  "sha2 0.10.8",
  "tracing",
@@ -7617,12 +7769,12 @@ dependencies = [
  "p3-bn254",
  "p3-challenger",
  "p3-commit",
- "p3-field",
- "p3-koala-bear",
- "p3-matrix",
- "p3-symmetric",
+ "p3-field 0.8.0 (git+https://github.com/ProjectZKM/Plonky3?rev=bbeebecbe3ca44702bce3dc32a23a9055d2c5b74)",
+ "p3-koala-bear 0.8.0 (git+https://github.com/ProjectZKM/Plonky3?rev=bbeebecbe3ca44702bce3dc32a23a9055d2c5b74)",
+ "p3-matrix 0.8.0 (git+https://github.com/ProjectZKM/Plonky3?rev=bbeebecbe3ca44702bce3dc32a23a9055d2c5b74)",
+ "p3-symmetric 0.8.0 (git+https://github.com/ProjectZKM/Plonky3?rev=bbeebecbe3ca44702bce3dc32a23a9055d2c5b74)",
  "p3-uni-stark",
- "p3-util",
+ "p3-util 0.8.0 (git+https://github.com/ProjectZKM/Plonky3?rev=bbeebecbe3ca44702bce3dc32a23a9055d2c5b74)",
  "rayon",
  "serde",
  "serde_json",
@@ -7649,13 +7801,13 @@ dependencies = [
  "p3-bn254",
  "p3-challenger",
  "p3-commit",
- "p3-dft",
- "p3-field",
+ "p3-dft 0.8.0 (git+https://github.com/ProjectZKM/Plonky3?rev=bbeebecbe3ca44702bce3dc32a23a9055d2c5b74)",
+ "p3-field 0.8.0 (git+https://github.com/ProjectZKM/Plonky3?rev=bbeebecbe3ca44702bce3dc32a23a9055d2c5b74)",
  "p3-fri",
- "p3-koala-bear",
- "p3-matrix",
- "p3-symmetric",
- "p3-util",
+ "p3-koala-bear 0.8.0 (git+https://github.com/ProjectZKM/Plonky3?rev=bbeebecbe3ca44702bce3dc32a23a9055d2c5b74)",
+ "p3-matrix 0.8.0 (git+https://github.com/ProjectZKM/Plonky3?rev=bbeebecbe3ca44702bce3dc32a23a9055d2c5b74)",
+ "p3-symmetric 0.8.0 (git+https://github.com/ProjectZKM/Plonky3?rev=bbeebecbe3ca44702bce3dc32a23a9055d2c5b74)",
+ "p3-util 0.8.0 (git+https://github.com/ProjectZKM/Plonky3?rev=bbeebecbe3ca44702bce3dc32a23a9055d2c5b74)",
  "rayon",
  "serde",
  "tracing",
@@ -7675,9 +7827,9 @@ dependencies = [
  "backtrace",
  "itertools 0.13.0",
  "p3-bn254",
- "p3-field",
- "p3-koala-bear",
- "p3-symmetric",
+ "p3-field 0.8.0 (git+https://github.com/ProjectZKM/Plonky3?rev=bbeebecbe3ca44702bce3dc32a23a9055d2c5b74)",
+ "p3-koala-bear 0.8.0 (git+https://github.com/ProjectZKM/Plonky3?rev=bbeebecbe3ca44702bce3dc32a23a9055d2c5b74)",
+ "p3-symmetric 0.8.0 (git+https://github.com/ProjectZKM/Plonky3?rev=bbeebecbe3ca44702bce3dc32a23a9055d2c5b74)",
  "serde",
  "tracing",
  "vec_map",
@@ -7701,17 +7853,17 @@ dependencies = [
  "p3-bn254",
  "p3-challenger",
  "p3-commit",
- "p3-dft",
- "p3-field",
+ "p3-dft 0.8.0 (git+https://github.com/ProjectZKM/Plonky3?rev=bbeebecbe3ca44702bce3dc32a23a9055d2c5b74)",
+ "p3-field 0.8.0 (git+https://github.com/ProjectZKM/Plonky3?rev=bbeebecbe3ca44702bce3dc32a23a9055d2c5b74)",
  "p3-fri",
- "p3-koala-bear",
- "p3-matrix",
- "p3-maybe-rayon",
+ "p3-koala-bear 0.8.0 (git+https://github.com/ProjectZKM/Plonky3?rev=bbeebecbe3ca44702bce3dc32a23a9055d2c5b74)",
+ "p3-matrix 0.8.0 (git+https://github.com/ProjectZKM/Plonky3?rev=bbeebecbe3ca44702bce3dc32a23a9055d2c5b74)",
+ "p3-maybe-rayon 0.8.0 (git+https://github.com/ProjectZKM/Plonky3?rev=bbeebecbe3ca44702bce3dc32a23a9055d2c5b74)",
  "p3-merkle-tree",
- "p3-monty-31",
- "p3-poseidon2",
- "p3-symmetric",
- "p3-util",
+ "p3-monty-31 0.8.0 (git+https://github.com/ProjectZKM/Plonky3?rev=bbeebecbe3ca44702bce3dc32a23a9055d2c5b74)",
+ "p3-poseidon2 0.8.0 (git+https://github.com/ProjectZKM/Plonky3?rev=bbeebecbe3ca44702bce3dc32a23a9055d2c5b74)",
+ "p3-symmetric 0.8.0 (git+https://github.com/ProjectZKM/Plonky3?rev=bbeebecbe3ca44702bce3dc32a23a9055d2c5b74)",
+ "p3-util 0.8.0 (git+https://github.com/ProjectZKM/Plonky3?rev=bbeebecbe3ca44702bce3dc32a23a9055d2c5b74)",
  "rand 0.8.6",
  "serde",
  "sha2 0.10.8",
@@ -7745,9 +7897,9 @@ dependencies = [
  "hex",
  "log",
  "num-bigint 0.5.1",
- "p3-field",
- "p3-koala-bear",
- "p3-symmetric",
+ "p3-field 0.8.0 (git+https://github.com/ProjectZKM/Plonky3?rev=bbeebecbe3ca44702bce3dc32a23a9055d2c5b74)",
+ "p3-koala-bear 0.8.0 (git+https://github.com/ProjectZKM/Plonky3?rev=bbeebecbe3ca44702bce3dc32a23a9055d2c5b74)",
+ "p3-symmetric 0.8.0 (git+https://github.com/ProjectZKM/Plonky3?rev=bbeebecbe3ca44702bce3dc32a23a9055d2c5b74)",
  "serde",
  "serde_json",
  "sha2 0.10.8",
@@ -7774,9 +7926,9 @@ dependencies = [
  "itertools 0.13.0",
  "log",
  "num-bigint 0.5.1",
- "p3-field",
+ "p3-field 0.8.0 (git+https://github.com/ProjectZKM/Plonky3?rev=bbeebecbe3ca44702bce3dc32a23a9055d2c5b74)",
  "p3-fri",
- "p3-koala-bear",
+ "p3-koala-bear 0.8.0 (git+https://github.com/ProjectZKM/Plonky3?rev=bbeebecbe3ca44702bce3dc32a23a9055d2c5b74)",
  "prost 0.12.6",
  "reqwest 0.11.27",
  "serde",
@@ -7814,10 +7966,10 @@ dependencies = [
  "once_cell",
  "p3-bn254",
  "p3-commit",
- "p3-field",
- "p3-koala-bear",
- "p3-symmetric",
- "p3-util",
+ "p3-field 0.8.0 (git+https://github.com/ProjectZKM/Plonky3?rev=bbeebecbe3ca44702bce3dc32a23a9055d2c5b74)",
+ "p3-koala-bear 0.8.0 (git+https://github.com/ProjectZKM/Plonky3?rev=bbeebecbe3ca44702bce3dc32a23a9055d2c5b74)",
+ "p3-symmetric 0.8.0 (git+https://github.com/ProjectZKM/Plonky3?rev=bbeebecbe3ca44702bce3dc32a23a9055d2c5b74)",
+ "p3-util 0.8.0 (git+https://github.com/ProjectZKM/Plonky3?rev=bbeebecbe3ca44702bce3dc32a23a9055d2c5b74)",
  "rayon",
  "serde",
  "sha2 0.10.8",
@@ -7843,8 +7995,8 @@ dependencies = [
  "getrandom 0.2.17",
  "lazy_static",
  "libm",
- "p3-field",
- "p3-koala-bear",
+ "p3-field 0.8.0 (git+https://github.com/ProjectZKM/Plonky3?rev=bbeebecbe3ca44702bce3dc32a23a9055d2c5b74)",
+ "p3-koala-bear 0.8.0 (git+https://github.com/ProjectZKM/Plonky3?rev=bbeebecbe3ca44702bce3dc32a23a9055d2c5b74)",
  "rand 0.8.6",
  "serde",
  "sha2 0.10.8",
