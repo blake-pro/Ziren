@@ -70,9 +70,8 @@ pub struct BinarySchedule {
     pub term_security_bits: usize,
     /// The composed security the whole proof must reach.
     pub security_bits: usize,
-    /// Ceilings on queries, proof bytes and grinding; the grinding cap is
-    /// what the prover's time is made of, a round's grind being `2^bits`
-    /// hashes on one thread.
+    /// Ceilings on queries, proof bytes and grinding. The Johnson schedule
+    /// can grind close to thirty bits, or `2^bits` candidates in parallel.
     pub budget: BinaryWhirBudget,
 }
 
@@ -83,7 +82,7 @@ impl Default for BinarySchedule {
             folding: 4,
             term_security_bits: 108,
             security_bits: 100,
-            budget: BinaryWhirBudget { max_grinding_bits: 20, ..BinaryWhirBudget::PRODUCTION },
+            budget: BinaryWhirBudget { max_grinding_bits: 30, ..BinaryWhirBudget::PRODUCTION },
         }
     }
 }
