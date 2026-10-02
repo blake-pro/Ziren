@@ -442,6 +442,15 @@ dependencies = [
 ]
 
 [[package]]
+name = "atomic-polyfill"
+version = "1.0.3"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "8cf2bce30dfe09ef0bfaef228b9d414faaf7e563035494d7fe092dba54b300f4"
+dependencies = [
+ "critical-section",
+]
+
+[[package]]
 name = "atomic-waker"
 version = "1.1.2"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -922,6 +931,15 @@ name = "clap_lex"
 version = "1.1.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "c8d4a3bb8b1e0c1050499d1815f5ab16d04f0959b233085fb31653fbfc9d98f9"
+
+[[package]]
+name = "cobs"
+version = "0.3.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "0fa961b519f0b462e3a3b4a34b64d119eeaca1d59af726fe450bbba07a9fc0a1"
+dependencies = [
+ "thiserror 2.0.18",
+]
 
 [[package]]
 name = "colorchoice"
@@ -1409,6 +1427,18 @@ dependencies = [
 ]
 
 [[package]]
+name = "embedded-io"
+version = "0.4.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "ef1a6892d9eef45c8fa6b9e0086428a2cca8491aca8f787c534a3d6d0bcb3ced"
+
+[[package]]
+name = "embedded-io"
+version = "0.6.1"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "edd0f118536f44f5ccd48bcb8b111bdc3de888b58c74639dfb034a357d0f206d"
+
+[[package]]
 name = "encode_unicode"
 version = "1.0.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -1879,6 +1909,15 @@ dependencies = [
 ]
 
 [[package]]
+name = "hash32"
+version = "0.2.1"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "b0c35f58762feb77d74ebe43bdbc3210f09be9fe6742234d573bacc26ed92b67"
+dependencies = [
+ "byteorder",
+]
+
+[[package]]
 name = "hashbrown"
 version = "0.12.3"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -1914,6 +1953,20 @@ dependencies = [
  "allocator-api2",
  "equivalent",
  "foldhash 0.2.0",
+]
+
+[[package]]
+name = "heapless"
+version = "0.7.17"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "cdc6457c0eb62c71aac4bc17216026d8410337c4126773b9c5daba343f17964f"
+dependencies = [
+ "atomic-polyfill",
+ "hash32",
+ "rustc_version",
+ "serde",
+ "spin 0.9.8",
+ "stable_deref_trait",
 ]
 
 [[package]]
@@ -2986,6 +3039,105 @@ dependencies = [
 ]
 
 [[package]]
+name = "p3-binary-dft"
+version = "0.8.0"
+source = "git+https://github.com/ProjectZKM/Plonky3?rev=bbeebecbe3ca44702bce3dc32a23a9055d2c5b74#bbeebecbe3ca44702bce3dc32a23a9055d2c5b74"
+dependencies = [
+ "p3-binary-field",
+ "p3-commit",
+ "p3-field",
+ "p3-matrix",
+ "p3-maybe-rayon",
+ "p3-util",
+]
+
+[[package]]
+name = "p3-binary-field"
+version = "0.8.0"
+source = "git+https://github.com/ProjectZKM/Plonky3?rev=bbeebecbe3ca44702bce3dc32a23a9055d2c5b74#bbeebecbe3ca44702bce3dc32a23a9055d2c5b74"
+dependencies = [
+ "blake3",
+ "num-bigint 0.5.1",
+ "p3-blake3",
+ "p3-challenger",
+ "p3-field",
+ "p3-maybe-rayon",
+ "p3-symmetric",
+ "p3-util",
+ "rand 0.10.1",
+ "serde",
+ "tracing",
+]
+
+[[package]]
+name = "p3-binary-pcs"
+version = "0.8.0"
+source = "git+https://github.com/ProjectZKM/Plonky3?rev=bbeebecbe3ca44702bce3dc32a23a9055d2c5b74#bbeebecbe3ca44702bce3dc32a23a9055d2c5b74"
+dependencies = [
+ "p3-air",
+ "p3-binary-dft",
+ "p3-binary-field",
+ "p3-challenger",
+ "p3-commit",
+ "p3-field",
+ "p3-keccak",
+ "p3-matrix",
+ "p3-maybe-rayon",
+ "p3-merkle-tree",
+ "p3-multilinear-util",
+ "p3-security",
+ "p3-sumcheck",
+ "p3-symmetric",
+ "p3-util",
+ "p3-whir",
+ "postcard",
+ "rand 0.10.1",
+ "serde",
+ "thiserror 2.0.18",
+ "tiny-keccak",
+ "tracing",
+]
+
+[[package]]
+name = "p3-blake2s-air"
+version = "0.8.0"
+source = "git+https://github.com/ProjectZKM/Plonky3?rev=bbeebecbe3ca44702bce3dc32a23a9055d2c5b74#bbeebecbe3ca44702bce3dc32a23a9055d2c5b74"
+dependencies = [
+ "itertools 0.15.0",
+ "p3-air",
+ "p3-field",
+ "p3-matrix",
+ "p3-maybe-rayon",
+ "rand 0.10.1",
+ "tracing",
+]
+
+[[package]]
+name = "p3-blake3"
+version = "0.8.0"
+source = "git+https://github.com/ProjectZKM/Plonky3?rev=bbeebecbe3ca44702bce3dc32a23a9055d2c5b74#bbeebecbe3ca44702bce3dc32a23a9055d2c5b74"
+dependencies = [
+ "blake3",
+ "cpufeatures 0.3.0",
+ "p3-symmetric",
+ "p3-util",
+]
+
+[[package]]
+name = "p3-blake3-air"
+version = "0.8.0"
+source = "git+https://github.com/ProjectZKM/Plonky3?rev=bbeebecbe3ca44702bce3dc32a23a9055d2c5b74#bbeebecbe3ca44702bce3dc32a23a9055d2c5b74"
+dependencies = [
+ "itertools 0.15.0",
+ "p3-air",
+ "p3-field",
+ "p3-matrix",
+ "p3-maybe-rayon",
+ "rand 0.10.1",
+ "tracing",
+]
+
+[[package]]
 name = "p3-bn254"
 version = "0.8.0"
 source = "git+https://github.com/ProjectZKM/Plonky3?rev=bbeebecbe3ca44702bce3dc32a23a9055d2c5b74#bbeebecbe3ca44702bce3dc32a23a9055d2c5b74"
@@ -2997,6 +3149,27 @@ dependencies = [
  "p3-util",
  "rand 0.10.1",
  "serde",
+]
+
+[[package]]
+name = "p3-bus"
+version = "0.8.0"
+source = "git+https://github.com/ProjectZKM/Plonky3?rev=bbeebecbe3ca44702bce3dc32a23a9055d2c5b74#bbeebecbe3ca44702bce3dc32a23a9055d2c5b74"
+dependencies = [
+ "hashbrown 0.17.1",
+ "num-bigint 0.5.1",
+ "p3-air",
+ "p3-challenger",
+ "p3-field",
+ "p3-gkr",
+ "p3-lookup",
+ "p3-multilinear-util",
+ "p3-security",
+ "p3-sumcheck",
+ "p3-util",
+ "serde",
+ "thiserror 2.0.18",
+ "tracing",
 ]
 
 [[package]]
@@ -3062,6 +3235,53 @@ dependencies = [
 ]
 
 [[package]]
+name = "p3-examples"
+version = "0.8.0"
+source = "git+https://github.com/ProjectZKM/Plonky3?rev=bbeebecbe3ca44702bce3dc32a23a9055d2c5b74#bbeebecbe3ca44702bce3dc32a23a9055d2c5b74"
+dependencies = [
+ "clap",
+ "p3-air",
+ "p3-binary-dft",
+ "p3-binary-field",
+ "p3-binary-pcs",
+ "p3-blake2s-air",
+ "p3-blake3",
+ "p3-blake3-air",
+ "p3-bus",
+ "p3-challenger",
+ "p3-circle",
+ "p3-commit",
+ "p3-dft",
+ "p3-field",
+ "p3-fri",
+ "p3-keccak",
+ "p3-keccak-air",
+ "p3-lookup",
+ "p3-matrix",
+ "p3-maybe-rayon",
+ "p3-merkle-tree",
+ "p3-mersenne-31",
+ "p3-monty-31",
+ "p3-multi-stark",
+ "p3-poseidon1-air",
+ "p3-poseidon2",
+ "p3-poseidon2-air",
+ "p3-sha256-air",
+ "p3-stir",
+ "p3-sumcheck",
+ "p3-symmetric",
+ "p3-uni-stark",
+ "p3-util",
+ "postcard",
+ "rand 0.10.1",
+ "serde",
+ "serde_json",
+ "thiserror 2.0.18",
+ "tikv-jemallocator",
+ "tracing",
+]
+
+[[package]]
 name = "p3-field"
 version = "0.8.0"
 source = "git+https://github.com/ProjectZKM/Plonky3?rev=bbeebecbe3ca44702bce3dc32a23a9055d2c5b74#bbeebecbe3ca44702bce3dc32a23a9055d2c5b74"
@@ -3095,6 +3315,21 @@ dependencies = [
  "spin 0.12.3",
  "thiserror 2.0.18",
  "tracing",
+]
+
+[[package]]
+name = "p3-gkr"
+version = "0.8.0"
+source = "git+https://github.com/ProjectZKM/Plonky3?rev=bbeebecbe3ca44702bce3dc32a23a9055d2c5b74#bbeebecbe3ca44702bce3dc32a23a9055d2c5b74"
+dependencies = [
+ "p3-challenger",
+ "p3-field",
+ "p3-maybe-rayon",
+ "p3-multilinear-util",
+ "p3-security",
+ "p3-sumcheck",
+ "serde",
+ "thiserror 2.0.18",
 ]
 
 [[package]]
@@ -3134,6 +3369,23 @@ dependencies = [
  "p3-poseidon2",
  "p3-symmetric",
  "rand 0.10.1",
+]
+
+[[package]]
+name = "p3-lookup"
+version = "0.8.0"
+source = "git+https://github.com/ProjectZKM/Plonky3?rev=bbeebecbe3ca44702bce3dc32a23a9055d2c5b74#bbeebecbe3ca44702bce3dc32a23a9055d2c5b74"
+dependencies = [
+ "hashbrown 0.17.1",
+ "itertools 0.15.0",
+ "num-bigint 0.5.1",
+ "p3-air",
+ "p3-field",
+ "p3-matrix",
+ "p3-maybe-rayon",
+ "serde",
+ "thiserror 2.0.18",
+ "tracing",
 ]
 
 [[package]]
@@ -3231,6 +3483,46 @@ dependencies = [
 ]
 
 [[package]]
+name = "p3-multi-stark"
+version = "0.8.0"
+source = "git+https://github.com/ProjectZKM/Plonky3?rev=bbeebecbe3ca44702bce3dc32a23a9055d2c5b74#bbeebecbe3ca44702bce3dc32a23a9055d2c5b74"
+dependencies = [
+ "hashbrown 0.17.1",
+ "itertools 0.15.0",
+ "p3-air",
+ "p3-bus",
+ "p3-challenger",
+ "p3-commit",
+ "p3-field",
+ "p3-lookup",
+ "p3-matrix",
+ "p3-maybe-rayon",
+ "p3-multilinear-util",
+ "p3-security",
+ "p3-sumcheck",
+ "p3-symmetric",
+ "p3-util",
+ "postcard",
+ "serde",
+ "thiserror 2.0.18",
+ "tracing",
+]
+
+[[package]]
+name = "p3-multilinear-util"
+version = "0.8.0"
+source = "git+https://github.com/ProjectZKM/Plonky3?rev=bbeebecbe3ca44702bce3dc32a23a9055d2c5b74#bbeebecbe3ca44702bce3dc32a23a9055d2c5b74"
+dependencies = [
+ "itertools 0.15.0",
+ "p3-field",
+ "p3-matrix",
+ "p3-maybe-rayon",
+ "p3-util",
+ "rand 0.10.1",
+ "serde",
+]
+
+[[package]]
 name = "p3-poseidon1"
 version = "0.8.0"
 source = "git+https://github.com/ProjectZKM/Plonky3?rev=bbeebecbe3ca44702bce3dc32a23a9055d2c5b74#bbeebecbe3ca44702bce3dc32a23a9055d2c5b74"
@@ -3239,6 +3531,21 @@ dependencies = [
  "p3-mds",
  "p3-symmetric",
  "rand 0.10.1",
+]
+
+[[package]]
+name = "p3-poseidon1-air"
+version = "0.8.0"
+source = "git+https://github.com/ProjectZKM/Plonky3?rev=bbeebecbe3ca44702bce3dc32a23a9055d2c5b74#bbeebecbe3ca44702bce3dc32a23a9055d2c5b74"
+dependencies = [
+ "p3-air",
+ "p3-field",
+ "p3-matrix",
+ "p3-maybe-rayon",
+ "p3-mds",
+ "p3-poseidon1",
+ "rand 0.10.1",
+ "tracing",
 ]
 
 [[package]]
@@ -3255,6 +3562,21 @@ dependencies = [
 ]
 
 [[package]]
+name = "p3-poseidon2-air"
+version = "0.8.0"
+source = "git+https://github.com/ProjectZKM/Plonky3?rev=bbeebecbe3ca44702bce3dc32a23a9055d2c5b74#bbeebecbe3ca44702bce3dc32a23a9055d2c5b74"
+dependencies = [
+ "p3-air",
+ "p3-field",
+ "p3-matrix",
+ "p3-maybe-rayon",
+ "p3-poseidon2",
+ "rand 0.10.1",
+ "thiserror 2.0.18",
+ "tracing",
+]
+
+[[package]]
 name = "p3-security"
 version = "0.8.0"
 source = "git+https://github.com/ProjectZKM/Plonky3?rev=bbeebecbe3ca44702bce3dc32a23a9055d2c5b74#bbeebecbe3ca44702bce3dc32a23a9055d2c5b74"
@@ -3265,6 +3587,63 @@ dependencies = [
  "p3-field",
  "serde",
  "thiserror 2.0.18",
+]
+
+[[package]]
+name = "p3-sha256-air"
+version = "0.8.0"
+source = "git+https://github.com/ProjectZKM/Plonky3?rev=bbeebecbe3ca44702bce3dc32a23a9055d2c5b74#bbeebecbe3ca44702bce3dc32a23a9055d2c5b74"
+dependencies = [
+ "p3-air",
+ "p3-field",
+ "p3-matrix",
+ "p3-maybe-rayon",
+ "rand 0.10.1",
+ "tracing",
+]
+
+[[package]]
+name = "p3-stir"
+version = "0.8.0"
+source = "git+https://github.com/ProjectZKM/Plonky3?rev=bbeebecbe3ca44702bce3dc32a23a9055d2c5b74#bbeebecbe3ca44702bce3dc32a23a9055d2c5b74"
+dependencies = [
+ "itertools 0.15.0",
+ "libm",
+ "p3-challenger",
+ "p3-commit",
+ "p3-dft",
+ "p3-field",
+ "p3-matrix",
+ "p3-maybe-rayon",
+ "p3-security",
+ "p3-symmetric",
+ "p3-util",
+ "serde",
+ "spin 0.12.3",
+ "thiserror 2.0.18",
+ "tracing",
+]
+
+[[package]]
+name = "p3-sumcheck"
+version = "0.8.0"
+source = "git+https://github.com/ProjectZKM/Plonky3?rev=bbeebecbe3ca44702bce3dc32a23a9055d2c5b74#bbeebecbe3ca44702bce3dc32a23a9055d2c5b74"
+dependencies = [
+ "itertools 0.15.0",
+ "p3-binary-field",
+ "p3-challenger",
+ "p3-commit",
+ "p3-field",
+ "p3-matrix",
+ "p3-maybe-rayon",
+ "p3-multilinear-util",
+ "p3-security",
+ "p3-util",
+ "p3-zk-codes",
+ "rand 0.10.1",
+ "serde",
+ "thiserror 2.0.18",
+ "tracing",
 ]
 
 [[package]]
@@ -3305,6 +3684,45 @@ source = "git+https://github.com/ProjectZKM/Plonky3?rev=bbeebecbe3ca44702bce3dc3
 dependencies = [
  "p3-maybe-rayon",
  "serde",
+]
+
+[[package]]
+name = "p3-whir"
+version = "0.8.0"
+source = "git+https://github.com/ProjectZKM/Plonky3?rev=bbeebecbe3ca44702bce3dc32a23a9055d2c5b74#bbeebecbe3ca44702bce3dc32a23a9055d2c5b74"
+dependencies = [
+ "itertools 0.15.0",
+ "libm",
+ "p3-challenger",
+ "p3-commit",
+ "p3-dft",
+ "p3-field",
+ "p3-matrix",
+ "p3-maybe-rayon",
+ "p3-merkle-tree",
+ "p3-multilinear-util",
+ "p3-security",
+ "p3-sumcheck",
+ "p3-symmetric",
+ "p3-util",
+ "p3-zk-codes",
+ "rand 0.10.1",
+ "serde",
+ "spin 0.12.3",
+ "thiserror 2.0.18",
+ "tracing",
+]
+
+[[package]]
+name = "p3-zk-codes"
+version = "0.8.0"
+source = "git+https://github.com/ProjectZKM/Plonky3?rev=bbeebecbe3ca44702bce3dc32a23a9055d2c5b74#bbeebecbe3ca44702bce3dc32a23a9055d2c5b74"
+dependencies = [
+ "p3-dft",
+ "p3-field",
+ "p3-matrix",
+ "p3-util",
+ "rand 0.10.1",
 ]
 
 [[package]]
@@ -3489,6 +3907,19 @@ name = "portable-atomic"
 version = "1.13.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "c33a9471896f1c69cecef8d20cbe2f7accd12527ce60845ff44c153bb2a21b49"
+
+[[package]]
+name = "postcard"
+version = "1.2.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "5431b3dcfdf6d1985c87d11f267a171c0dec0a8cd544c6727b747d36365f1fca"
+dependencies = [
+ "cobs",
+ "embedded-io 0.4.0",
+ "embedded-io 0.6.1",
+ "heapless",
+ "serde",
+]
 
 [[package]]
 name = "potential_utf"
@@ -4419,6 +4850,9 @@ name = "spin"
 version = "0.9.8"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "6980e8d7511241f8acf4aebddbb1ff938df5eebe98691418c4468d0b72a96a67"
+dependencies = [
+ "lock_api",
+]
 
 [[package]]
 name = "spin"
@@ -4693,6 +5127,26 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "f60246a4944f24f6e018aa17cdeffb7818b76356965d03b07d6a9886e8962185"
 dependencies = [
  "cfg-if",
+]
+
+[[package]]
+name = "tikv-jemalloc-sys"
+version = "0.7.1+5.3.1-0-g81034ce1f1373e37dc865038e1bc8eeecf559ce8"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "1a2825c78386b4ae0314074867860ba9577875de945f05992c38815cbec327f0"
+dependencies = [
+ "cc",
+ "libc",
+]
+
+[[package]]
+name = "tikv-jemallocator"
+version = "0.7.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "249f09e49ab1609436f34c776e84231bead18d6a955f119f939bdc1d847561bd"
+dependencies = [
+ "libc",
+ "tikv-jemalloc-sys",
 ]
 
 [[package]]
@@ -5958,6 +6412,32 @@ dependencies = [
  "sha2",
  "sha3",
  "subtle",
+]
+
+[[package]]
+name = "zkm-binary-stark"
+version = "2.1.0"
+dependencies = [
+ "p3-air",
+ "p3-binary-field",
+ "p3-binary-pcs",
+ "p3-blake3",
+ "p3-blake3-air",
+ "p3-bus",
+ "p3-challenger",
+ "p3-examples",
+ "p3-field",
+ "p3-lookup",
+ "p3-matrix",
+ "p3-maybe-rayon",
+ "p3-merkle-tree",
+ "p3-multi-stark",
+ "p3-sumcheck",
+ "p3-symmetric",
+ "postcard",
+ "serde",
+ "tracing",
+ "zkm-derive",
 ]
 
 [[package]]
