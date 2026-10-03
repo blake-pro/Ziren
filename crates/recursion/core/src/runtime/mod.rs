@@ -649,6 +649,23 @@ where
                     );
                 }
             }
+            Instruction::FeltLimbs(FeltLimbsInstr {
+                addrs: FeltLimbsIo { input, output },
+                mults,
+            }) => {
+                let value = self.mr_us(*input).val[0];
+                let canonical = value.as_canonical_u32();
+                let limbs = [F::from_u32(canonical & 0xFFFF), F::from_u32(canonical >> 16)];
+                for ((limb, addr), mult) in limbs.iter().zip(output).zip(mults) {
+                    self.mw_us(*addr, Block::from(*limb), *mult);
+                }
+                unsafe {
+                    Self::raw_write_ev(
+                        &rec.felt_limbs_events[_offset],
+                        FeltLimbsEvent { input: value, output: limbs },
+                    );
+                }
+            }
             Instruction::Select(SelectInstr {
                 addrs: SelectIo { bit, out1, out2, in1, in2 },
                 mult1,
