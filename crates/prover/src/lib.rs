@@ -11,6 +11,7 @@
 #![allow(clippy::new_without_default)]
 #![allow(clippy::collapsible_else_if)]
 
+mod binary;
 pub mod build;
 pub mod components;
 pub mod compress;
@@ -121,6 +122,9 @@ pub type InnerSC = KoalaBearPoseidon2;
 /// verifies the shrink proof, so this ring fixes the wrap's geometry and the
 /// circuit behind it independently of the core schedule's rate.
 pub type ShrinkSC = KoalaBearPoseidon2Shrink;
+
+/// The Blake3-committed shrink proof the binary verifier consumes.
+pub type ShrinkBlake3SC = zkm_pcs::KoalaBearBlake3;
 
 /// The configuration of the ROOT, the closing compose whose proof is the
 /// published compressed proof: the same field, hash and transcript as
