@@ -724,6 +724,11 @@ mod tests {
         let n: usize =
             std::env::var("ZIREN_BINARY_SCALE").ok().and_then(|v| v.parse().ok()).unwrap_or(1024);
         let program = Arc::new(ext_and_select_program(n));
+        tracing::info!(
+            "binary stage program: {} instructions, {} bytes",
+            program.instruction_count(),
+            bincode::serialized_size(program.as_ref()).expect("the binary program serializes")
+        );
         let record = run(&program);
         let started = std::time::Instant::now();
         let machine = RecursionMachine::new(&program, &BinarySchedule::default()).expect("machine");

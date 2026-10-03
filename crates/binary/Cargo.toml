@@ -34,6 +34,7 @@ zkm-primitives = { workspace = true }
 zkm-recursion-core = { workspace = true }
 
 [dev-dependencies]
+bincode = "1.3.3"
 tracing-subscriber = { workspace = true, features = ["env-filter", "fmt"] }
 p3-blake3-air = { workspace = true }
 zkm-pcs = { workspace = true }

@@ -6418,6 +6418,7 @@ dependencies = [
 name = "zkm-binary-stark"
 version = "2.1.0"
 dependencies = [
+ "bincode",
  "p3-air",
  "p3-binary-field",
  "p3-binary-pcs",
