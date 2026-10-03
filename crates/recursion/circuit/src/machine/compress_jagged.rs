@@ -254,7 +254,7 @@ pub fn verify_compress_jagged<C, SC, A>(
                 commit_root,
                 modified_commitment,
             } => {
-                crate::shard_level_witness::lift_jagged_bundle_generic::<C, SC, _>(
+                crate::shard_level_witness::lift_jagged_bundle_generic::<C, SC, _, _>(
                     builder,
                     host,
                     whir_proof.as_ref().clone(),
@@ -272,7 +272,7 @@ pub fn verify_compress_jagged<C, SC, A>(
                     cps_heights,
                 )
             }
-            LiftedEvalProof::OuterBundle { .. } => {
+            LiftedEvalProof::WhirBundleBlake3 { .. } | LiftedEvalProof::OuterBundle { .. } => {
                 unreachable!("compress path never carries an OUTER (gnark) bundle")
             }
         };
@@ -682,6 +682,7 @@ pub fn verify_compress_jagged<C, SC, A>(
         | super::compress::PublicValuesOutputDigest::ReduceToRoot => {
             crate::machine::root_public_values_digest::<C, SC>(builder, _compress_public_values)
         }
+        super::compress::PublicValuesOutputDigest::Carried => unreachable!("compose computes its digest"),
     };
 
     crate::machine::assert_complete(builder, _compress_public_values, is_complete);

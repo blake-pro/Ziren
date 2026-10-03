@@ -8320,6 +8320,7 @@ dependencies = [
  "hashbrown 0.14.5",
  "itertools 0.13.0",
  "p3-air",
+ "p3-blake3",
  "p3-bn254",
  "p3-challenger",
  "p3-commit",

@@ -731,7 +731,7 @@ where
                 host.packing.offsets.len().saturating_sub(1),
                 host.packing.padding_heights.iter().map(|p| p.len()).sum::<usize>(),
             );
-            let lifted = crate::shard_level_witness::lift_jagged_bundle_generic::<C, SC, _>(
+            let lifted = crate::shard_level_witness::lift_jagged_bundle_generic::<C, SC, _, _>(
                 builder,
                 host,
                 whir_proof.as_ref().clone(),
@@ -750,7 +750,7 @@ where
             );
             (lifted, pack_info)
         }
-        LiftedEvalProof::OuterBundle { .. } => {
+        LiftedEvalProof::WhirBundleBlake3 { .. } | LiftedEvalProof::OuterBundle { .. } => {
             unreachable!("core path never carries an OUTER (gnark) bundle")
         }
     };

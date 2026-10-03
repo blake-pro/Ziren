@@ -235,6 +235,37 @@ where
     program
 }
 
+/// Compile the binary-stage verifier for one Blake3 shrink proof and pin its key.
+pub fn build_binary_program<A>(
+    machine: &StarkMachine<zkm_pcs::KoalaBearBlake3, A>,
+    input: &ZKMWrapWitnessValues<zkm_pcs::KoalaBearBlake3>,
+) -> RecursionProgram<KoalaBear>
+where
+    A: MachineAir<KoalaBear>
+        + for<'b> p3_air::Air<crate::constraint_folder::ShardConstraintFolder<'b, InnerConfig>>,
+{
+    use crate::hash::FieldHasherVariable;
+    use zkm_pcs::KoalaBearBlake3;
+
+    let [(vk, _)] = input.vks_and_proofs.as_slice() else {
+        panic!("the binary stage verifies exactly one shrink proof");
+    };
+    let mut builder = Builder::<InnerConfig>::new(RecursionProgramType::Shrink);
+    let input_var = input.read(&mut builder);
+    let expected = KoalaBearBlake3::const_digest(&mut builder, crate::blake3_circuit::vk_digest(vk));
+    let actual = input_var.vks_and_proofs[0].0.hash(&mut builder);
+    KoalaBearBlake3::assert_digest_eq(&mut builder, actual, expected);
+    verify_wrap_jagged::<InnerConfig, KoalaBearBlake3, A>(
+        &mut builder,
+        input_var,
+        machine,
+        true,
+        machine.max_log_row_count(),
+        crate::machine::compress::PublicValuesOutputDigest::Carried,
+    );
+    AsmCompiler::<InnerConfig>::default().compile(builder.into_operations())
+}
+
 /// Top-level dispatch enum for the recursion stages.  Select a stage
 /// and the dispatch function builds the corresponding program.
 #[derive(Debug, Clone, PartialEq, Eq)]

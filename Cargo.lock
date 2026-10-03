@@ -6791,6 +6791,7 @@ dependencies = [
  "itertools 0.13.0",
  "num-bigint 0.5.1",
  "p3-air",
+ "p3-blake3",
  "p3-bn254",
  "p3-challenger",
  "p3-commit",
