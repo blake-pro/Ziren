@@ -10,6 +10,7 @@ categories = ["cryptography"]
 members = [
     "crates/build",
     "crates/binary",
+    "crates/binary-recursion",
     "crates/cli",
     "crates/core/executor",
     "crates/core/instruction-test-defs",
@@ -104,6 +105,7 @@ zkm-recursion-circuit = { path = "crates/recursion/circuit", default-features = 
 zkm-recursion-gnark-ffi = { path = "crates/recursion/gnark-ffi", default-features = false }
 zkm-recursion-compiler = { path = "crates/recursion/compiler" }
 zkm-binary-stark = { path = "crates/binary" }
+zkm-binary-recursion = { path = "crates/binary-recursion" }
 zkm-recursion-core = { path = "crates/recursion/core" }
 zkm-core-executor = { path = "crates/core/executor", default-features = false }
 zkm-instruction-test-defs = { path = "crates/core/instruction-test-defs" }
