@@ -308,6 +308,7 @@ impl RecursionMachine {
                 | Instruction::Print(_) => continue,
                 Instruction::PrefixSumChecks(_) => "PrefixSumChecks",
                 Instruction::Ext2Felts(_) => "Ext2Felts",
+                Instruction::Blake3Compress(_) => "Blake3Compress",
             };
             return Err(MachineError::Unsupported(unsupported));
         }

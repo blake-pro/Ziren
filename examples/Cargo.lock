@@ -8200,6 +8200,7 @@ dependencies = [
  "num-bigint 0.5.1",
  "num-traits",
  "p3-air",
+ "p3-blake3",
  "p3-challenger",
  "p3-commit",
  "p3-dft 0.8.0 (git+https://github.com/ProjectZKM/Plonky3?rev=bbeebecbe3ca44702bce3dc32a23a9055d2c5b74)",

@@ -316,6 +316,8 @@ pub enum WhirProfile {
     /// The core schedule at the starting rate `2^-2`, for the shrink proof,
     /// whose verifier is the wrap program ([`shrink_whir_config`]).
     Shrink,
+    /// The Blake3 shrink commitment schedule used by binary recursion.
+    Blake3,
     /// The schedule of the wrap proof, whose verifier is the gnark circuit:
     /// the compress schedule's shape, tuned for the circuit's size, with its
     /// own parameters ([`wrap_whir_config`]).
@@ -333,7 +335,7 @@ impl WhirProfile {
     /// commitment in separate proofs then speak of the same table, which a
     /// Johnson-bound first round does not give.
     pub const fn unique_decoding(self) -> bool {
-        matches!(self, Self::Core | Self::Shrink)
+        matches!(self, Self::Core | Self::Shrink | Self::Blake3)
     }
 }
 
@@ -343,6 +345,7 @@ pub fn whir_config_for_profile(profile: WhirProfile, lsh: usize) -> WhirConfig {
         WhirProfile::Core => core_whir_config(lsh),
         WhirProfile::Compress => compress_whir_config(lsh),
         WhirProfile::Shrink => shrink_whir_config(lsh),
+        WhirProfile::Blake3 => core_schedule(lsh, 3),
         WhirProfile::Wrap => wrap_whir_config(lsh),
         #[cfg(feature = "compact-shrink")]
         WhirProfile::CompactShrink => super::compact_params::compact_whir_config(lsh),
