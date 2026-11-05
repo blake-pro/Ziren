@@ -54,7 +54,6 @@ pub use chip::*;
 pub use config::*;
 pub use debug::*;
 pub use folder::*;
-pub use kb31_blake3::KoalaBearBlake3;
 pub use kb31_poseidon2::*;
 pub use lookup::*;
 pub use machine::*;
@@ -69,3 +68,5 @@ pub use traces::Traces;
 pub use types::*;
 pub use verifier::*;
 pub use word::*;
+
+pub use kb31_blake3::KoalaBearBlake3;

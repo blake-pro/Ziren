@@ -11,13 +11,6 @@ pub enum Instruction<F> {
     ExtAlu(ExtAluInstr<F>),
     Mem(MemInstr<F>),
     Poseidon2(Box<Poseidon2Instr<F>>),
-    /// One Blake3 compression over 16-bit limbs; only the binary machine
-    /// has a table for it, so it appears in programs the binary stage
-    /// proves and in no other.
-    Blake3Compress(Box<Blake3CompressInstr<F>>),
-    /// The two 16-bit limbs of an element; only the binary machine has a
-    /// table for it.
-    FeltLimbs(FeltLimbsInstr<F>),
     Select(SelectInstr<F>),
     HintBits(HintBitsInstr<F>),
     Print(PrintInstr<F>),
@@ -34,6 +27,13 @@ pub enum Instruction<F> {
     /// `PrefixSumChecks` chip (compress-machine programs only): one row per
     /// bit, the Lagrange product and the Horner sum chained through memory.
     PrefixSumChecks(Box<PrefixSumChecksInstr<F>>),
+    /// One Blake3 compression over 16-bit limbs; only the binary machine
+    /// has a table for it, so it appears in programs the binary stage
+    /// proves and in no other.
+    Blake3Compress(Box<Blake3CompressInstr<F>>),
+    /// The two 16-bit limbs of an element; only the binary machine has a
+    /// table for it.
+    FeltLimbs(FeltLimbsInstr<F>),
 }
 
 /// The executor walks millions of these per recursion node and the program

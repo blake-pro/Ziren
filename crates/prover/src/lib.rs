@@ -221,6 +221,9 @@ pub struct ZKMProver<C: ZKMProverComponents = DefaultProverComponents> {
     /// The machine used for proving the shrink step.
     pub shrink_prover: C::ShrinkProver,
 
+    /// The CPU prover for Blake3 shrink proofs consumed by the binary stage.
+    pub shrink_blake3_prover: zkm_pcs::CpuProver<ShrinkBlake3SC, ShrinkAir<KoalaBear>>,
+
     /// The machine used for proving the wrapping step.
     pub wrap_prover: C::WrapProver,
 
@@ -357,6 +360,9 @@ impl<C: ZKMProverComponents> ZKMProver<C> {
         let shrink_machine = ShrinkAir::shrink_machine(ShrinkSC::compressed());
         let shrink_prover = C::ShrinkProver::new(shrink_machine);
 
+        let shrink_blake3_machine = ShrinkAir::shrink_machine(ShrinkBlake3SC::default());
+        let shrink_blake3_prover = zkm_pcs::CpuProver::new(shrink_blake3_machine);
+
         let wrap_machine = WrapAir::wrap_machine(OuterSC::default());
         let wrap_prover = C::WrapProver::new(wrap_machine);
 
@@ -409,6 +415,7 @@ impl<C: ZKMProverComponents> ZKMProver<C> {
             core_prover,
             compress_prover,
             shrink_prover,
+            shrink_blake3_prover,
             wrap_prover,
             root_prover,
             recursion_vk_root: root,

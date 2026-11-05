@@ -39,4 +39,3 @@ p3-examples = { workspace = true }
 p3-koala-bear = { workspace = true }
 zkm-pcs = { workspace = true }
 blake3 = { workspace = true, features = ["std"] }
-

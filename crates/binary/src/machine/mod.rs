@@ -484,7 +484,7 @@ mod tests {
 
     use zkm_recursion_core::air::{RecursionPublicValues, RECURSIVE_PROOF_NUM_PV_ELTS};
 
-    use p3_field::extension::BinomialExtensionField;
+    use p3_field::extension::QuinticTrinomialExtensionField;
     use p3_field::BasedVectorSpace;
     use p3_field::PrimeCharacteristicRing;
     use p3_field::PrimeField32;
@@ -498,7 +498,8 @@ mod tests {
 
     type EF = <KoalaBearPoseidon2 as StarkGenericConfig>::Challenge;
     const _: () = assert!(
-        core::mem::size_of::<EF>() == core::mem::size_of::<BinomialExtensionField<KoalaBear, 4>>()
+        core::mem::size_of::<EF>()
+            == core::mem::size_of::<QuinticTrinomialExtensionField<KoalaBear>>()
     );
 
     /// Deterministic elements below `p`.
@@ -712,16 +713,17 @@ mod tests {
     /// `n` groups of the four extension operations and a select on each
     /// value of the bit, each result checked against the expected constant.
     fn ext_and_select_program(n: usize) -> RecursionProgram<KoalaBear> {
-        let values = elements(8 * n);
+        const COEFFICIENTS: usize = zkm_recursion_core::runtime::D;
+        let values = elements(2 * COEFFICIENTS * n);
         let mut addr = 0u32;
         let instructions = (0..n)
             .flat_map(|i| {
                 let coefficients = |offset: usize| -> EF {
-                    EF::from_basis_coefficients_fn(|k| values[8 * i + offset + k])
+                    EF::from_basis_coefficients_fn(|k| values[2 * COEFFICIENTS * i + offset + k])
                 };
                 let quotient = coefficients(0);
                 let in2 = {
-                    let in2 = coefficients(4);
+                    let in2 = coefficients(COEFFICIENTS);
                     if in2.is_zero() {
                         EF::ONE
                     } else {
@@ -730,7 +732,7 @@ mod tests {
                 };
                 let in1 = in2 * quotient;
                 let bit = KoalaBear::from_bool(i % 2 == 1);
-                let (f1, f2) = (values[8 * i], values[8 * i + 1]);
+                let (f1, f2) = (values[2 * COEFFICIENTS * i], values[2 * COEFFICIENTS * i + 1]);
                 let (o1, o2) = if i % 2 == 1 { (f2, f1) } else { (f1, f2) };
                 let a: Vec<u32> = (0..13).map(|x| x + addr).collect();
                 addr += 13;
@@ -895,11 +897,6 @@ mod tests {
         let n: usize =
             std::env::var("ZIREN_BINARY_SCALE").ok().and_then(|v| v.parse().ok()).unwrap_or(1024);
         let program = Arc::new(ext_and_select_program(n));
-        tracing::info!(
-            "binary stage program: {} instructions, {} bytes",
-            program.instruction_count(),
-            bincode::serialized_size(program.as_ref()).expect("the binary program serializes")
-        );
         let record = run(&program);
         let started = std::time::Instant::now();
         let machine = RecursionMachine::new(&program, &BinarySchedule::default()).expect("machine");

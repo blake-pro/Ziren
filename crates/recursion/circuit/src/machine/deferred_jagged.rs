@@ -293,7 +293,7 @@ pub fn verify_deferred_jagged<C, SC, A>(
                 (lifted, pack_info)
             }
             LiftedEvalProof::WhirBundleBlake3 { .. } | LiftedEvalProof::OuterBundle { .. } => {
-                unreachable!("deferred path never carries an OUTER (gnark) bundle")
+                unreachable!("deferred requires a Poseidon2 inner WHIR bundle")
             }
         };
         let chip_height_bits =

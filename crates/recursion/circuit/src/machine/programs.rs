@@ -252,7 +252,8 @@ where
     };
     let mut builder = Builder::<InnerConfig>::new(RecursionProgramType::Shrink);
     let input_var = input.read(&mut builder);
-    let expected = KoalaBearBlake3::const_digest(&mut builder, crate::blake3_circuit::vk_digest(vk));
+    let expected =
+        KoalaBearBlake3::const_digest(&mut builder, crate::blake3_circuit::vk_digest(vk));
     let actual = input_var.vks_and_proofs[0].0.hash(&mut builder);
     KoalaBearBlake3::assert_digest_eq(&mut builder, actual, expected);
     verify_wrap_jagged::<InnerConfig, KoalaBearBlake3, A>(

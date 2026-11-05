@@ -751,7 +751,7 @@ where
             (lifted, pack_info)
         }
         LiftedEvalProof::WhirBundleBlake3 { .. } | LiftedEvalProof::OuterBundle { .. } => {
-            unreachable!("core path never carries an OUTER (gnark) bundle")
+            unreachable!("core requires a Poseidon2 inner WHIR bundle")
         }
     };
     let chip_height_bits = crate::shard_proof_variable_lift::chip_height_bits_from_opened_degrees::<

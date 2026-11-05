@@ -13,8 +13,8 @@ categories = { workspace = true }
 p3-air = { workspace = true }
 p3-uni-stark = { workspace = true }
 p3-matrix = { workspace = true }
-zkm-recursion-compiler = { workspace = true }
 zkm-binary-stark = { workspace = true }
+zkm-recursion-compiler = { workspace = true }
 zkm-recursion-core = { workspace = true }
 zkm-recursion-circuit = { workspace = true }
 zkm-recursion-gnark-ffi = { workspace = true }
@@ -45,6 +45,11 @@ rayon = "1.10.0"
 eyre = "0.6.12"
 
 [dev-dependencies]
+zkm-binary-recursion = { workspace = true }
+p3-binary-field = { workspace = true }
+p3-examples = { workspace = true }
+p3-multi-stark = { workspace = true }
+postcard = { version = "1.1", features = ["alloc"] }
 test-artifacts = { workspace = true }
 serial_test = "3.1.1"
 

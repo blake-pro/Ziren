@@ -273,7 +273,7 @@ pub fn verify_compress_jagged<C, SC, A>(
                 )
             }
             LiftedEvalProof::WhirBundleBlake3 { .. } | LiftedEvalProof::OuterBundle { .. } => {
-                unreachable!("compress path never carries an OUTER (gnark) bundle")
+                unreachable!("compress requires a Poseidon2 inner WHIR bundle")
             }
         };
 
@@ -682,7 +682,9 @@ pub fn verify_compress_jagged<C, SC, A>(
         | super::compress::PublicValuesOutputDigest::ReduceToRoot => {
             crate::machine::root_public_values_digest::<C, SC>(builder, _compress_public_values)
         }
-        super::compress::PublicValuesOutputDigest::Carried => unreachable!("compose computes its digest"),
+        super::compress::PublicValuesOutputDigest::Carried => {
+            unreachable!("compose computes its digest")
+        }
     };
 
     crate::machine::assert_complete(builder, _compress_public_values, is_complete);

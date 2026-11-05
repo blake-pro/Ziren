@@ -1,16 +1,14 @@
 //! Prove and verify the Blake3 shrink proof and its binary verifier.
 
-use zkm_binary_stark::{machine::{public_values::PublicValuesAir, RecursionMachine}, BinarySchedule};
-use zkm_pcs::{CpuProver, MachineProof, MachineVerificationError, WhirRing};
+use zkm_binary_stark::{
+    machine::{public_values::PublicValuesAir, RecursionMachine},
+    BinarySchedule,
+};
+use zkm_pcs::{MachineProof, MachineVerificationError, WhirRing};
 use zkm_recursion_circuit::machine::programs::build_binary_program;
 use zkm_recursion_core::Instruction;
 
 use crate::*;
-
-/// Construct the CPU prover with the ring that the binary verifier accepts.
-fn blake3_shrink_prover() -> CpuProver<ShrinkBlake3SC, ShrinkAir<KoalaBear>> {
-    CpuProver::new(ShrinkAir::shrink_machine(ShrinkBlake3SC::default()))
-}
 
 impl<C: ZKMProverComponents> ZKMProver<C> {
     /// Prove the compressed recursion statement under the Blake3 WHIR ring.
@@ -19,21 +17,31 @@ impl<C: ZKMProverComponents> ZKMProver<C> {
         reduced_proof: ZKMReduceProof<CompressedSC>,
         opts: ZKMProverOpts,
     ) -> Result<ZKMReduceProof<ShrinkBlake3SC>, ZKMRecursionProverError> {
-        let mut proof = self.shrink_under(&blake3_shrink_prover(), reduced_proof, opts)?;
+        let mut proof = self.shrink_under(&self.shrink_blake3_prover, reduced_proof, opts)?;
         use zkm_pcs::jagged_pcs::jagged::JaggedPcsProofGeneric;
         use zkm_pcs::shard_level::shard_proof::EvaluationProof;
         let shard = &mut proof.proof.jagged_shard_proof;
         let EvaluationProof::Bytes(bytes) = &shard.evaluation_proof else {
             return Err(ZKMRecursionProverError::BinaryStage("missing Blake3 WHIR bundle".into()));
         };
-        let bundle = JaggedPcsProofGeneric::<zkm_pcs::kb31_blake3::Blake3Mmcs>::from_bytes(bytes)
-            .ok_or_else(|| ZKMRecursionProverError::BinaryStage("invalid Blake3 WHIR bundle".into()))?;
+        let bundle =
+            JaggedPcsProofGeneric::<zkm_pcs::kb31_blake3::Blake3Mmcs>::from_bytes_for_verification(
+                bytes,
+            )
+            .ok_or_else(|| {
+                ZKMRecursionProverError::BinaryStage("invalid Blake3 WHIR bundle".into())
+            })?;
         let (rows, padding) = zkm_pcs::jagged::derive_row_and_padding_counts(
-            &bundle.packing.column_counts, &bundle.packing.offsets, bundle.packing.total_values,
+            &bundle.packing.column_counts,
+            &bundle.packing.offsets,
+            bundle.packing.total_values,
         );
         shard.row_counts = vec![rows];
         shard.padding_column_counts = vec![padding];
-        shard.padding_row_heights = bundle.packing.padding_heights.iter()
+        shard.padding_row_heights = bundle
+            .packing
+            .padding_heights
+            .iter()
             .map(|round| round.iter().copied().map(KoalaBear::from_usize).collect())
             .collect();
         shard.main_original_commitment =
@@ -41,7 +49,9 @@ impl<C: ZKMProverComponents> ZKMProver<C> {
         if let Some(preprocessed) = bundle.preceding_commits.first() {
             shard.preprocessed_original_commitment = ShrinkBlake3SC::digest_felts(preprocessed);
             shard.preprocessed_row_counts = bundle.packing.round_counts[0]
-                .iter().map(|&(height, _)| KoalaBear::from_usize(height)).collect();
+                .iter()
+                .map(|&(height, _)| KoalaBear::from_usize(height))
+                .collect();
         }
         Ok(proof)
     }
@@ -76,10 +86,13 @@ impl<C: ZKMProverComponents> ZKMProver<C> {
         runtime.run().map_err(|e| ZKMRecursionProverError::RuntimeError(e.to_string()))?;
         let (pk, vk) = prover.setup(&program);
         let mut challenger = prover.machine().config().challenger();
-        let mut batch = prover.prove(&pk, vec![runtime.record.clone()], &mut challenger, opts.recursion_opts)
+        let mut batch = prover
+            .prove(&pk, vec![runtime.record.clone()], &mut challenger, opts.recursion_opts)
             .map_err(|e| ZKMRecursionProverError::RuntimeError(e.to_string()))?;
         let mut proof = batch.shard_proofs.pop().expect("shrink produces one shard");
-        if let Some(jagged) = prover.reprove_shrink_shard(&pk, &runtime.record, &opts.recursion_opts) {
+        if let Some(jagged) =
+            prover.reprove_shrink_shard(&pk, &runtime.record, &opts.recursion_opts)
+        {
             proof.jagged_shard_proof = jagged;
         }
         Ok(ZKMReduceProof { vk, proof })
@@ -90,16 +103,24 @@ impl<C: ZKMProverComponents> ZKMProver<C> {
         &self,
         proof: &ZKMReduceProof<ShrinkBlake3SC>,
     ) -> Result<(), MachineVerificationError<ShrinkBlake3SC>> {
-        let prover = blake3_shrink_prover();
-        let machine = prover.machine();
+        let machine = self.shrink_blake3_prover.machine();
         let mut challenger = machine.config().challenger();
-        machine.verify(&proof.vk, &MachineProof::from_shards(vec![proof.proof.clone()]), &mut challenger)?;
+        machine.verify(
+            &proof.vk,
+            &MachineProof::from_shards(vec![proof.proof.clone()]),
+            &mut challenger,
+        )?;
         if proof.proof.public_values.len() != zkm_recursion_core::air::RECURSIVE_PROOF_NUM_PV_ELTS {
-            return Err(MachineVerificationError::InvalidPublicValues("shrink public-value length"));
+            return Err(MachineVerificationError::InvalidPublicValues(
+                "shrink public-value length",
+            ));
         }
         let pv: &RecursionPublicValues<_> = proof.proof.public_values.as_slice().borrow();
-        if !crate::utils::is_recursion_public_values_valid(self.root_prover.machine().config(), pv) {
-            return Err(MachineVerificationError::InvalidPublicValues("recursion public values are invalid"));
+        if !crate::utils::is_recursion_public_values_valid(self.root_prover.machine().config(), pv)
+        {
+            return Err(MachineVerificationError::InvalidPublicValues(
+                "recursion public values are invalid",
+            ));
         }
         if pv.vk_root != self.recursion_vk_root {
             return Err(MachineVerificationError::InvalidPublicValues("vk_root mismatch"));
@@ -133,7 +154,7 @@ impl<C: ZKMProverComponents> ZKMProver<C> {
         &self,
         input: &ZKMWrapWitnessValues<ShrinkBlake3SC>,
     ) -> Arc<RecursionProgram<KoalaBear>> {
-        Arc::new(build_binary_program(blake3_shrink_prover().machine(), input))
+        Arc::new(build_binary_program(self.shrink_blake3_prover.machine(), input))
     }
 
     /// Run the binary stage's program on `input`, returning the program and
@@ -229,5 +250,4 @@ impl<C: ZKMProverComponents> ZKMProver<C> {
             .verify(&proof.proof, &proof.digest)
             .map_err(|e| ZKMRecursionProverError::BinaryStage(e.to_string()))
     }
-
 }

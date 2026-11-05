@@ -236,13 +236,23 @@ pub fn later_round_johnson_m() -> usize {
 /// target are overridable would let an override weaken a round silently.  At
 /// the defaults this yields `[256, 60]` and 33 final queries.
 fn core_whir_config_without_batch_grind(lsh: usize, start: usize) -> WhirConfig {
-    const ROUND0_FF: usize = 3;
-    let mut rem =
-        lsh.checked_sub(ROUND0_FF).expect("stacking height must exceed the round-0 folding factor");
-    let mut folds = alloc::vec![ROUND0_FF];
+    unique_first_whir_config(lsh, start, [3, 6], query_grinding_bits())
+}
+
+/// Resolve the query and fold budgets for a schedule with a unique-decoding first oracle.
+fn unique_first_whir_config(
+    lsh: usize,
+    start: usize,
+    [first_fold, later_fold]: [usize; 2],
+    query_pow: usize,
+) -> WhirConfig {
+    let mut rem = lsh
+        .checked_sub(first_fold)
+        .expect("stacking height must exceed the round-0 folding factor");
+    let mut folds = alloc::vec![first_fold];
     while rem > 6 {
-        folds.push(6);
-        rem -= 6;
+        folds.push(later_fold);
+        rem -= later_fold;
     }
     let mut config = whir_config_for_fold_schedule(lsh, &folds, rem);
     config.starting_log_inv_rate = start;
@@ -250,13 +260,12 @@ fn core_whir_config_without_batch_grind(lsh: usize, start: usize) -> WhirConfig 
         rp.log_inv_rate = start + 3 * (r + 1);
     }
     let num_rounds = config.round_parameters.len();
-    let pow = query_grinding_bits();
     let mut log_dim = lsh;
     for (r, rp) in config.round_parameters.iter_mut().enumerate() {
         let rate = queried_log_inv_rate(start, r);
         let m = core_round_johnson_m(r);
-        rp.num_queries = min_queries_johnson(rate, pow, m);
-        rp.queries_pow_bits = pow;
+        rp.num_queries = min_queries_johnson(rate, query_pow, m);
+        rp.queries_pow_bits = query_pow;
         rp.ood_samples = 2;
         rp.pow_bits =
             (1..=rp.folding_factor).map(|s| fold_grinding_bits(rate, log_dim - s, m)).collect();
@@ -264,10 +273,10 @@ fn core_whir_config_without_batch_grind(lsh: usize, start: usize) -> WhirConfig 
     }
     config.final_queries = min_queries_johnson(
         queried_log_inv_rate(start, num_rounds - 1),
-        pow,
+        query_pow,
         core_round_johnson_m(num_rounds - 1),
     );
-    config.final_pow_bits = pow;
+    config.final_pow_bits = query_pow;
     config
 }
 
@@ -345,11 +354,18 @@ pub fn whir_config_for_profile(profile: WhirProfile, lsh: usize) -> WhirConfig {
         WhirProfile::Core => core_whir_config(lsh),
         WhirProfile::Compress => compress_whir_config(lsh),
         WhirProfile::Shrink => shrink_whir_config(lsh),
-        WhirProfile::Blake3 => core_schedule(lsh, 3),
+        WhirProfile::Blake3 => blake3_whir_config(lsh),
         WhirProfile::Wrap => wrap_whir_config(lsh),
         #[cfg(feature = "compact-shrink")]
         WhirProfile::CompactShrink => super::compact_params::compact_whir_config(lsh),
     }
+}
+
+/// Use small folds so a quintic opening's Merkle leaf fits in one Blake3 chunk.
+fn blake3_whir_config(lsh: usize) -> WhirConfig {
+    let mut config = unique_first_whir_config(lsh, 3, [2, 4], 0);
+    config.batch_pow_bits = whir_batch_grinding_bits();
+    config
 }
 
 /// `log2(1/rho)` of the compress schedule's first committed oracle, 5 by

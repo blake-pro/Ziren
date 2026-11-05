@@ -10,8 +10,7 @@ use crate::machine::RecursionAirEventCount;
 use super::{
     BaseAluEvent, BatchFRIEvent, Blake3CompressEvent, CommitPublicValuesEvent, ExpReverseBitsEvent,
     ExtAluEvent, FeltLimbsEvent, FriFoldEvent, MemEvent, Poseidon2Event, PrefixSumChecksEvent,
-    RecursionProgram,
-    RecursionPublicValues, SelectEvent,
+    RecursionProgram, RecursionPublicValues, SelectEvent,
 };
 
 #[derive(Clone, Default, Debug, Serialize, Deserialize)]
@@ -40,13 +39,13 @@ pub struct ExecutionRecord<F> {
     pub public_values: RecursionPublicValues<F>,
 
     pub poseidon2_events: Vec<Poseidon2Event<F>>,
-    pub blake3_compress_events: Vec<Blake3CompressEvent<F>>,
-    pub felt_limbs_events: Vec<FeltLimbsEvent<F>>,
     pub select_events: Vec<SelectEvent<F>>,
     pub exp_reverse_bits_len_events: Vec<ExpReverseBitsEvent<F>>,
     pub fri_fold_events: Vec<FriFoldEvent<F>>,
     pub batch_fri_events: Vec<BatchFRIEvent<F>>,
     pub commit_pv_hash_events: Vec<CommitPublicValuesEvent<F>>,
+    pub blake3_compress_events: Vec<Blake3CompressEvent<F>>,
+    pub felt_limbs_events: Vec<FeltLimbsEvent<F>>,
 }
 
 impl<F: PrimeField32> MachineRecord for ExecutionRecord<F> {

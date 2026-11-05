@@ -16,13 +16,14 @@ pub mod machine_builder;
 pub mod word;
 
 use p3_binary_field::{BinaryChallenger, BinaryField128, BinaryField2, Ghash128};
-use p3_binary_pcs::whir::BinaryWhirProfile;
+use p3_binary_pcs::whir::{BinaryWhirProfile, ProfileError};
 use p3_blake3::Blake3;
-use p3_challenger::HashChallenger;
+use p3_challenger::{FieldChallenger, GrindingChallenger, HashChallenger};
 use p3_examples::binary::{
     boolean_whir_config, BinaryAir, BinaryProofError, BinaryProofOptions, BinaryWhirBudget,
     BooleanPcsChoice, BooleanWhirStarkConfig, HashFamily, WhirOptions, WhirRegime,
 };
+use p3_field::{ExtensionField, Field};
 use p3_multi_stark::config::{PcsError, PcsProverError};
 use p3_multi_stark::{
     prove_with_backend, security_report, setup, verify, MultiStarkProof, ProverInstance,
@@ -31,6 +32,7 @@ use p3_multi_stark::{
 };
 use p3_sumcheck::layout::Table;
 use p3_sumcheck::TableShape;
+use p3_whir::{FoldingFactor, ProtocolParameters, WhirConfig, WhirConfigError, WhirDomain};
 
 /// The field every trace cell and every challenge lives in.
 pub type F = BinaryField128;
@@ -143,9 +145,110 @@ impl BinarySchedule {
         }
     }
 
-    /// The profile of the schedule's commitment at its regime.
+    /// The base Plonky3 profile, including any explicit `ZIREN_B_FOLDS` override.
+    /// Use [`Self::commitment_config`] to apply the legacy first-round override too.
     #[must_use]
     pub fn profile(&self) -> BinaryWhirProfile {
+        let profile = self.profile_constant();
+        match *ROUND_FOLDS {
+            Some((folds, bumps)) => profile.with_round_folds(folds, bumps),
+            None => profile,
+        }
+    }
+
+    /// Resolve the same concrete WHIR schedule for native and recorded commitments.
+    pub fn commitment_config<EF, V, C, Domain>(
+        &self,
+        packed: usize,
+        domain: &Domain,
+    ) -> Result<WhirConfig<EF, V, C>, ProfileError>
+    where
+        V: Field,
+        EF: ExtensionField<V>,
+        C: FieldChallenger<V> + GrindingChallenger<Witness = V>,
+        Domain: WhirDomain<V, EF>,
+    {
+        if FIRST_ROUND.is_none() && ROUND_FOLDS.is_none() {
+            return self.profile_constant().config(packed, domain);
+        }
+
+        let (first, mut bumps) = FIRST_ROUND.unwrap_or_default();
+        let folding = if first == 0 || first == self.folding {
+            FoldingFactor::Constant(self.folding)
+        } else {
+            FoldingFactor::ConstantFromSecondRound(first, self.folding)
+        };
+        if let Some((folds, mask)) = *ROUND_FOLDS {
+            if folds[0] == 0 {
+                bumps = mask;
+            } else {
+                let factors = folds.into_iter().take_while(|&fold| fold != 0);
+                let explicit = FoldingFactor::PerRound(factors.map(usize::from).collect());
+                match self.config_with_rate_bumps(packed, domain, explicit, mask) {
+                    Err(ProfileError::Schedule(_)) => bumps = 0,
+                    result => return result,
+                }
+            }
+        }
+        self.config_with_rate_bumps(packed, domain, folding, bumps)
+    }
+
+    /// Apply the legacy per-round mask before deriving query counts and grinding.
+    fn config_with_rate_bumps<EF, V, C, Domain>(
+        &self,
+        packed: usize,
+        domain: &Domain,
+        folding: FoldingFactor,
+        bumps: u32,
+    ) -> Result<WhirConfig<EF, V, C>, ProfileError>
+    where
+        V: Field,
+        EF: ExtensionField<V>,
+        C: FieldChallenger<V> + GrindingChallenger<Witness = V>,
+        Domain: WhirDomain<V, EF>,
+    {
+        let mut rates = Vec::new();
+        if bumps != 0 {
+            let folds = folding
+                .compute_folding_schedule(packed)
+                .map_err(|error| ProfileError::Schedule(error.into()))?;
+            let mut rate = self.log_inv_rate;
+            for (round, &fold) in folds.iter().take(folds.len() - 1).enumerate() {
+                let bump = (bumps.checked_shr(round as u32).unwrap_or(0) & 1) as usize;
+                rate += fold - 1 + bump;
+                rates.push(rate);
+            }
+        }
+
+        // The dependency's grinding search uses a u64 counter and keeps eight bits of headroom.
+        let ceiling = V::bits().min(u64::BITS as usize).saturating_sub(8);
+        let mut pow_bits = 0;
+        loop {
+            let parameters = ProtocolParameters {
+                starting_log_inv_rate: self.log_inv_rate,
+                round_log_inv_rates: rates.clone(),
+                folding_factor: folding.clone(),
+                soundness_type: self.profile_constant().assumption(),
+                security_level: self.term_security_bits,
+                pow_bits,
+            };
+            match WhirConfig::new_with_domain(packed, parameters, domain) {
+                Ok(config) => return Ok(config),
+                Err(WhirConfigError::PowBitsExceedBudget { required, .. })
+                    if required > pow_bits =>
+                {
+                    if required > ceiling {
+                        return Err(ProfileError::Grinding { required, ceiling });
+                    }
+                    pow_bits = required;
+                }
+                Err(WhirConfigError::ZeroQueries) => return Err(ProfileError::ZeroQueries),
+                Err(error) => return Err(ProfileError::Schedule(error)),
+            }
+        }
+    }
+
+    fn profile_constant(&self) -> BinaryWhirProfile {
         match self.regime {
             WhirRegime::UniqueDecoding => BinaryWhirProfile::unique_decoding(
                 self.term_security_bits,
@@ -169,6 +272,31 @@ impl BinarySchedule {
         boolean_whir_config::<A, Blake3>(air, shape, self.options(), self.whir())
     }
 }
+
+/// `ZIREN_B_FIRST_ROUND=fold,bumps` uses a zero-based mask of rounds retaining the folded domain.
+static FIRST_ROUND: std::sync::LazyLock<Option<(usize, u32)>> = std::sync::LazyLock::new(|| {
+    std::env::var("ZIREN_B_FIRST_ROUND").ok().map(|spec| {
+        let (fold, bumps) = spec.split_once(',').unwrap_or((&spec, "0"));
+        (
+            fold.trim().parse().expect("first-round folding factor"),
+            bumps.trim().parse().expect("a bump mask"),
+        )
+    })
+});
+
+/// whir-gc experiment: `ZIREN_B_FOLDS=f0,f1,..;bumps` gives the narrow
+/// machine's WHIR a folding factor per round, and keeps the folded domain in
+/// the rounds of the bit mask `bumps`.
+static ROUND_FOLDS: std::sync::LazyLock<Option<([u8; 8], u32)>> = std::sync::LazyLock::new(|| {
+    std::env::var("ZIREN_B_FOLDS").ok().map(|spec| {
+        let (folds, bumps) = spec.split_once(';').unwrap_or((&spec, "0"));
+        let mut out = [0u8; 8];
+        for (slot, fold) in out.iter_mut().zip(folds.split(',')) {
+            *slot = fold.trim().parse().expect("ZIREN_B_FOLDS=f0,f1,..;bumps");
+        }
+        (out, bumps.trim().parse().expect("a bump mask"))
+    })
+});
 
 /// A fresh transcript of the stage.
 #[must_use]

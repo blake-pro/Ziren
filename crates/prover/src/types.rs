@@ -257,7 +257,6 @@ pub struct BinaryShrinkProof {
     pub proof: zkm_binary_stark::config::MachineProof,
 }
 
-
 /// A recursion vk whose KoalaBear digest `digest` is not one of the
 /// `map_size` keys of the vk allowlist.
 #[derive(Error, Debug, Clone, PartialEq, Eq)]

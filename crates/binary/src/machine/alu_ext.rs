@@ -15,7 +15,9 @@ use zkm_recursion_core::{
 };
 
 use super::alu_base::{fill_prep, AluFlags, AluPrep, NUM_ALU_PREP_COLS};
-use super::bits::{cell_tuple, dense, log_height_for, BitRows, Cell, ADDRESS_BITS, MEMORY, WRITE};
+use super::bits::{
+    cell_tuple, dense, log_height_for, BitRows, Cell, ADDRESS_BITS, BLOCK_BITS, MEMORY, WRITE,
+};
 use super::memory::cell_of;
 use crate::ext::{
     eval_ext_add, eval_ext_mul, ext_exprs, fill_ext_add, fill_ext_mul, ExtAddCols, ExtMulCols,
@@ -152,7 +154,7 @@ impl ExtAluAir {
                 Some((event, &direct)) => {
                     (cell_of(&event.in1), cell_of(&event.in2), cell_of(&event.out), direct)
                 }
-                None => ([0; 4], [0; 4], [0; 4], true),
+                None => ([0; EXT_DEGREE], [0; EXT_DEGREE], [0; EXT_DEGREE], true),
             };
             let mut requests = Vec::new();
             fill_row(in1, in2, out, direct, &mut row, &mut requests);
@@ -161,14 +163,14 @@ impl ExtAluAir {
         rows.into_table()
     }
 
-    /// How many products the table asks for, fixed by the program: nine per
+    /// How many products the table asks for, fixed by the program: `EXT_MUL_REQUESTS` per
     /// instruction binding one.
     #[must_use]
     pub fn mul_request_count(&self) -> usize {
         crate::ext::EXT_MUL_REQUESTS * self.binds_mul.iter().filter(|&&binds| binds).count()
     }
 
-    /// The products the table asks for, nine per instruction binding one.
+    /// The products the table asks for, `EXT_MUL_REQUESTS` per instruction binding one.
     #[must_use]
     pub fn mul_requests(&self, record: &ExecutionRecord<KoalaBear>) -> Vec<(u32, u32)> {
         let mut requests = Vec::with_capacity(self.mul_request_count());
@@ -266,13 +268,11 @@ impl<AB: MachineBuilder<F: BinaryBase>> Air<AB> for ExtAluAir {
         for k in 0..EXT_DEGREE {
             for i in 0..KB_BITS {
                 builder.when(prep_local.binds_add).assert_eq(local.add[k].out[i], local.z[k][i]);
-                builder
-                    .when(prep_local.binds_mul)
-                    .assert_eq(local.mul.reduce[k].out[i], local.z[k][i]);
+                builder.when(prep_local.binds_mul).assert_eq(local.mul.output(k)[i], local.z[k][i]);
             }
         }
 
-        let block = |w: &ExtWord<AB::Var>| -> [AB::Expr; 4 * KB_BITS] {
+        let block = |w: &ExtWord<AB::Var>| -> [AB::Expr; BLOCK_BITS] {
             core::array::from_fn(|i| w[i / KB_BITS][i % KB_BITS].into())
         };
         builder.declare_bus(

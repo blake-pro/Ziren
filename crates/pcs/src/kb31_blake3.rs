@@ -612,7 +612,7 @@ mod tests {
                 .map(|(_, t)| {
                     let width = t.width;
                     let height = t.values.len() / width;
-                    let eq = crate::shard_level::univariate_skip::skip_row_eq_table(&z_row, height);
+                    let eq = crate::shard_level::univariate_skip::skip_row_eq_table(&z_row);
                     (0..width)
                         .map(|col| {
                             (0..height).fold(JaggedChallenge::ZERO, |acc, row| {

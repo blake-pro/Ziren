@@ -14,6 +14,7 @@ use p3_field::{Field, PrimeCharacteristicRing};
 use p3_matrix::dense::RowMajorMatrix;
 use p3_sumcheck::layout::Table;
 
+use crate::ext::EXT_DEGREE;
 use crate::machine_builder::MachineBuilder;
 use crate::word::{bits_le, KB_BITS};
 use crate::BinaryBase;
@@ -22,8 +23,8 @@ use crate::F;
 /// Bits of a memory address, a KoalaBear element.
 pub const ADDRESS_BITS: usize = KB_BITS;
 
-/// Bits of a memory block, four KoalaBear elements.
-pub const BLOCK_BITS: usize = 4 * KB_BITS;
+/// Bits of a memory block, one extension element.
+pub const BLOCK_BITS: usize = EXT_DEGREE * KB_BITS;
 
 /// The smallest table height, one packed word per column.
 pub const MIN_LOG_HEIGHT: usize = 6;
@@ -46,10 +47,10 @@ pub const BLAKE3: BusName<'static> = BusName::new("blake3");
 pub const BLAKE3_ROUND_BITS: usize = 3;
 
 /// Bits of a compression's identity on that channel.
-pub const PERMUTATION_ID_BITS: usize = 24;
+pub const PERMUTATION_ID_BITS: usize = 26;
 
 /// A memory block as integers.
-pub type Cell = [u32; 4];
+pub type Cell = [u32; EXT_DEGREE];
 
 /// The bits of `cell`, element after element.
 #[must_use]
@@ -121,13 +122,14 @@ pub fn pack_field<AB: AirBuilder<F: BinaryBase>>(bits: &[AB::Expr]) -> AB::Expr 
         .fold(AB::Expr::ZERO, |acc, (bit, e)| acc + bit.clone() * AB::F::from_native(*e))
 }
 
-/// The bus tuple of a cell: its address and its block, one field each.
+/// Pack the address and first coefficient together, then the remaining four coefficients.
 #[must_use]
 pub fn cell_tuple<AB: AirBuilder<F: BinaryBase>>(
     addr: &[AB::Expr; ADDRESS_BITS],
     block: &[AB::Expr; BLOCK_BITS],
 ) -> Vec<AB::Expr> {
-    vec![pack_field::<AB>(addr), pack_field::<AB>(block)]
+    let head: Vec<_> = addr.iter().chain(&block[..KB_BITS]).cloned().collect();
+    vec![pack_field::<AB>(&head), pack_field::<AB>(&block[KB_BITS..])]
 }
 
 /// The block of a single element: the element in the first slot, zeros
