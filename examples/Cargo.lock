@@ -3800,11 +3800,11 @@ dependencies = [
 [[package]]
 name = "p3-air"
 version = "0.8.0"
-source = "git+https://github.com/ProjectZKM/Plonky3?rev=bbeebecbe3ca44702bce3dc32a23a9055d2c5b74#bbeebecbe3ca44702bce3dc32a23a9055d2c5b74"
+source = "git+https://github.com/ProjectZKM/Plonky3?branch=feat/binary-whir-narrow-gpu-grind#6dee706a0905774e2649bbd8f8500996399e0c60"
 dependencies = [
  "hashbrown 0.17.1",
- "p3-field 0.8.0 (git+https://github.com/ProjectZKM/Plonky3?rev=bbeebecbe3ca44702bce3dc32a23a9055d2c5b74)",
- "p3-matrix 0.8.0 (git+https://github.com/ProjectZKM/Plonky3?rev=bbeebecbe3ca44702bce3dc32a23a9055d2c5b74)",
+ "p3-field 0.8.0 (git+https://github.com/ProjectZKM/Plonky3?branch=feat/binary-whir-narrow-gpu-grind)",
+ "p3-matrix 0.8.0 (git+https://github.com/ProjectZKM/Plonky3?branch=feat/binary-whir-narrow-gpu-grind)",
  "serde",
  "thiserror 2.0.18",
  "tracing",
@@ -3813,29 +3813,29 @@ dependencies = [
 [[package]]
 name = "p3-binary-dft"
 version = "0.8.0"
-source = "git+https://github.com/ProjectZKM/Plonky3?rev=bbeebecbe3ca44702bce3dc32a23a9055d2c5b74#bbeebecbe3ca44702bce3dc32a23a9055d2c5b74"
+source = "git+https://github.com/ProjectZKM/Plonky3?branch=feat/binary-whir-narrow-gpu-grind#6dee706a0905774e2649bbd8f8500996399e0c60"
 dependencies = [
  "p3-binary-field",
  "p3-commit",
- "p3-field 0.8.0 (git+https://github.com/ProjectZKM/Plonky3?rev=bbeebecbe3ca44702bce3dc32a23a9055d2c5b74)",
- "p3-matrix 0.8.0 (git+https://github.com/ProjectZKM/Plonky3?rev=bbeebecbe3ca44702bce3dc32a23a9055d2c5b74)",
- "p3-maybe-rayon 0.8.0 (git+https://github.com/ProjectZKM/Plonky3?rev=bbeebecbe3ca44702bce3dc32a23a9055d2c5b74)",
- "p3-util 0.8.0 (git+https://github.com/ProjectZKM/Plonky3?rev=bbeebecbe3ca44702bce3dc32a23a9055d2c5b74)",
+ "p3-field 0.8.0 (git+https://github.com/ProjectZKM/Plonky3?branch=feat/binary-whir-narrow-gpu-grind)",
+ "p3-matrix 0.8.0 (git+https://github.com/ProjectZKM/Plonky3?branch=feat/binary-whir-narrow-gpu-grind)",
+ "p3-maybe-rayon 0.8.0 (git+https://github.com/ProjectZKM/Plonky3?branch=feat/binary-whir-narrow-gpu-grind)",
+ "p3-util 0.8.0 (git+https://github.com/ProjectZKM/Plonky3?branch=feat/binary-whir-narrow-gpu-grind)",
 ]
 
 [[package]]
 name = "p3-binary-field"
 version = "0.8.0"
-source = "git+https://github.com/ProjectZKM/Plonky3?rev=bbeebecbe3ca44702bce3dc32a23a9055d2c5b74#bbeebecbe3ca44702bce3dc32a23a9055d2c5b74"
+source = "git+https://github.com/ProjectZKM/Plonky3?branch=feat/binary-whir-narrow-gpu-grind#6dee706a0905774e2649bbd8f8500996399e0c60"
 dependencies = [
  "blake3",
  "num-bigint 0.5.1",
  "p3-blake3",
  "p3-challenger",
- "p3-field 0.8.0 (git+https://github.com/ProjectZKM/Plonky3?rev=bbeebecbe3ca44702bce3dc32a23a9055d2c5b74)",
- "p3-maybe-rayon 0.8.0 (git+https://github.com/ProjectZKM/Plonky3?rev=bbeebecbe3ca44702bce3dc32a23a9055d2c5b74)",
- "p3-symmetric 0.8.0 (git+https://github.com/ProjectZKM/Plonky3?rev=bbeebecbe3ca44702bce3dc32a23a9055d2c5b74)",
- "p3-util 0.8.0 (git+https://github.com/ProjectZKM/Plonky3?rev=bbeebecbe3ca44702bce3dc32a23a9055d2c5b74)",
+ "p3-field 0.8.0 (git+https://github.com/ProjectZKM/Plonky3?branch=feat/binary-whir-narrow-gpu-grind)",
+ "p3-maybe-rayon 0.8.0 (git+https://github.com/ProjectZKM/Plonky3?branch=feat/binary-whir-narrow-gpu-grind)",
+ "p3-symmetric 0.8.0 (git+https://github.com/ProjectZKM/Plonky3?branch=feat/binary-whir-narrow-gpu-grind)",
+ "p3-util 0.8.0 (git+https://github.com/ProjectZKM/Plonky3?branch=feat/binary-whir-narrow-gpu-grind)",
  "rand 0.10.1",
  "serde",
  "tracing",
@@ -3844,23 +3844,23 @@ dependencies = [
 [[package]]
 name = "p3-binary-pcs"
 version = "0.8.0"
-source = "git+https://github.com/ProjectZKM/Plonky3?rev=bbeebecbe3ca44702bce3dc32a23a9055d2c5b74#bbeebecbe3ca44702bce3dc32a23a9055d2c5b74"
+source = "git+https://github.com/ProjectZKM/Plonky3?branch=feat/binary-whir-narrow-gpu-grind#6dee706a0905774e2649bbd8f8500996399e0c60"
 dependencies = [
  "p3-air",
  "p3-binary-dft",
  "p3-binary-field",
  "p3-challenger",
  "p3-commit",
- "p3-field 0.8.0 (git+https://github.com/ProjectZKM/Plonky3?rev=bbeebecbe3ca44702bce3dc32a23a9055d2c5b74)",
+ "p3-field 0.8.0 (git+https://github.com/ProjectZKM/Plonky3?branch=feat/binary-whir-narrow-gpu-grind)",
  "p3-keccak",
- "p3-matrix 0.8.0 (git+https://github.com/ProjectZKM/Plonky3?rev=bbeebecbe3ca44702bce3dc32a23a9055d2c5b74)",
- "p3-maybe-rayon 0.8.0 (git+https://github.com/ProjectZKM/Plonky3?rev=bbeebecbe3ca44702bce3dc32a23a9055d2c5b74)",
+ "p3-matrix 0.8.0 (git+https://github.com/ProjectZKM/Plonky3?branch=feat/binary-whir-narrow-gpu-grind)",
+ "p3-maybe-rayon 0.8.0 (git+https://github.com/ProjectZKM/Plonky3?branch=feat/binary-whir-narrow-gpu-grind)",
  "p3-merkle-tree",
  "p3-multilinear-util",
  "p3-security",
  "p3-sumcheck",
- "p3-symmetric 0.8.0 (git+https://github.com/ProjectZKM/Plonky3?rev=bbeebecbe3ca44702bce3dc32a23a9055d2c5b74)",
- "p3-util 0.8.0 (git+https://github.com/ProjectZKM/Plonky3?rev=bbeebecbe3ca44702bce3dc32a23a9055d2c5b74)",
+ "p3-symmetric 0.8.0 (git+https://github.com/ProjectZKM/Plonky3?branch=feat/binary-whir-narrow-gpu-grind)",
+ "p3-util 0.8.0 (git+https://github.com/ProjectZKM/Plonky3?branch=feat/binary-whir-narrow-gpu-grind)",
  "p3-whir",
  "postcard",
  "rand 0.10.1",
@@ -3873,13 +3873,13 @@ dependencies = [
 [[package]]
 name = "p3-blake2s-air"
 version = "0.8.0"
-source = "git+https://github.com/ProjectZKM/Plonky3?rev=bbeebecbe3ca44702bce3dc32a23a9055d2c5b74#bbeebecbe3ca44702bce3dc32a23a9055d2c5b74"
+source = "git+https://github.com/ProjectZKM/Plonky3?branch=feat/binary-whir-narrow-gpu-grind#6dee706a0905774e2649bbd8f8500996399e0c60"
 dependencies = [
  "itertools 0.15.0",
  "p3-air",
- "p3-field 0.8.0 (git+https://github.com/ProjectZKM/Plonky3?rev=bbeebecbe3ca44702bce3dc32a23a9055d2c5b74)",
- "p3-matrix 0.8.0 (git+https://github.com/ProjectZKM/Plonky3?rev=bbeebecbe3ca44702bce3dc32a23a9055d2c5b74)",
- "p3-maybe-rayon 0.8.0 (git+https://github.com/ProjectZKM/Plonky3?rev=bbeebecbe3ca44702bce3dc32a23a9055d2c5b74)",
+ "p3-field 0.8.0 (git+https://github.com/ProjectZKM/Plonky3?branch=feat/binary-whir-narrow-gpu-grind)",
+ "p3-matrix 0.8.0 (git+https://github.com/ProjectZKM/Plonky3?branch=feat/binary-whir-narrow-gpu-grind)",
+ "p3-maybe-rayon 0.8.0 (git+https://github.com/ProjectZKM/Plonky3?branch=feat/binary-whir-narrow-gpu-grind)",
  "rand 0.10.1",
  "tracing",
 ]
@@ -3887,24 +3887,24 @@ dependencies = [
 [[package]]
 name = "p3-blake3"
 version = "0.8.0"
-source = "git+https://github.com/ProjectZKM/Plonky3?rev=bbeebecbe3ca44702bce3dc32a23a9055d2c5b74#bbeebecbe3ca44702bce3dc32a23a9055d2c5b74"
+source = "git+https://github.com/ProjectZKM/Plonky3?branch=feat/binary-whir-narrow-gpu-grind#6dee706a0905774e2649bbd8f8500996399e0c60"
 dependencies = [
  "blake3",
  "cpufeatures 0.3.0",
- "p3-symmetric 0.8.0 (git+https://github.com/ProjectZKM/Plonky3?rev=bbeebecbe3ca44702bce3dc32a23a9055d2c5b74)",
- "p3-util 0.8.0 (git+https://github.com/ProjectZKM/Plonky3?rev=bbeebecbe3ca44702bce3dc32a23a9055d2c5b74)",
+ "p3-symmetric 0.8.0 (git+https://github.com/ProjectZKM/Plonky3?branch=feat/binary-whir-narrow-gpu-grind)",
+ "p3-util 0.8.0 (git+https://github.com/ProjectZKM/Plonky3?branch=feat/binary-whir-narrow-gpu-grind)",
 ]
 
 [[package]]
 name = "p3-blake3-air"
 version = "0.8.0"
-source = "git+https://github.com/ProjectZKM/Plonky3?rev=bbeebecbe3ca44702bce3dc32a23a9055d2c5b74#bbeebecbe3ca44702bce3dc32a23a9055d2c5b74"
+source = "git+https://github.com/ProjectZKM/Plonky3?branch=feat/binary-whir-narrow-gpu-grind#6dee706a0905774e2649bbd8f8500996399e0c60"
 dependencies = [
  "itertools 0.15.0",
  "p3-air",
- "p3-field 0.8.0 (git+https://github.com/ProjectZKM/Plonky3?rev=bbeebecbe3ca44702bce3dc32a23a9055d2c5b74)",
- "p3-matrix 0.8.0 (git+https://github.com/ProjectZKM/Plonky3?rev=bbeebecbe3ca44702bce3dc32a23a9055d2c5b74)",
- "p3-maybe-rayon 0.8.0 (git+https://github.com/ProjectZKM/Plonky3?rev=bbeebecbe3ca44702bce3dc32a23a9055d2c5b74)",
+ "p3-field 0.8.0 (git+https://github.com/ProjectZKM/Plonky3?branch=feat/binary-whir-narrow-gpu-grind)",
+ "p3-matrix 0.8.0 (git+https://github.com/ProjectZKM/Plonky3?branch=feat/binary-whir-narrow-gpu-grind)",
+ "p3-maybe-rayon 0.8.0 (git+https://github.com/ProjectZKM/Plonky3?branch=feat/binary-whir-narrow-gpu-grind)",
  "rand 0.10.1",
  "tracing",
 ]
@@ -3912,13 +3912,13 @@ dependencies = [
 [[package]]
 name = "p3-bn254"
 version = "0.8.0"
-source = "git+https://github.com/ProjectZKM/Plonky3?rev=bbeebecbe3ca44702bce3dc32a23a9055d2c5b74#bbeebecbe3ca44702bce3dc32a23a9055d2c5b74"
+source = "git+https://github.com/ProjectZKM/Plonky3?branch=feat/binary-whir-narrow-gpu-grind#6dee706a0905774e2649bbd8f8500996399e0c60"
 dependencies = [
  "num-bigint 0.5.1",
- "p3-field 0.8.0 (git+https://github.com/ProjectZKM/Plonky3?rev=bbeebecbe3ca44702bce3dc32a23a9055d2c5b74)",
- "p3-poseidon2 0.8.0 (git+https://github.com/ProjectZKM/Plonky3?rev=bbeebecbe3ca44702bce3dc32a23a9055d2c5b74)",
- "p3-symmetric 0.8.0 (git+https://github.com/ProjectZKM/Plonky3?rev=bbeebecbe3ca44702bce3dc32a23a9055d2c5b74)",
- "p3-util 0.8.0 (git+https://github.com/ProjectZKM/Plonky3?rev=bbeebecbe3ca44702bce3dc32a23a9055d2c5b74)",
+ "p3-field 0.8.0 (git+https://github.com/ProjectZKM/Plonky3?branch=feat/binary-whir-narrow-gpu-grind)",
+ "p3-poseidon2 0.8.0 (git+https://github.com/ProjectZKM/Plonky3?branch=feat/binary-whir-narrow-gpu-grind)",
+ "p3-symmetric 0.8.0 (git+https://github.com/ProjectZKM/Plonky3?branch=feat/binary-whir-narrow-gpu-grind)",
+ "p3-util 0.8.0 (git+https://github.com/ProjectZKM/Plonky3?branch=feat/binary-whir-narrow-gpu-grind)",
  "rand 0.10.1",
  "serde",
 ]
@@ -3926,19 +3926,19 @@ dependencies = [
 [[package]]
 name = "p3-bus"
 version = "0.8.0"
-source = "git+https://github.com/ProjectZKM/Plonky3?rev=bbeebecbe3ca44702bce3dc32a23a9055d2c5b74#bbeebecbe3ca44702bce3dc32a23a9055d2c5b74"
+source = "git+https://github.com/ProjectZKM/Plonky3?branch=feat/binary-whir-narrow-gpu-grind#6dee706a0905774e2649bbd8f8500996399e0c60"
 dependencies = [
  "hashbrown 0.17.1",
  "num-bigint 0.5.1",
  "p3-air",
  "p3-challenger",
- "p3-field 0.8.0 (git+https://github.com/ProjectZKM/Plonky3?rev=bbeebecbe3ca44702bce3dc32a23a9055d2c5b74)",
+ "p3-field 0.8.0 (git+https://github.com/ProjectZKM/Plonky3?branch=feat/binary-whir-narrow-gpu-grind)",
  "p3-gkr",
  "p3-lookup",
  "p3-multilinear-util",
  "p3-security",
  "p3-sumcheck",
- "p3-util 0.8.0 (git+https://github.com/ProjectZKM/Plonky3?rev=bbeebecbe3ca44702bce3dc32a23a9055d2c5b74)",
+ "p3-util 0.8.0 (git+https://github.com/ProjectZKM/Plonky3?branch=feat/binary-whir-narrow-gpu-grind)",
  "serde",
  "thiserror 2.0.18",
  "tracing",
@@ -3947,13 +3947,13 @@ dependencies = [
 [[package]]
 name = "p3-challenger"
 version = "0.8.0"
-source = "git+https://github.com/ProjectZKM/Plonky3?rev=bbeebecbe3ca44702bce3dc32a23a9055d2c5b74#bbeebecbe3ca44702bce3dc32a23a9055d2c5b74"
+source = "git+https://github.com/ProjectZKM/Plonky3?branch=feat/binary-whir-narrow-gpu-grind#6dee706a0905774e2649bbd8f8500996399e0c60"
 dependencies = [
- "p3-field 0.8.0 (git+https://github.com/ProjectZKM/Plonky3?rev=bbeebecbe3ca44702bce3dc32a23a9055d2c5b74)",
+ "p3-field 0.8.0 (git+https://github.com/ProjectZKM/Plonky3?branch=feat/binary-whir-narrow-gpu-grind)",
  "p3-keccak",
- "p3-maybe-rayon 0.8.0 (git+https://github.com/ProjectZKM/Plonky3?rev=bbeebecbe3ca44702bce3dc32a23a9055d2c5b74)",
- "p3-symmetric 0.8.0 (git+https://github.com/ProjectZKM/Plonky3?rev=bbeebecbe3ca44702bce3dc32a23a9055d2c5b74)",
- "p3-util 0.8.0 (git+https://github.com/ProjectZKM/Plonky3?rev=bbeebecbe3ca44702bce3dc32a23a9055d2c5b74)",
+ "p3-maybe-rayon 0.8.0 (git+https://github.com/ProjectZKM/Plonky3?branch=feat/binary-whir-narrow-gpu-grind)",
+ "p3-symmetric 0.8.0 (git+https://github.com/ProjectZKM/Plonky3?branch=feat/binary-whir-narrow-gpu-grind)",
+ "p3-util 0.8.0 (git+https://github.com/ProjectZKM/Plonky3?branch=feat/binary-whir-narrow-gpu-grind)",
  "thiserror 2.0.18",
  "tracing",
 ]
@@ -3961,17 +3961,17 @@ dependencies = [
 [[package]]
 name = "p3-circle"
 version = "0.8.0"
-source = "git+https://github.com/ProjectZKM/Plonky3?rev=bbeebecbe3ca44702bce3dc32a23a9055d2c5b74#bbeebecbe3ca44702bce3dc32a23a9055d2c5b74"
+source = "git+https://github.com/ProjectZKM/Plonky3?branch=feat/binary-whir-narrow-gpu-grind#6dee706a0905774e2649bbd8f8500996399e0c60"
 dependencies = [
  "itertools 0.15.0",
  "p3-challenger",
  "p3-commit",
- "p3-dft 0.8.0 (git+https://github.com/ProjectZKM/Plonky3?rev=bbeebecbe3ca44702bce3dc32a23a9055d2c5b74)",
- "p3-field 0.8.0 (git+https://github.com/ProjectZKM/Plonky3?rev=bbeebecbe3ca44702bce3dc32a23a9055d2c5b74)",
+ "p3-dft 0.8.0 (git+https://github.com/ProjectZKM/Plonky3?branch=feat/binary-whir-narrow-gpu-grind)",
+ "p3-field 0.8.0 (git+https://github.com/ProjectZKM/Plonky3?branch=feat/binary-whir-narrow-gpu-grind)",
  "p3-fri",
- "p3-matrix 0.8.0 (git+https://github.com/ProjectZKM/Plonky3?rev=bbeebecbe3ca44702bce3dc32a23a9055d2c5b74)",
- "p3-maybe-rayon 0.8.0 (git+https://github.com/ProjectZKM/Plonky3?rev=bbeebecbe3ca44702bce3dc32a23a9055d2c5b74)",
- "p3-util 0.8.0 (git+https://github.com/ProjectZKM/Plonky3?rev=bbeebecbe3ca44702bce3dc32a23a9055d2c5b74)",
+ "p3-matrix 0.8.0 (git+https://github.com/ProjectZKM/Plonky3?branch=feat/binary-whir-narrow-gpu-grind)",
+ "p3-maybe-rayon 0.8.0 (git+https://github.com/ProjectZKM/Plonky3?branch=feat/binary-whir-narrow-gpu-grind)",
+ "p3-util 0.8.0 (git+https://github.com/ProjectZKM/Plonky3?branch=feat/binary-whir-narrow-gpu-grind)",
  "serde",
  "thiserror 2.0.18",
  "tracing",
@@ -3980,14 +3980,14 @@ dependencies = [
 [[package]]
 name = "p3-commit"
 version = "0.8.0"
-source = "git+https://github.com/ProjectZKM/Plonky3?rev=bbeebecbe3ca44702bce3dc32a23a9055d2c5b74#bbeebecbe3ca44702bce3dc32a23a9055d2c5b74"
+source = "git+https://github.com/ProjectZKM/Plonky3?branch=feat/binary-whir-narrow-gpu-grind#6dee706a0905774e2649bbd8f8500996399e0c60"
 dependencies = [
  "itertools 0.15.0",
- "p3-dft 0.8.0 (git+https://github.com/ProjectZKM/Plonky3?rev=bbeebecbe3ca44702bce3dc32a23a9055d2c5b74)",
- "p3-field 0.8.0 (git+https://github.com/ProjectZKM/Plonky3?rev=bbeebecbe3ca44702bce3dc32a23a9055d2c5b74)",
- "p3-matrix 0.8.0 (git+https://github.com/ProjectZKM/Plonky3?rev=bbeebecbe3ca44702bce3dc32a23a9055d2c5b74)",
- "p3-maybe-rayon 0.8.0 (git+https://github.com/ProjectZKM/Plonky3?rev=bbeebecbe3ca44702bce3dc32a23a9055d2c5b74)",
- "p3-util 0.8.0 (git+https://github.com/ProjectZKM/Plonky3?rev=bbeebecbe3ca44702bce3dc32a23a9055d2c5b74)",
+ "p3-dft 0.8.0 (git+https://github.com/ProjectZKM/Plonky3?branch=feat/binary-whir-narrow-gpu-grind)",
+ "p3-field 0.8.0 (git+https://github.com/ProjectZKM/Plonky3?branch=feat/binary-whir-narrow-gpu-grind)",
+ "p3-matrix 0.8.0 (git+https://github.com/ProjectZKM/Plonky3?branch=feat/binary-whir-narrow-gpu-grind)",
+ "p3-maybe-rayon 0.8.0 (git+https://github.com/ProjectZKM/Plonky3?branch=feat/binary-whir-narrow-gpu-grind)",
+ "p3-util 0.8.0 (git+https://github.com/ProjectZKM/Plonky3?branch=feat/binary-whir-narrow-gpu-grind)",
  "serde",
  "thiserror 2.0.18",
 ]
@@ -3995,13 +3995,13 @@ dependencies = [
 [[package]]
 name = "p3-dft"
 version = "0.8.0"
-source = "git+https://github.com/ProjectZKM/Plonky3?rev=bbeebecbe3ca44702bce3dc32a23a9055d2c5b74#bbeebecbe3ca44702bce3dc32a23a9055d2c5b74"
+source = "git+https://github.com/ProjectZKM/Plonky3?branch=feat/binary-whir-narrow-gpu-grind#6dee706a0905774e2649bbd8f8500996399e0c60"
 dependencies = [
  "itertools 0.15.0",
- "p3-field 0.8.0 (git+https://github.com/ProjectZKM/Plonky3?rev=bbeebecbe3ca44702bce3dc32a23a9055d2c5b74)",
- "p3-matrix 0.8.0 (git+https://github.com/ProjectZKM/Plonky3?rev=bbeebecbe3ca44702bce3dc32a23a9055d2c5b74)",
- "p3-maybe-rayon 0.8.0 (git+https://github.com/ProjectZKM/Plonky3?rev=bbeebecbe3ca44702bce3dc32a23a9055d2c5b74)",
- "p3-util 0.8.0 (git+https://github.com/ProjectZKM/Plonky3?rev=bbeebecbe3ca44702bce3dc32a23a9055d2c5b74)",
+ "p3-field 0.8.0 (git+https://github.com/ProjectZKM/Plonky3?branch=feat/binary-whir-narrow-gpu-grind)",
+ "p3-matrix 0.8.0 (git+https://github.com/ProjectZKM/Plonky3?branch=feat/binary-whir-narrow-gpu-grind)",
+ "p3-maybe-rayon 0.8.0 (git+https://github.com/ProjectZKM/Plonky3?branch=feat/binary-whir-narrow-gpu-grind)",
+ "p3-util 0.8.0 (git+https://github.com/ProjectZKM/Plonky3?branch=feat/binary-whir-narrow-gpu-grind)",
  "spin 0.12.3",
  "tracing",
 ]
@@ -4023,7 +4023,7 @@ dependencies = [
 [[package]]
 name = "p3-examples"
 version = "0.8.0"
-source = "git+https://github.com/ProjectZKM/Plonky3?rev=bbeebecbe3ca44702bce3dc32a23a9055d2c5b74#bbeebecbe3ca44702bce3dc32a23a9055d2c5b74"
+source = "git+https://github.com/ProjectZKM/Plonky3?branch=feat/binary-whir-narrow-gpu-grind#6dee706a0905774e2649bbd8f8500996399e0c60"
 dependencies = [
  "clap",
  "p3-air",
@@ -4037,27 +4037,27 @@ dependencies = [
  "p3-challenger",
  "p3-circle",
  "p3-commit",
- "p3-dft 0.8.0 (git+https://github.com/ProjectZKM/Plonky3?rev=bbeebecbe3ca44702bce3dc32a23a9055d2c5b74)",
- "p3-field 0.8.0 (git+https://github.com/ProjectZKM/Plonky3?rev=bbeebecbe3ca44702bce3dc32a23a9055d2c5b74)",
+ "p3-dft 0.8.0 (git+https://github.com/ProjectZKM/Plonky3?branch=feat/binary-whir-narrow-gpu-grind)",
+ "p3-field 0.8.0 (git+https://github.com/ProjectZKM/Plonky3?branch=feat/binary-whir-narrow-gpu-grind)",
  "p3-fri",
  "p3-keccak",
  "p3-keccak-air",
  "p3-lookup",
- "p3-matrix 0.8.0 (git+https://github.com/ProjectZKM/Plonky3?rev=bbeebecbe3ca44702bce3dc32a23a9055d2c5b74)",
- "p3-maybe-rayon 0.8.0 (git+https://github.com/ProjectZKM/Plonky3?rev=bbeebecbe3ca44702bce3dc32a23a9055d2c5b74)",
+ "p3-matrix 0.8.0 (git+https://github.com/ProjectZKM/Plonky3?branch=feat/binary-whir-narrow-gpu-grind)",
+ "p3-maybe-rayon 0.8.0 (git+https://github.com/ProjectZKM/Plonky3?branch=feat/binary-whir-narrow-gpu-grind)",
  "p3-merkle-tree",
  "p3-mersenne-31",
- "p3-monty-31 0.8.0 (git+https://github.com/ProjectZKM/Plonky3?rev=bbeebecbe3ca44702bce3dc32a23a9055d2c5b74)",
+ "p3-monty-31 0.8.0 (git+https://github.com/ProjectZKM/Plonky3?branch=feat/binary-whir-narrow-gpu-grind)",
  "p3-multi-stark",
  "p3-poseidon1-air",
- "p3-poseidon2 0.8.0 (git+https://github.com/ProjectZKM/Plonky3?rev=bbeebecbe3ca44702bce3dc32a23a9055d2c5b74)",
+ "p3-poseidon2 0.8.0 (git+https://github.com/ProjectZKM/Plonky3?branch=feat/binary-whir-narrow-gpu-grind)",
  "p3-poseidon2-air",
  "p3-sha256-air",
  "p3-stir",
  "p3-sumcheck",
- "p3-symmetric 0.8.0 (git+https://github.com/ProjectZKM/Plonky3?rev=bbeebecbe3ca44702bce3dc32a23a9055d2c5b74)",
+ "p3-symmetric 0.8.0 (git+https://github.com/ProjectZKM/Plonky3?branch=feat/binary-whir-narrow-gpu-grind)",
  "p3-uni-stark",
- "p3-util 0.8.0 (git+https://github.com/ProjectZKM/Plonky3?rev=bbeebecbe3ca44702bce3dc32a23a9055d2c5b74)",
+ "p3-util 0.8.0 (git+https://github.com/ProjectZKM/Plonky3?branch=feat/binary-whir-narrow-gpu-grind)",
  "postcard",
  "rand 0.10.1",
  "serde",
@@ -4070,12 +4070,12 @@ dependencies = [
 [[package]]
 name = "p3-field"
 version = "0.8.0"
-source = "git+https://github.com/ProjectZKM/Plonky3?rev=bbeebecbe3ca44702bce3dc32a23a9055d2c5b74#bbeebecbe3ca44702bce3dc32a23a9055d2c5b74"
+source = "git+https://github.com/ProjectZKM/Plonky3?branch=feat/binary-whir-narrow-gpu-grind#6dee706a0905774e2649bbd8f8500996399e0c60"
 dependencies = [
  "itertools 0.15.0",
  "num-bigint 0.5.1",
- "p3-maybe-rayon 0.8.0 (git+https://github.com/ProjectZKM/Plonky3?rev=bbeebecbe3ca44702bce3dc32a23a9055d2c5b74)",
- "p3-util 0.8.0 (git+https://github.com/ProjectZKM/Plonky3?rev=bbeebecbe3ca44702bce3dc32a23a9055d2c5b74)",
+ "p3-maybe-rayon 0.8.0 (git+https://github.com/ProjectZKM/Plonky3?branch=feat/binary-whir-narrow-gpu-grind)",
+ "p3-util 0.8.0 (git+https://github.com/ProjectZKM/Plonky3?branch=feat/binary-whir-narrow-gpu-grind)",
  "paste",
  "rand 0.10.1",
  "serde",
@@ -4100,17 +4100,17 @@ dependencies = [
 [[package]]
 name = "p3-fri"
 version = "0.8.0"
-source = "git+https://github.com/ProjectZKM/Plonky3?rev=bbeebecbe3ca44702bce3dc32a23a9055d2c5b74#bbeebecbe3ca44702bce3dc32a23a9055d2c5b74"
+source = "git+https://github.com/ProjectZKM/Plonky3?branch=feat/binary-whir-narrow-gpu-grind#6dee706a0905774e2649bbd8f8500996399e0c60"
 dependencies = [
  "itertools 0.15.0",
  "p3-challenger",
  "p3-commit",
- "p3-dft 0.8.0 (git+https://github.com/ProjectZKM/Plonky3?rev=bbeebecbe3ca44702bce3dc32a23a9055d2c5b74)",
- "p3-field 0.8.0 (git+https://github.com/ProjectZKM/Plonky3?rev=bbeebecbe3ca44702bce3dc32a23a9055d2c5b74)",
- "p3-matrix 0.8.0 (git+https://github.com/ProjectZKM/Plonky3?rev=bbeebecbe3ca44702bce3dc32a23a9055d2c5b74)",
- "p3-maybe-rayon 0.8.0 (git+https://github.com/ProjectZKM/Plonky3?rev=bbeebecbe3ca44702bce3dc32a23a9055d2c5b74)",
+ "p3-dft 0.8.0 (git+https://github.com/ProjectZKM/Plonky3?branch=feat/binary-whir-narrow-gpu-grind)",
+ "p3-field 0.8.0 (git+https://github.com/ProjectZKM/Plonky3?branch=feat/binary-whir-narrow-gpu-grind)",
+ "p3-matrix 0.8.0 (git+https://github.com/ProjectZKM/Plonky3?branch=feat/binary-whir-narrow-gpu-grind)",
+ "p3-maybe-rayon 0.8.0 (git+https://github.com/ProjectZKM/Plonky3?branch=feat/binary-whir-narrow-gpu-grind)",
  "p3-security",
- "p3-util 0.8.0 (git+https://github.com/ProjectZKM/Plonky3?rev=bbeebecbe3ca44702bce3dc32a23a9055d2c5b74)",
+ "p3-util 0.8.0 (git+https://github.com/ProjectZKM/Plonky3?branch=feat/binary-whir-narrow-gpu-grind)",
  "rand 0.10.1",
  "serde",
  "spin 0.12.3",
@@ -4121,11 +4121,11 @@ dependencies = [
 [[package]]
 name = "p3-gkr"
 version = "0.8.0"
-source = "git+https://github.com/ProjectZKM/Plonky3?rev=bbeebecbe3ca44702bce3dc32a23a9055d2c5b74#bbeebecbe3ca44702bce3dc32a23a9055d2c5b74"
+source = "git+https://github.com/ProjectZKM/Plonky3?branch=feat/binary-whir-narrow-gpu-grind#6dee706a0905774e2649bbd8f8500996399e0c60"
 dependencies = [
  "p3-challenger",
- "p3-field 0.8.0 (git+https://github.com/ProjectZKM/Plonky3?rev=bbeebecbe3ca44702bce3dc32a23a9055d2c5b74)",
- "p3-maybe-rayon 0.8.0 (git+https://github.com/ProjectZKM/Plonky3?rev=bbeebecbe3ca44702bce3dc32a23a9055d2c5b74)",
+ "p3-field 0.8.0 (git+https://github.com/ProjectZKM/Plonky3?branch=feat/binary-whir-narrow-gpu-grind)",
+ "p3-maybe-rayon 0.8.0 (git+https://github.com/ProjectZKM/Plonky3?branch=feat/binary-whir-narrow-gpu-grind)",
  "p3-multilinear-util",
  "p3-security",
  "p3-sumcheck",
@@ -4136,24 +4136,24 @@ dependencies = [
 [[package]]
 name = "p3-keccak"
 version = "0.8.0"
-source = "git+https://github.com/ProjectZKM/Plonky3?rev=bbeebecbe3ca44702bce3dc32a23a9055d2c5b74#bbeebecbe3ca44702bce3dc32a23a9055d2c5b74"
+source = "git+https://github.com/ProjectZKM/Plonky3?branch=feat/binary-whir-narrow-gpu-grind#6dee706a0905774e2649bbd8f8500996399e0c60"
 dependencies = [
  "cpufeatures 0.3.0",
- "p3-symmetric 0.8.0 (git+https://github.com/ProjectZKM/Plonky3?rev=bbeebecbe3ca44702bce3dc32a23a9055d2c5b74)",
- "p3-util 0.8.0 (git+https://github.com/ProjectZKM/Plonky3?rev=bbeebecbe3ca44702bce3dc32a23a9055d2c5b74)",
+ "p3-symmetric 0.8.0 (git+https://github.com/ProjectZKM/Plonky3?branch=feat/binary-whir-narrow-gpu-grind)",
+ "p3-util 0.8.0 (git+https://github.com/ProjectZKM/Plonky3?branch=feat/binary-whir-narrow-gpu-grind)",
  "tiny-keccak",
 ]
 
 [[package]]
 name = "p3-keccak-air"
 version = "0.8.0"
-source = "git+https://github.com/ProjectZKM/Plonky3?rev=bbeebecbe3ca44702bce3dc32a23a9055d2c5b74#bbeebecbe3ca44702bce3dc32a23a9055d2c5b74"
+source = "git+https://github.com/ProjectZKM/Plonky3?branch=feat/binary-whir-narrow-gpu-grind#6dee706a0905774e2649bbd8f8500996399e0c60"
 dependencies = [
  "p3-air",
- "p3-field 0.8.0 (git+https://github.com/ProjectZKM/Plonky3?rev=bbeebecbe3ca44702bce3dc32a23a9055d2c5b74)",
- "p3-matrix 0.8.0 (git+https://github.com/ProjectZKM/Plonky3?rev=bbeebecbe3ca44702bce3dc32a23a9055d2c5b74)",
- "p3-maybe-rayon 0.8.0 (git+https://github.com/ProjectZKM/Plonky3?rev=bbeebecbe3ca44702bce3dc32a23a9055d2c5b74)",
- "p3-util 0.8.0 (git+https://github.com/ProjectZKM/Plonky3?rev=bbeebecbe3ca44702bce3dc32a23a9055d2c5b74)",
+ "p3-field 0.8.0 (git+https://github.com/ProjectZKM/Plonky3?branch=feat/binary-whir-narrow-gpu-grind)",
+ "p3-matrix 0.8.0 (git+https://github.com/ProjectZKM/Plonky3?branch=feat/binary-whir-narrow-gpu-grind)",
+ "p3-maybe-rayon 0.8.0 (git+https://github.com/ProjectZKM/Plonky3?branch=feat/binary-whir-narrow-gpu-grind)",
+ "p3-util 0.8.0 (git+https://github.com/ProjectZKM/Plonky3?branch=feat/binary-whir-narrow-gpu-grind)",
  "rand 0.10.1",
  "tracing",
 ]
@@ -4161,14 +4161,14 @@ dependencies = [
 [[package]]
 name = "p3-koala-bear"
 version = "0.8.0"
-source = "git+https://github.com/ProjectZKM/Plonky3?rev=bbeebecbe3ca44702bce3dc32a23a9055d2c5b74#bbeebecbe3ca44702bce3dc32a23a9055d2c5b74"
+source = "git+https://github.com/ProjectZKM/Plonky3?branch=feat/binary-whir-narrow-gpu-grind#6dee706a0905774e2649bbd8f8500996399e0c60"
 dependencies = [
- "p3-field 0.8.0 (git+https://github.com/ProjectZKM/Plonky3?rev=bbeebecbe3ca44702bce3dc32a23a9055d2c5b74)",
- "p3-mds 0.8.0 (git+https://github.com/ProjectZKM/Plonky3?rev=bbeebecbe3ca44702bce3dc32a23a9055d2c5b74)",
- "p3-monty-31 0.8.0 (git+https://github.com/ProjectZKM/Plonky3?rev=bbeebecbe3ca44702bce3dc32a23a9055d2c5b74)",
- "p3-poseidon1 0.8.0 (git+https://github.com/ProjectZKM/Plonky3?rev=bbeebecbe3ca44702bce3dc32a23a9055d2c5b74)",
- "p3-poseidon2 0.8.0 (git+https://github.com/ProjectZKM/Plonky3?rev=bbeebecbe3ca44702bce3dc32a23a9055d2c5b74)",
- "p3-symmetric 0.8.0 (git+https://github.com/ProjectZKM/Plonky3?rev=bbeebecbe3ca44702bce3dc32a23a9055d2c5b74)",
+ "p3-field 0.8.0 (git+https://github.com/ProjectZKM/Plonky3?branch=feat/binary-whir-narrow-gpu-grind)",
+ "p3-mds 0.8.0 (git+https://github.com/ProjectZKM/Plonky3?branch=feat/binary-whir-narrow-gpu-grind)",
+ "p3-monty-31 0.8.0 (git+https://github.com/ProjectZKM/Plonky3?branch=feat/binary-whir-narrow-gpu-grind)",
+ "p3-poseidon1 0.8.0 (git+https://github.com/ProjectZKM/Plonky3?branch=feat/binary-whir-narrow-gpu-grind)",
+ "p3-poseidon2 0.8.0 (git+https://github.com/ProjectZKM/Plonky3?branch=feat/binary-whir-narrow-gpu-grind)",
+ "p3-symmetric 0.8.0 (git+https://github.com/ProjectZKM/Plonky3?branch=feat/binary-whir-narrow-gpu-grind)",
  "rand 0.10.1",
 ]
 
@@ -4189,15 +4189,15 @@ dependencies = [
 [[package]]
 name = "p3-lookup"
 version = "0.8.0"
-source = "git+https://github.com/ProjectZKM/Plonky3?rev=bbeebecbe3ca44702bce3dc32a23a9055d2c5b74#bbeebecbe3ca44702bce3dc32a23a9055d2c5b74"
+source = "git+https://github.com/ProjectZKM/Plonky3?branch=feat/binary-whir-narrow-gpu-grind#6dee706a0905774e2649bbd8f8500996399e0c60"
 dependencies = [
  "hashbrown 0.17.1",
  "itertools 0.15.0",
  "num-bigint 0.5.1",
  "p3-air",
- "p3-field 0.8.0 (git+https://github.com/ProjectZKM/Plonky3?rev=bbeebecbe3ca44702bce3dc32a23a9055d2c5b74)",
- "p3-matrix 0.8.0 (git+https://github.com/ProjectZKM/Plonky3?rev=bbeebecbe3ca44702bce3dc32a23a9055d2c5b74)",
- "p3-maybe-rayon 0.8.0 (git+https://github.com/ProjectZKM/Plonky3?rev=bbeebecbe3ca44702bce3dc32a23a9055d2c5b74)",
+ "p3-field 0.8.0 (git+https://github.com/ProjectZKM/Plonky3?branch=feat/binary-whir-narrow-gpu-grind)",
+ "p3-matrix 0.8.0 (git+https://github.com/ProjectZKM/Plonky3?branch=feat/binary-whir-narrow-gpu-grind)",
+ "p3-maybe-rayon 0.8.0 (git+https://github.com/ProjectZKM/Plonky3?branch=feat/binary-whir-narrow-gpu-grind)",
  "serde",
  "thiserror 2.0.18",
  "tracing",
@@ -4206,12 +4206,12 @@ dependencies = [
 [[package]]
 name = "p3-matrix"
 version = "0.8.0"
-source = "git+https://github.com/ProjectZKM/Plonky3?rev=bbeebecbe3ca44702bce3dc32a23a9055d2c5b74#bbeebecbe3ca44702bce3dc32a23a9055d2c5b74"
+source = "git+https://github.com/ProjectZKM/Plonky3?branch=feat/binary-whir-narrow-gpu-grind#6dee706a0905774e2649bbd8f8500996399e0c60"
 dependencies = [
  "itertools 0.15.0",
- "p3-field 0.8.0 (git+https://github.com/ProjectZKM/Plonky3?rev=bbeebecbe3ca44702bce3dc32a23a9055d2c5b74)",
- "p3-maybe-rayon 0.8.0 (git+https://github.com/ProjectZKM/Plonky3?rev=bbeebecbe3ca44702bce3dc32a23a9055d2c5b74)",
- "p3-util 0.8.0 (git+https://github.com/ProjectZKM/Plonky3?rev=bbeebecbe3ca44702bce3dc32a23a9055d2c5b74)",
+ "p3-field 0.8.0 (git+https://github.com/ProjectZKM/Plonky3?branch=feat/binary-whir-narrow-gpu-grind)",
+ "p3-maybe-rayon 0.8.0 (git+https://github.com/ProjectZKM/Plonky3?branch=feat/binary-whir-narrow-gpu-grind)",
+ "p3-util 0.8.0 (git+https://github.com/ProjectZKM/Plonky3?branch=feat/binary-whir-narrow-gpu-grind)",
  "rand 0.10.1",
  "serde",
  "tracing",
@@ -4234,7 +4234,7 @@ dependencies = [
 [[package]]
 name = "p3-maybe-rayon"
 version = "0.8.0"
-source = "git+https://github.com/ProjectZKM/Plonky3?rev=bbeebecbe3ca44702bce3dc32a23a9055d2c5b74#bbeebecbe3ca44702bce3dc32a23a9055d2c5b74"
+source = "git+https://github.com/ProjectZKM/Plonky3?branch=feat/binary-whir-narrow-gpu-grind#6dee706a0905774e2649bbd8f8500996399e0c60"
 dependencies = [
  "rayon",
 ]
@@ -4247,12 +4247,12 @@ source = "git+https://github.com/ProjectZKM/Plonky3#5ccd557f5f1a21f5a4c4b0bad83d
 [[package]]
 name = "p3-mds"
 version = "0.8.0"
-source = "git+https://github.com/ProjectZKM/Plonky3?rev=bbeebecbe3ca44702bce3dc32a23a9055d2c5b74#bbeebecbe3ca44702bce3dc32a23a9055d2c5b74"
+source = "git+https://github.com/ProjectZKM/Plonky3?branch=feat/binary-whir-narrow-gpu-grind#6dee706a0905774e2649bbd8f8500996399e0c60"
 dependencies = [
- "p3-dft 0.8.0 (git+https://github.com/ProjectZKM/Plonky3?rev=bbeebecbe3ca44702bce3dc32a23a9055d2c5b74)",
- "p3-field 0.8.0 (git+https://github.com/ProjectZKM/Plonky3?rev=bbeebecbe3ca44702bce3dc32a23a9055d2c5b74)",
- "p3-symmetric 0.8.0 (git+https://github.com/ProjectZKM/Plonky3?rev=bbeebecbe3ca44702bce3dc32a23a9055d2c5b74)",
- "p3-util 0.8.0 (git+https://github.com/ProjectZKM/Plonky3?rev=bbeebecbe3ca44702bce3dc32a23a9055d2c5b74)",
+ "p3-dft 0.8.0 (git+https://github.com/ProjectZKM/Plonky3?branch=feat/binary-whir-narrow-gpu-grind)",
+ "p3-field 0.8.0 (git+https://github.com/ProjectZKM/Plonky3?branch=feat/binary-whir-narrow-gpu-grind)",
+ "p3-symmetric 0.8.0 (git+https://github.com/ProjectZKM/Plonky3?branch=feat/binary-whir-narrow-gpu-grind)",
+ "p3-util 0.8.0 (git+https://github.com/ProjectZKM/Plonky3?branch=feat/binary-whir-narrow-gpu-grind)",
  "rand 0.10.1",
 ]
 
@@ -4271,15 +4271,15 @@ dependencies = [
 [[package]]
 name = "p3-merkle-tree"
 version = "0.8.0"
-source = "git+https://github.com/ProjectZKM/Plonky3?rev=bbeebecbe3ca44702bce3dc32a23a9055d2c5b74#bbeebecbe3ca44702bce3dc32a23a9055d2c5b74"
+source = "git+https://github.com/ProjectZKM/Plonky3?branch=feat/binary-whir-narrow-gpu-grind#6dee706a0905774e2649bbd8f8500996399e0c60"
 dependencies = [
  "itertools 0.15.0",
  "p3-commit",
- "p3-field 0.8.0 (git+https://github.com/ProjectZKM/Plonky3?rev=bbeebecbe3ca44702bce3dc32a23a9055d2c5b74)",
- "p3-matrix 0.8.0 (git+https://github.com/ProjectZKM/Plonky3?rev=bbeebecbe3ca44702bce3dc32a23a9055d2c5b74)",
- "p3-maybe-rayon 0.8.0 (git+https://github.com/ProjectZKM/Plonky3?rev=bbeebecbe3ca44702bce3dc32a23a9055d2c5b74)",
- "p3-symmetric 0.8.0 (git+https://github.com/ProjectZKM/Plonky3?rev=bbeebecbe3ca44702bce3dc32a23a9055d2c5b74)",
- "p3-util 0.8.0 (git+https://github.com/ProjectZKM/Plonky3?rev=bbeebecbe3ca44702bce3dc32a23a9055d2c5b74)",
+ "p3-field 0.8.0 (git+https://github.com/ProjectZKM/Plonky3?branch=feat/binary-whir-narrow-gpu-grind)",
+ "p3-matrix 0.8.0 (git+https://github.com/ProjectZKM/Plonky3?branch=feat/binary-whir-narrow-gpu-grind)",
+ "p3-maybe-rayon 0.8.0 (git+https://github.com/ProjectZKM/Plonky3?branch=feat/binary-whir-narrow-gpu-grind)",
+ "p3-symmetric 0.8.0 (git+https://github.com/ProjectZKM/Plonky3?branch=feat/binary-whir-narrow-gpu-grind)",
+ "p3-util 0.8.0 (git+https://github.com/ProjectZKM/Plonky3?branch=feat/binary-whir-narrow-gpu-grind)",
  "rand 0.10.1",
  "serde",
  "spin 0.12.3",
@@ -4290,18 +4290,18 @@ dependencies = [
 [[package]]
 name = "p3-mersenne-31"
 version = "0.8.0"
-source = "git+https://github.com/ProjectZKM/Plonky3?rev=bbeebecbe3ca44702bce3dc32a23a9055d2c5b74#bbeebecbe3ca44702bce3dc32a23a9055d2c5b74"
+source = "git+https://github.com/ProjectZKM/Plonky3?branch=feat/binary-whir-narrow-gpu-grind#6dee706a0905774e2649bbd8f8500996399e0c60"
 dependencies = [
  "itertools 0.15.0",
  "num-bigint 0.5.1",
- "p3-dft 0.8.0 (git+https://github.com/ProjectZKM/Plonky3?rev=bbeebecbe3ca44702bce3dc32a23a9055d2c5b74)",
- "p3-field 0.8.0 (git+https://github.com/ProjectZKM/Plonky3?rev=bbeebecbe3ca44702bce3dc32a23a9055d2c5b74)",
- "p3-matrix 0.8.0 (git+https://github.com/ProjectZKM/Plonky3?rev=bbeebecbe3ca44702bce3dc32a23a9055d2c5b74)",
- "p3-mds 0.8.0 (git+https://github.com/ProjectZKM/Plonky3?rev=bbeebecbe3ca44702bce3dc32a23a9055d2c5b74)",
- "p3-poseidon1 0.8.0 (git+https://github.com/ProjectZKM/Plonky3?rev=bbeebecbe3ca44702bce3dc32a23a9055d2c5b74)",
- "p3-poseidon2 0.8.0 (git+https://github.com/ProjectZKM/Plonky3?rev=bbeebecbe3ca44702bce3dc32a23a9055d2c5b74)",
- "p3-symmetric 0.8.0 (git+https://github.com/ProjectZKM/Plonky3?rev=bbeebecbe3ca44702bce3dc32a23a9055d2c5b74)",
- "p3-util 0.8.0 (git+https://github.com/ProjectZKM/Plonky3?rev=bbeebecbe3ca44702bce3dc32a23a9055d2c5b74)",
+ "p3-dft 0.8.0 (git+https://github.com/ProjectZKM/Plonky3?branch=feat/binary-whir-narrow-gpu-grind)",
+ "p3-field 0.8.0 (git+https://github.com/ProjectZKM/Plonky3?branch=feat/binary-whir-narrow-gpu-grind)",
+ "p3-matrix 0.8.0 (git+https://github.com/ProjectZKM/Plonky3?branch=feat/binary-whir-narrow-gpu-grind)",
+ "p3-mds 0.8.0 (git+https://github.com/ProjectZKM/Plonky3?branch=feat/binary-whir-narrow-gpu-grind)",
+ "p3-poseidon1 0.8.0 (git+https://github.com/ProjectZKM/Plonky3?branch=feat/binary-whir-narrow-gpu-grind)",
+ "p3-poseidon2 0.8.0 (git+https://github.com/ProjectZKM/Plonky3?branch=feat/binary-whir-narrow-gpu-grind)",
+ "p3-symmetric 0.8.0 (git+https://github.com/ProjectZKM/Plonky3?branch=feat/binary-whir-narrow-gpu-grind)",
+ "p3-util 0.8.0 (git+https://github.com/ProjectZKM/Plonky3?branch=feat/binary-whir-narrow-gpu-grind)",
  "rand 0.10.1",
  "serde",
 ]
@@ -4309,19 +4309,19 @@ dependencies = [
 [[package]]
 name = "p3-monty-31"
 version = "0.8.0"
-source = "git+https://github.com/ProjectZKM/Plonky3?rev=bbeebecbe3ca44702bce3dc32a23a9055d2c5b74#bbeebecbe3ca44702bce3dc32a23a9055d2c5b74"
+source = "git+https://github.com/ProjectZKM/Plonky3?branch=feat/binary-whir-narrow-gpu-grind#6dee706a0905774e2649bbd8f8500996399e0c60"
 dependencies = [
  "itertools 0.15.0",
  "num-bigint 0.5.1",
- "p3-dft 0.8.0 (git+https://github.com/ProjectZKM/Plonky3?rev=bbeebecbe3ca44702bce3dc32a23a9055d2c5b74)",
- "p3-field 0.8.0 (git+https://github.com/ProjectZKM/Plonky3?rev=bbeebecbe3ca44702bce3dc32a23a9055d2c5b74)",
- "p3-matrix 0.8.0 (git+https://github.com/ProjectZKM/Plonky3?rev=bbeebecbe3ca44702bce3dc32a23a9055d2c5b74)",
- "p3-maybe-rayon 0.8.0 (git+https://github.com/ProjectZKM/Plonky3?rev=bbeebecbe3ca44702bce3dc32a23a9055d2c5b74)",
- "p3-mds 0.8.0 (git+https://github.com/ProjectZKM/Plonky3?rev=bbeebecbe3ca44702bce3dc32a23a9055d2c5b74)",
- "p3-poseidon1 0.8.0 (git+https://github.com/ProjectZKM/Plonky3?rev=bbeebecbe3ca44702bce3dc32a23a9055d2c5b74)",
- "p3-poseidon2 0.8.0 (git+https://github.com/ProjectZKM/Plonky3?rev=bbeebecbe3ca44702bce3dc32a23a9055d2c5b74)",
- "p3-symmetric 0.8.0 (git+https://github.com/ProjectZKM/Plonky3?rev=bbeebecbe3ca44702bce3dc32a23a9055d2c5b74)",
- "p3-util 0.8.0 (git+https://github.com/ProjectZKM/Plonky3?rev=bbeebecbe3ca44702bce3dc32a23a9055d2c5b74)",
+ "p3-dft 0.8.0 (git+https://github.com/ProjectZKM/Plonky3?branch=feat/binary-whir-narrow-gpu-grind)",
+ "p3-field 0.8.0 (git+https://github.com/ProjectZKM/Plonky3?branch=feat/binary-whir-narrow-gpu-grind)",
+ "p3-matrix 0.8.0 (git+https://github.com/ProjectZKM/Plonky3?branch=feat/binary-whir-narrow-gpu-grind)",
+ "p3-maybe-rayon 0.8.0 (git+https://github.com/ProjectZKM/Plonky3?branch=feat/binary-whir-narrow-gpu-grind)",
+ "p3-mds 0.8.0 (git+https://github.com/ProjectZKM/Plonky3?branch=feat/binary-whir-narrow-gpu-grind)",
+ "p3-poseidon1 0.8.0 (git+https://github.com/ProjectZKM/Plonky3?branch=feat/binary-whir-narrow-gpu-grind)",
+ "p3-poseidon2 0.8.0 (git+https://github.com/ProjectZKM/Plonky3?branch=feat/binary-whir-narrow-gpu-grind)",
+ "p3-symmetric 0.8.0 (git+https://github.com/ProjectZKM/Plonky3?branch=feat/binary-whir-narrow-gpu-grind)",
+ "p3-util 0.8.0 (git+https://github.com/ProjectZKM/Plonky3?branch=feat/binary-whir-narrow-gpu-grind)",
  "rand 0.10.1",
  "serde",
  "spin 0.12.3",
@@ -4353,7 +4353,7 @@ dependencies = [
 [[package]]
 name = "p3-multi-stark"
 version = "0.8.0"
-source = "git+https://github.com/ProjectZKM/Plonky3?rev=bbeebecbe3ca44702bce3dc32a23a9055d2c5b74#bbeebecbe3ca44702bce3dc32a23a9055d2c5b74"
+source = "git+https://github.com/ProjectZKM/Plonky3?branch=feat/binary-whir-narrow-gpu-grind#6dee706a0905774e2649bbd8f8500996399e0c60"
 dependencies = [
  "hashbrown 0.17.1",
  "itertools 0.15.0",
@@ -4361,15 +4361,15 @@ dependencies = [
  "p3-bus",
  "p3-challenger",
  "p3-commit",
- "p3-field 0.8.0 (git+https://github.com/ProjectZKM/Plonky3?rev=bbeebecbe3ca44702bce3dc32a23a9055d2c5b74)",
+ "p3-field 0.8.0 (git+https://github.com/ProjectZKM/Plonky3?branch=feat/binary-whir-narrow-gpu-grind)",
  "p3-lookup",
- "p3-matrix 0.8.0 (git+https://github.com/ProjectZKM/Plonky3?rev=bbeebecbe3ca44702bce3dc32a23a9055d2c5b74)",
- "p3-maybe-rayon 0.8.0 (git+https://github.com/ProjectZKM/Plonky3?rev=bbeebecbe3ca44702bce3dc32a23a9055d2c5b74)",
+ "p3-matrix 0.8.0 (git+https://github.com/ProjectZKM/Plonky3?branch=feat/binary-whir-narrow-gpu-grind)",
+ "p3-maybe-rayon 0.8.0 (git+https://github.com/ProjectZKM/Plonky3?branch=feat/binary-whir-narrow-gpu-grind)",
  "p3-multilinear-util",
  "p3-security",
  "p3-sumcheck",
- "p3-symmetric 0.8.0 (git+https://github.com/ProjectZKM/Plonky3?rev=bbeebecbe3ca44702bce3dc32a23a9055d2c5b74)",
- "p3-util 0.8.0 (git+https://github.com/ProjectZKM/Plonky3?rev=bbeebecbe3ca44702bce3dc32a23a9055d2c5b74)",
+ "p3-symmetric 0.8.0 (git+https://github.com/ProjectZKM/Plonky3?branch=feat/binary-whir-narrow-gpu-grind)",
+ "p3-util 0.8.0 (git+https://github.com/ProjectZKM/Plonky3?branch=feat/binary-whir-narrow-gpu-grind)",
  "postcard",
  "serde",
  "thiserror 2.0.18",
@@ -4379,13 +4379,13 @@ dependencies = [
 [[package]]
 name = "p3-multilinear-util"
 version = "0.8.0"
-source = "git+https://github.com/ProjectZKM/Plonky3?rev=bbeebecbe3ca44702bce3dc32a23a9055d2c5b74#bbeebecbe3ca44702bce3dc32a23a9055d2c5b74"
+source = "git+https://github.com/ProjectZKM/Plonky3?branch=feat/binary-whir-narrow-gpu-grind#6dee706a0905774e2649bbd8f8500996399e0c60"
 dependencies = [
  "itertools 0.15.0",
- "p3-field 0.8.0 (git+https://github.com/ProjectZKM/Plonky3?rev=bbeebecbe3ca44702bce3dc32a23a9055d2c5b74)",
- "p3-matrix 0.8.0 (git+https://github.com/ProjectZKM/Plonky3?rev=bbeebecbe3ca44702bce3dc32a23a9055d2c5b74)",
- "p3-maybe-rayon 0.8.0 (git+https://github.com/ProjectZKM/Plonky3?rev=bbeebecbe3ca44702bce3dc32a23a9055d2c5b74)",
- "p3-util 0.8.0 (git+https://github.com/ProjectZKM/Plonky3?rev=bbeebecbe3ca44702bce3dc32a23a9055d2c5b74)",
+ "p3-field 0.8.0 (git+https://github.com/ProjectZKM/Plonky3?branch=feat/binary-whir-narrow-gpu-grind)",
+ "p3-matrix 0.8.0 (git+https://github.com/ProjectZKM/Plonky3?branch=feat/binary-whir-narrow-gpu-grind)",
+ "p3-maybe-rayon 0.8.0 (git+https://github.com/ProjectZKM/Plonky3?branch=feat/binary-whir-narrow-gpu-grind)",
+ "p3-util 0.8.0 (git+https://github.com/ProjectZKM/Plonky3?branch=feat/binary-whir-narrow-gpu-grind)",
  "rand 0.10.1",
  "serde",
 ]
@@ -4393,11 +4393,11 @@ dependencies = [
 [[package]]
 name = "p3-poseidon1"
 version = "0.8.0"
-source = "git+https://github.com/ProjectZKM/Plonky3?rev=bbeebecbe3ca44702bce3dc32a23a9055d2c5b74#bbeebecbe3ca44702bce3dc32a23a9055d2c5b74"
+source = "git+https://github.com/ProjectZKM/Plonky3?branch=feat/binary-whir-narrow-gpu-grind#6dee706a0905774e2649bbd8f8500996399e0c60"
 dependencies = [
- "p3-field 0.8.0 (git+https://github.com/ProjectZKM/Plonky3?rev=bbeebecbe3ca44702bce3dc32a23a9055d2c5b74)",
- "p3-mds 0.8.0 (git+https://github.com/ProjectZKM/Plonky3?rev=bbeebecbe3ca44702bce3dc32a23a9055d2c5b74)",
- "p3-symmetric 0.8.0 (git+https://github.com/ProjectZKM/Plonky3?rev=bbeebecbe3ca44702bce3dc32a23a9055d2c5b74)",
+ "p3-field 0.8.0 (git+https://github.com/ProjectZKM/Plonky3?branch=feat/binary-whir-narrow-gpu-grind)",
+ "p3-mds 0.8.0 (git+https://github.com/ProjectZKM/Plonky3?branch=feat/binary-whir-narrow-gpu-grind)",
+ "p3-symmetric 0.8.0 (git+https://github.com/ProjectZKM/Plonky3?branch=feat/binary-whir-narrow-gpu-grind)",
  "rand 0.10.1",
 ]
 
@@ -4415,14 +4415,14 @@ dependencies = [
 [[package]]
 name = "p3-poseidon1-air"
 version = "0.8.0"
-source = "git+https://github.com/ProjectZKM/Plonky3?rev=bbeebecbe3ca44702bce3dc32a23a9055d2c5b74#bbeebecbe3ca44702bce3dc32a23a9055d2c5b74"
+source = "git+https://github.com/ProjectZKM/Plonky3?branch=feat/binary-whir-narrow-gpu-grind#6dee706a0905774e2649bbd8f8500996399e0c60"
 dependencies = [
  "p3-air",
- "p3-field 0.8.0 (git+https://github.com/ProjectZKM/Plonky3?rev=bbeebecbe3ca44702bce3dc32a23a9055d2c5b74)",
- "p3-matrix 0.8.0 (git+https://github.com/ProjectZKM/Plonky3?rev=bbeebecbe3ca44702bce3dc32a23a9055d2c5b74)",
- "p3-maybe-rayon 0.8.0 (git+https://github.com/ProjectZKM/Plonky3?rev=bbeebecbe3ca44702bce3dc32a23a9055d2c5b74)",
- "p3-mds 0.8.0 (git+https://github.com/ProjectZKM/Plonky3?rev=bbeebecbe3ca44702bce3dc32a23a9055d2c5b74)",
- "p3-poseidon1 0.8.0 (git+https://github.com/ProjectZKM/Plonky3?rev=bbeebecbe3ca44702bce3dc32a23a9055d2c5b74)",
+ "p3-field 0.8.0 (git+https://github.com/ProjectZKM/Plonky3?branch=feat/binary-whir-narrow-gpu-grind)",
+ "p3-matrix 0.8.0 (git+https://github.com/ProjectZKM/Plonky3?branch=feat/binary-whir-narrow-gpu-grind)",
+ "p3-maybe-rayon 0.8.0 (git+https://github.com/ProjectZKM/Plonky3?branch=feat/binary-whir-narrow-gpu-grind)",
+ "p3-mds 0.8.0 (git+https://github.com/ProjectZKM/Plonky3?branch=feat/binary-whir-narrow-gpu-grind)",
+ "p3-poseidon1 0.8.0 (git+https://github.com/ProjectZKM/Plonky3?branch=feat/binary-whir-narrow-gpu-grind)",
  "rand 0.10.1",
  "tracing",
 ]
@@ -4430,12 +4430,12 @@ dependencies = [
 [[package]]
 name = "p3-poseidon2"
 version = "0.8.0"
-source = "git+https://github.com/ProjectZKM/Plonky3?rev=bbeebecbe3ca44702bce3dc32a23a9055d2c5b74#bbeebecbe3ca44702bce3dc32a23a9055d2c5b74"
+source = "git+https://github.com/ProjectZKM/Plonky3?branch=feat/binary-whir-narrow-gpu-grind#6dee706a0905774e2649bbd8f8500996399e0c60"
 dependencies = [
- "p3-field 0.8.0 (git+https://github.com/ProjectZKM/Plonky3?rev=bbeebecbe3ca44702bce3dc32a23a9055d2c5b74)",
- "p3-mds 0.8.0 (git+https://github.com/ProjectZKM/Plonky3?rev=bbeebecbe3ca44702bce3dc32a23a9055d2c5b74)",
- "p3-symmetric 0.8.0 (git+https://github.com/ProjectZKM/Plonky3?rev=bbeebecbe3ca44702bce3dc32a23a9055d2c5b74)",
- "p3-util 0.8.0 (git+https://github.com/ProjectZKM/Plonky3?rev=bbeebecbe3ca44702bce3dc32a23a9055d2c5b74)",
+ "p3-field 0.8.0 (git+https://github.com/ProjectZKM/Plonky3?branch=feat/binary-whir-narrow-gpu-grind)",
+ "p3-mds 0.8.0 (git+https://github.com/ProjectZKM/Plonky3?branch=feat/binary-whir-narrow-gpu-grind)",
+ "p3-symmetric 0.8.0 (git+https://github.com/ProjectZKM/Plonky3?branch=feat/binary-whir-narrow-gpu-grind)",
+ "p3-util 0.8.0 (git+https://github.com/ProjectZKM/Plonky3?branch=feat/binary-whir-narrow-gpu-grind)",
  "rand 0.10.1",
  "thiserror 2.0.18",
 ]
@@ -4456,13 +4456,13 @@ dependencies = [
 [[package]]
 name = "p3-poseidon2-air"
 version = "0.8.0"
-source = "git+https://github.com/ProjectZKM/Plonky3?rev=bbeebecbe3ca44702bce3dc32a23a9055d2c5b74#bbeebecbe3ca44702bce3dc32a23a9055d2c5b74"
+source = "git+https://github.com/ProjectZKM/Plonky3?branch=feat/binary-whir-narrow-gpu-grind#6dee706a0905774e2649bbd8f8500996399e0c60"
 dependencies = [
  "p3-air",
- "p3-field 0.8.0 (git+https://github.com/ProjectZKM/Plonky3?rev=bbeebecbe3ca44702bce3dc32a23a9055d2c5b74)",
- "p3-matrix 0.8.0 (git+https://github.com/ProjectZKM/Plonky3?rev=bbeebecbe3ca44702bce3dc32a23a9055d2c5b74)",
- "p3-maybe-rayon 0.8.0 (git+https://github.com/ProjectZKM/Plonky3?rev=bbeebecbe3ca44702bce3dc32a23a9055d2c5b74)",
- "p3-poseidon2 0.8.0 (git+https://github.com/ProjectZKM/Plonky3?rev=bbeebecbe3ca44702bce3dc32a23a9055d2c5b74)",
+ "p3-field 0.8.0 (git+https://github.com/ProjectZKM/Plonky3?branch=feat/binary-whir-narrow-gpu-grind)",
+ "p3-matrix 0.8.0 (git+https://github.com/ProjectZKM/Plonky3?branch=feat/binary-whir-narrow-gpu-grind)",
+ "p3-maybe-rayon 0.8.0 (git+https://github.com/ProjectZKM/Plonky3?branch=feat/binary-whir-narrow-gpu-grind)",
+ "p3-poseidon2 0.8.0 (git+https://github.com/ProjectZKM/Plonky3?branch=feat/binary-whir-narrow-gpu-grind)",
  "rand 0.10.1",
  "thiserror 2.0.18",
  "tracing",
@@ -4471,12 +4471,12 @@ dependencies = [
 [[package]]
 name = "p3-security"
 version = "0.8.0"
-source = "git+https://github.com/ProjectZKM/Plonky3?rev=bbeebecbe3ca44702bce3dc32a23a9055d2c5b74#bbeebecbe3ca44702bce3dc32a23a9055d2c5b74"
+source = "git+https://github.com/ProjectZKM/Plonky3?branch=feat/binary-whir-narrow-gpu-grind#6dee706a0905774e2649bbd8f8500996399e0c60"
 dependencies = [
  "libm",
  "p3-air",
  "p3-commit",
- "p3-field 0.8.0 (git+https://github.com/ProjectZKM/Plonky3?rev=bbeebecbe3ca44702bce3dc32a23a9055d2c5b74)",
+ "p3-field 0.8.0 (git+https://github.com/ProjectZKM/Plonky3?branch=feat/binary-whir-narrow-gpu-grind)",
  "serde",
  "thiserror 2.0.18",
 ]
@@ -4484,12 +4484,12 @@ dependencies = [
 [[package]]
 name = "p3-sha256-air"
 version = "0.8.0"
-source = "git+https://github.com/ProjectZKM/Plonky3?rev=bbeebecbe3ca44702bce3dc32a23a9055d2c5b74#bbeebecbe3ca44702bce3dc32a23a9055d2c5b74"
+source = "git+https://github.com/ProjectZKM/Plonky3?branch=feat/binary-whir-narrow-gpu-grind#6dee706a0905774e2649bbd8f8500996399e0c60"
 dependencies = [
  "p3-air",
- "p3-field 0.8.0 (git+https://github.com/ProjectZKM/Plonky3?rev=bbeebecbe3ca44702bce3dc32a23a9055d2c5b74)",
- "p3-matrix 0.8.0 (git+https://github.com/ProjectZKM/Plonky3?rev=bbeebecbe3ca44702bce3dc32a23a9055d2c5b74)",
- "p3-maybe-rayon 0.8.0 (git+https://github.com/ProjectZKM/Plonky3?rev=bbeebecbe3ca44702bce3dc32a23a9055d2c5b74)",
+ "p3-field 0.8.0 (git+https://github.com/ProjectZKM/Plonky3?branch=feat/binary-whir-narrow-gpu-grind)",
+ "p3-matrix 0.8.0 (git+https://github.com/ProjectZKM/Plonky3?branch=feat/binary-whir-narrow-gpu-grind)",
+ "p3-maybe-rayon 0.8.0 (git+https://github.com/ProjectZKM/Plonky3?branch=feat/binary-whir-narrow-gpu-grind)",
  "rand 0.10.1",
  "tracing",
 ]
@@ -4497,19 +4497,19 @@ dependencies = [
 [[package]]
 name = "p3-stir"
 version = "0.8.0"
-source = "git+https://github.com/ProjectZKM/Plonky3?rev=bbeebecbe3ca44702bce3dc32a23a9055d2c5b74#bbeebecbe3ca44702bce3dc32a23a9055d2c5b74"
+source = "git+https://github.com/ProjectZKM/Plonky3?branch=feat/binary-whir-narrow-gpu-grind#6dee706a0905774e2649bbd8f8500996399e0c60"
 dependencies = [
  "itertools 0.15.0",
  "libm",
  "p3-challenger",
  "p3-commit",
- "p3-dft 0.8.0 (git+https://github.com/ProjectZKM/Plonky3?rev=bbeebecbe3ca44702bce3dc32a23a9055d2c5b74)",
- "p3-field 0.8.0 (git+https://github.com/ProjectZKM/Plonky3?rev=bbeebecbe3ca44702bce3dc32a23a9055d2c5b74)",
- "p3-matrix 0.8.0 (git+https://github.com/ProjectZKM/Plonky3?rev=bbeebecbe3ca44702bce3dc32a23a9055d2c5b74)",
- "p3-maybe-rayon 0.8.0 (git+https://github.com/ProjectZKM/Plonky3?rev=bbeebecbe3ca44702bce3dc32a23a9055d2c5b74)",
+ "p3-dft 0.8.0 (git+https://github.com/ProjectZKM/Plonky3?branch=feat/binary-whir-narrow-gpu-grind)",
+ "p3-field 0.8.0 (git+https://github.com/ProjectZKM/Plonky3?branch=feat/binary-whir-narrow-gpu-grind)",
+ "p3-matrix 0.8.0 (git+https://github.com/ProjectZKM/Plonky3?branch=feat/binary-whir-narrow-gpu-grind)",
+ "p3-maybe-rayon 0.8.0 (git+https://github.com/ProjectZKM/Plonky3?branch=feat/binary-whir-narrow-gpu-grind)",
  "p3-security",
- "p3-symmetric 0.8.0 (git+https://github.com/ProjectZKM/Plonky3?rev=bbeebecbe3ca44702bce3dc32a23a9055d2c5b74)",
- "p3-util 0.8.0 (git+https://github.com/ProjectZKM/Plonky3?rev=bbeebecbe3ca44702bce3dc32a23a9055d2c5b74)",
+ "p3-symmetric 0.8.0 (git+https://github.com/ProjectZKM/Plonky3?branch=feat/binary-whir-narrow-gpu-grind)",
+ "p3-util 0.8.0 (git+https://github.com/ProjectZKM/Plonky3?branch=feat/binary-whir-narrow-gpu-grind)",
  "serde",
  "spin 0.12.3",
  "thiserror 2.0.18",
@@ -4519,18 +4519,18 @@ dependencies = [
 [[package]]
 name = "p3-sumcheck"
 version = "0.8.0"
-source = "git+https://github.com/ProjectZKM/Plonky3?rev=bbeebecbe3ca44702bce3dc32a23a9055d2c5b74#bbeebecbe3ca44702bce3dc32a23a9055d2c5b74"
+source = "git+https://github.com/ProjectZKM/Plonky3?branch=feat/binary-whir-narrow-gpu-grind#6dee706a0905774e2649bbd8f8500996399e0c60"
 dependencies = [
  "itertools 0.15.0",
  "p3-binary-field",
  "p3-challenger",
  "p3-commit",
- "p3-field 0.8.0 (git+https://github.com/ProjectZKM/Plonky3?rev=bbeebecbe3ca44702bce3dc32a23a9055d2c5b74)",
- "p3-matrix 0.8.0 (git+https://github.com/ProjectZKM/Plonky3?rev=bbeebecbe3ca44702bce3dc32a23a9055d2c5b74)",
- "p3-maybe-rayon 0.8.0 (git+https://github.com/ProjectZKM/Plonky3?rev=bbeebecbe3ca44702bce3dc32a23a9055d2c5b74)",
+ "p3-field 0.8.0 (git+https://github.com/ProjectZKM/Plonky3?branch=feat/binary-whir-narrow-gpu-grind)",
+ "p3-matrix 0.8.0 (git+https://github.com/ProjectZKM/Plonky3?branch=feat/binary-whir-narrow-gpu-grind)",
+ "p3-maybe-rayon 0.8.0 (git+https://github.com/ProjectZKM/Plonky3?branch=feat/binary-whir-narrow-gpu-grind)",
  "p3-multilinear-util",
  "p3-security",
- "p3-util 0.8.0 (git+https://github.com/ProjectZKM/Plonky3?rev=bbeebecbe3ca44702bce3dc32a23a9055d2c5b74)",
+ "p3-util 0.8.0 (git+https://github.com/ProjectZKM/Plonky3?branch=feat/binary-whir-narrow-gpu-grind)",
  "p3-zk-codes",
  "rand 0.10.1",
  "serde",
@@ -4541,11 +4541,11 @@ dependencies = [
 [[package]]
 name = "p3-symmetric"
 version = "0.8.0"
-source = "git+https://github.com/ProjectZKM/Plonky3?rev=bbeebecbe3ca44702bce3dc32a23a9055d2c5b74#bbeebecbe3ca44702bce3dc32a23a9055d2c5b74"
+source = "git+https://github.com/ProjectZKM/Plonky3?branch=feat/binary-whir-narrow-gpu-grind#6dee706a0905774e2649bbd8f8500996399e0c60"
 dependencies = [
  "itertools 0.15.0",
- "p3-field 0.8.0 (git+https://github.com/ProjectZKM/Plonky3?rev=bbeebecbe3ca44702bce3dc32a23a9055d2c5b74)",
- "p3-util 0.8.0 (git+https://github.com/ProjectZKM/Plonky3?rev=bbeebecbe3ca44702bce3dc32a23a9055d2c5b74)",
+ "p3-field 0.8.0 (git+https://github.com/ProjectZKM/Plonky3?branch=feat/binary-whir-narrow-gpu-grind)",
+ "p3-util 0.8.0 (git+https://github.com/ProjectZKM/Plonky3?branch=feat/binary-whir-narrow-gpu-grind)",
  "serde",
  "thiserror 2.0.18",
 ]
@@ -4565,17 +4565,17 @@ dependencies = [
 [[package]]
 name = "p3-uni-stark"
 version = "0.8.0"
-source = "git+https://github.com/ProjectZKM/Plonky3?rev=bbeebecbe3ca44702bce3dc32a23a9055d2c5b74#bbeebecbe3ca44702bce3dc32a23a9055d2c5b74"
+source = "git+https://github.com/ProjectZKM/Plonky3?branch=feat/binary-whir-narrow-gpu-grind#6dee706a0905774e2649bbd8f8500996399e0c60"
 dependencies = [
  "itertools 0.15.0",
  "p3-air",
  "p3-challenger",
  "p3-commit",
- "p3-field 0.8.0 (git+https://github.com/ProjectZKM/Plonky3?rev=bbeebecbe3ca44702bce3dc32a23a9055d2c5b74)",
- "p3-matrix 0.8.0 (git+https://github.com/ProjectZKM/Plonky3?rev=bbeebecbe3ca44702bce3dc32a23a9055d2c5b74)",
- "p3-maybe-rayon 0.8.0 (git+https://github.com/ProjectZKM/Plonky3?rev=bbeebecbe3ca44702bce3dc32a23a9055d2c5b74)",
+ "p3-field 0.8.0 (git+https://github.com/ProjectZKM/Plonky3?branch=feat/binary-whir-narrow-gpu-grind)",
+ "p3-matrix 0.8.0 (git+https://github.com/ProjectZKM/Plonky3?branch=feat/binary-whir-narrow-gpu-grind)",
+ "p3-maybe-rayon 0.8.0 (git+https://github.com/ProjectZKM/Plonky3?branch=feat/binary-whir-narrow-gpu-grind)",
  "p3-security",
- "p3-util 0.8.0 (git+https://github.com/ProjectZKM/Plonky3?rev=bbeebecbe3ca44702bce3dc32a23a9055d2c5b74)",
+ "p3-util 0.8.0 (git+https://github.com/ProjectZKM/Plonky3?branch=feat/binary-whir-narrow-gpu-grind)",
  "serde",
  "thiserror 2.0.18",
  "tracing",
@@ -4584,9 +4584,9 @@ dependencies = [
 [[package]]
 name = "p3-util"
 version = "0.8.0"
-source = "git+https://github.com/ProjectZKM/Plonky3?rev=bbeebecbe3ca44702bce3dc32a23a9055d2c5b74#bbeebecbe3ca44702bce3dc32a23a9055d2c5b74"
+source = "git+https://github.com/ProjectZKM/Plonky3?branch=feat/binary-whir-narrow-gpu-grind#6dee706a0905774e2649bbd8f8500996399e0c60"
 dependencies = [
- "p3-maybe-rayon 0.8.0 (git+https://github.com/ProjectZKM/Plonky3?rev=bbeebecbe3ca44702bce3dc32a23a9055d2c5b74)",
+ "p3-maybe-rayon 0.8.0 (git+https://github.com/ProjectZKM/Plonky3?branch=feat/binary-whir-narrow-gpu-grind)",
  "serde",
 ]
 
@@ -4602,22 +4602,22 @@ dependencies = [
 [[package]]
 name = "p3-whir"
 version = "0.8.0"
-source = "git+https://github.com/ProjectZKM/Plonky3?rev=bbeebecbe3ca44702bce3dc32a23a9055d2c5b74#bbeebecbe3ca44702bce3dc32a23a9055d2c5b74"
+source = "git+https://github.com/ProjectZKM/Plonky3?branch=feat/binary-whir-narrow-gpu-grind#6dee706a0905774e2649bbd8f8500996399e0c60"
 dependencies = [
  "itertools 0.15.0",
  "libm",
  "p3-challenger",
  "p3-commit",
- "p3-dft 0.8.0 (git+https://github.com/ProjectZKM/Plonky3?rev=bbeebecbe3ca44702bce3dc32a23a9055d2c5b74)",
- "p3-field 0.8.0 (git+https://github.com/ProjectZKM/Plonky3?rev=bbeebecbe3ca44702bce3dc32a23a9055d2c5b74)",
- "p3-matrix 0.8.0 (git+https://github.com/ProjectZKM/Plonky3?rev=bbeebecbe3ca44702bce3dc32a23a9055d2c5b74)",
- "p3-maybe-rayon 0.8.0 (git+https://github.com/ProjectZKM/Plonky3?rev=bbeebecbe3ca44702bce3dc32a23a9055d2c5b74)",
+ "p3-dft 0.8.0 (git+https://github.com/ProjectZKM/Plonky3?branch=feat/binary-whir-narrow-gpu-grind)",
+ "p3-field 0.8.0 (git+https://github.com/ProjectZKM/Plonky3?branch=feat/binary-whir-narrow-gpu-grind)",
+ "p3-matrix 0.8.0 (git+https://github.com/ProjectZKM/Plonky3?branch=feat/binary-whir-narrow-gpu-grind)",
+ "p3-maybe-rayon 0.8.0 (git+https://github.com/ProjectZKM/Plonky3?branch=feat/binary-whir-narrow-gpu-grind)",
  "p3-merkle-tree",
  "p3-multilinear-util",
  "p3-security",
  "p3-sumcheck",
- "p3-symmetric 0.8.0 (git+https://github.com/ProjectZKM/Plonky3?rev=bbeebecbe3ca44702bce3dc32a23a9055d2c5b74)",
- "p3-util 0.8.0 (git+https://github.com/ProjectZKM/Plonky3?rev=bbeebecbe3ca44702bce3dc32a23a9055d2c5b74)",
+ "p3-symmetric 0.8.0 (git+https://github.com/ProjectZKM/Plonky3?branch=feat/binary-whir-narrow-gpu-grind)",
+ "p3-util 0.8.0 (git+https://github.com/ProjectZKM/Plonky3?branch=feat/binary-whir-narrow-gpu-grind)",
  "p3-zk-codes",
  "rand 0.10.1",
  "serde",
@@ -4629,12 +4629,12 @@ dependencies = [
 [[package]]
 name = "p3-zk-codes"
 version = "0.8.0"
-source = "git+https://github.com/ProjectZKM/Plonky3?rev=bbeebecbe3ca44702bce3dc32a23a9055d2c5b74#bbeebecbe3ca44702bce3dc32a23a9055d2c5b74"
+source = "git+https://github.com/ProjectZKM/Plonky3?branch=feat/binary-whir-narrow-gpu-grind#6dee706a0905774e2649bbd8f8500996399e0c60"
 dependencies = [
- "p3-dft 0.8.0 (git+https://github.com/ProjectZKM/Plonky3?rev=bbeebecbe3ca44702bce3dc32a23a9055d2c5b74)",
- "p3-field 0.8.0 (git+https://github.com/ProjectZKM/Plonky3?rev=bbeebecbe3ca44702bce3dc32a23a9055d2c5b74)",
- "p3-matrix 0.8.0 (git+https://github.com/ProjectZKM/Plonky3?rev=bbeebecbe3ca44702bce3dc32a23a9055d2c5b74)",
- "p3-util 0.8.0 (git+https://github.com/ProjectZKM/Plonky3?rev=bbeebecbe3ca44702bce3dc32a23a9055d2c5b74)",
+ "p3-dft 0.8.0 (git+https://github.com/ProjectZKM/Plonky3?branch=feat/binary-whir-narrow-gpu-grind)",
+ "p3-field 0.8.0 (git+https://github.com/ProjectZKM/Plonky3?branch=feat/binary-whir-narrow-gpu-grind)",
+ "p3-matrix 0.8.0 (git+https://github.com/ProjectZKM/Plonky3?branch=feat/binary-whir-narrow-gpu-grind)",
+ "p3-util 0.8.0 (git+https://github.com/ProjectZKM/Plonky3?branch=feat/binary-whir-narrow-gpu-grind)",
  "rand 0.10.1",
 ]
 
@@ -7989,15 +7989,15 @@ dependencies = [
  "p3-bus",
  "p3-challenger",
  "p3-examples",
- "p3-field 0.8.0 (git+https://github.com/ProjectZKM/Plonky3?rev=bbeebecbe3ca44702bce3dc32a23a9055d2c5b74)",
- "p3-koala-bear 0.8.0 (git+https://github.com/ProjectZKM/Plonky3?rev=bbeebecbe3ca44702bce3dc32a23a9055d2c5b74)",
+ "p3-field 0.8.0 (git+https://github.com/ProjectZKM/Plonky3?branch=feat/binary-whir-narrow-gpu-grind)",
+ "p3-koala-bear 0.8.0 (git+https://github.com/ProjectZKM/Plonky3?branch=feat/binary-whir-narrow-gpu-grind)",
  "p3-lookup",
- "p3-matrix 0.8.0 (git+https://github.com/ProjectZKM/Plonky3?rev=bbeebecbe3ca44702bce3dc32a23a9055d2c5b74)",
- "p3-maybe-rayon 0.8.0 (git+https://github.com/ProjectZKM/Plonky3?rev=bbeebecbe3ca44702bce3dc32a23a9055d2c5b74)",
+ "p3-matrix 0.8.0 (git+https://github.com/ProjectZKM/Plonky3?branch=feat/binary-whir-narrow-gpu-grind)",
+ "p3-maybe-rayon 0.8.0 (git+https://github.com/ProjectZKM/Plonky3?branch=feat/binary-whir-narrow-gpu-grind)",
  "p3-merkle-tree",
  "p3-multi-stark",
  "p3-sumcheck",
- "p3-symmetric 0.8.0 (git+https://github.com/ProjectZKM/Plonky3?rev=bbeebecbe3ca44702bce3dc32a23a9055d2c5b74)",
+ "p3-symmetric 0.8.0 (git+https://github.com/ProjectZKM/Plonky3?branch=feat/binary-whir-narrow-gpu-grind)",
  "p3-whir",
  "postcard",
  "serde",
@@ -8035,10 +8035,10 @@ dependencies = [
  "nohash-hasher",
  "num",
  "num_enum",
- "p3-field 0.8.0 (git+https://github.com/ProjectZKM/Plonky3?rev=bbeebecbe3ca44702bce3dc32a23a9055d2c5b74)",
- "p3-koala-bear 0.8.0 (git+https://github.com/ProjectZKM/Plonky3?rev=bbeebecbe3ca44702bce3dc32a23a9055d2c5b74)",
- "p3-maybe-rayon 0.8.0 (git+https://github.com/ProjectZKM/Plonky3?rev=bbeebecbe3ca44702bce3dc32a23a9055d2c5b74)",
- "p3-symmetric 0.8.0 (git+https://github.com/ProjectZKM/Plonky3?rev=bbeebecbe3ca44702bce3dc32a23a9055d2c5b74)",
+ "p3-field 0.8.0 (git+https://github.com/ProjectZKM/Plonky3?branch=feat/binary-whir-narrow-gpu-grind)",
+ "p3-koala-bear 0.8.0 (git+https://github.com/ProjectZKM/Plonky3?branch=feat/binary-whir-narrow-gpu-grind)",
+ "p3-maybe-rayon 0.8.0 (git+https://github.com/ProjectZKM/Plonky3?branch=feat/binary-whir-narrow-gpu-grind)",
+ "p3-symmetric 0.8.0 (git+https://github.com/ProjectZKM/Plonky3?branch=feat/binary-whir-narrow-gpu-grind)",
  "rustc-hash 2.1.2",
  "serde",
  "serde_json",
@@ -8086,14 +8086,14 @@ dependencies = [
  "p3-air",
  "p3-challenger",
  "p3-commit",
- "p3-field 0.8.0 (git+https://github.com/ProjectZKM/Plonky3?rev=bbeebecbe3ca44702bce3dc32a23a9055d2c5b74)",
+ "p3-field 0.8.0 (git+https://github.com/ProjectZKM/Plonky3?branch=feat/binary-whir-narrow-gpu-grind)",
  "p3-keccak-air",
- "p3-koala-bear 0.8.0 (git+https://github.com/ProjectZKM/Plonky3?rev=bbeebecbe3ca44702bce3dc32a23a9055d2c5b74)",
- "p3-matrix 0.8.0 (git+https://github.com/ProjectZKM/Plonky3?rev=bbeebecbe3ca44702bce3dc32a23a9055d2c5b74)",
- "p3-maybe-rayon 0.8.0 (git+https://github.com/ProjectZKM/Plonky3?rev=bbeebecbe3ca44702bce3dc32a23a9055d2c5b74)",
- "p3-poseidon2 0.8.0 (git+https://github.com/ProjectZKM/Plonky3?rev=bbeebecbe3ca44702bce3dc32a23a9055d2c5b74)",
+ "p3-koala-bear 0.8.0 (git+https://github.com/ProjectZKM/Plonky3?branch=feat/binary-whir-narrow-gpu-grind)",
+ "p3-matrix 0.8.0 (git+https://github.com/ProjectZKM/Plonky3?branch=feat/binary-whir-narrow-gpu-grind)",
+ "p3-maybe-rayon 0.8.0 (git+https://github.com/ProjectZKM/Plonky3?branch=feat/binary-whir-narrow-gpu-grind)",
+ "p3-poseidon2 0.8.0 (git+https://github.com/ProjectZKM/Plonky3?branch=feat/binary-whir-narrow-gpu-grind)",
  "p3-uni-stark",
- "p3-util 0.8.0 (git+https://github.com/ProjectZKM/Plonky3?rev=bbeebecbe3ca44702bce3dc32a23a9055d2c5b74)",
+ "p3-util 0.8.0 (git+https://github.com/ProjectZKM/Plonky3?branch=feat/binary-whir-narrow-gpu-grind)",
  "rayon",
  "rayon-scan",
  "serde",
@@ -8146,7 +8146,7 @@ dependencies = [
  "k256",
  "num",
  "p256",
- "p3-field 0.8.0 (git+https://github.com/ProjectZKM/Plonky3?rev=bbeebecbe3ca44702bce3dc32a23a9055d2c5b74)",
+ "p3-field 0.8.0 (git+https://github.com/ProjectZKM/Plonky3?branch=feat/binary-whir-narrow-gpu-grind)",
  "serde",
  "snowbridge-amcl",
  "thiserror 1.0.69",
@@ -8204,17 +8204,17 @@ dependencies = [
  "p3-blake3",
  "p3-challenger",
  "p3-commit",
- "p3-dft 0.8.0 (git+https://github.com/ProjectZKM/Plonky3?rev=bbeebecbe3ca44702bce3dc32a23a9055d2c5b74)",
- "p3-field 0.8.0 (git+https://github.com/ProjectZKM/Plonky3?rev=bbeebecbe3ca44702bce3dc32a23a9055d2c5b74)",
+ "p3-dft 0.8.0 (git+https://github.com/ProjectZKM/Plonky3?branch=feat/binary-whir-narrow-gpu-grind)",
+ "p3-field 0.8.0 (git+https://github.com/ProjectZKM/Plonky3?branch=feat/binary-whir-narrow-gpu-grind)",
  "p3-fri",
- "p3-koala-bear 0.8.0 (git+https://github.com/ProjectZKM/Plonky3?rev=bbeebecbe3ca44702bce3dc32a23a9055d2c5b74)",
- "p3-matrix 0.8.0 (git+https://github.com/ProjectZKM/Plonky3?rev=bbeebecbe3ca44702bce3dc32a23a9055d2c5b74)",
- "p3-maybe-rayon 0.8.0 (git+https://github.com/ProjectZKM/Plonky3?rev=bbeebecbe3ca44702bce3dc32a23a9055d2c5b74)",
+ "p3-koala-bear 0.8.0 (git+https://github.com/ProjectZKM/Plonky3?branch=feat/binary-whir-narrow-gpu-grind)",
+ "p3-matrix 0.8.0 (git+https://github.com/ProjectZKM/Plonky3?branch=feat/binary-whir-narrow-gpu-grind)",
+ "p3-maybe-rayon 0.8.0 (git+https://github.com/ProjectZKM/Plonky3?branch=feat/binary-whir-narrow-gpu-grind)",
  "p3-merkle-tree",
- "p3-poseidon2 0.8.0 (git+https://github.com/ProjectZKM/Plonky3?rev=bbeebecbe3ca44702bce3dc32a23a9055d2c5b74)",
- "p3-symmetric 0.8.0 (git+https://github.com/ProjectZKM/Plonky3?rev=bbeebecbe3ca44702bce3dc32a23a9055d2c5b74)",
+ "p3-poseidon2 0.8.0 (git+https://github.com/ProjectZKM/Plonky3?branch=feat/binary-whir-narrow-gpu-grind)",
+ "p3-symmetric 0.8.0 (git+https://github.com/ProjectZKM/Plonky3?branch=feat/binary-whir-narrow-gpu-grind)",
  "p3-uni-stark",
- "p3-util 0.8.0 (git+https://github.com/ProjectZKM/Plonky3?rev=bbeebecbe3ca44702bce3dc32a23a9055d2c5b74)",
+ "p3-util 0.8.0 (git+https://github.com/ProjectZKM/Plonky3?branch=feat/binary-whir-narrow-gpu-grind)",
  "rayon",
  "rayon-scan",
  "rmp-serde",
@@ -8233,7 +8233,7 @@ name = "zkm-poly"
 version = "2.1.0"
 dependencies = [
  "itertools 0.13.0",
- "p3-field 0.8.0 (git+https://github.com/ProjectZKM/Plonky3?rev=bbeebecbe3ca44702bce3dc32a23a9055d2c5b74)",
+ "p3-field 0.8.0 (git+https://github.com/ProjectZKM/Plonky3?branch=feat/binary-whir-narrow-gpu-grind)",
 ]
 
 [[package]]
@@ -8265,11 +8265,11 @@ dependencies = [
  "hex",
  "lazy_static",
  "num-bigint 0.5.1",
- "p3-field 0.8.0 (git+https://github.com/ProjectZKM/Plonky3?rev=bbeebecbe3ca44702bce3dc32a23a9055d2c5b74)",
- "p3-koala-bear 0.8.0 (git+https://github.com/ProjectZKM/Plonky3?rev=bbeebecbe3ca44702bce3dc32a23a9055d2c5b74)",
- "p3-monty-31 0.8.0 (git+https://github.com/ProjectZKM/Plonky3?rev=bbeebecbe3ca44702bce3dc32a23a9055d2c5b74)",
- "p3-poseidon2 0.8.0 (git+https://github.com/ProjectZKM/Plonky3?rev=bbeebecbe3ca44702bce3dc32a23a9055d2c5b74)",
- "p3-symmetric 0.8.0 (git+https://github.com/ProjectZKM/Plonky3?rev=bbeebecbe3ca44702bce3dc32a23a9055d2c5b74)",
+ "p3-field 0.8.0 (git+https://github.com/ProjectZKM/Plonky3?branch=feat/binary-whir-narrow-gpu-grind)",
+ "p3-koala-bear 0.8.0 (git+https://github.com/ProjectZKM/Plonky3?branch=feat/binary-whir-narrow-gpu-grind)",
+ "p3-monty-31 0.8.0 (git+https://github.com/ProjectZKM/Plonky3?branch=feat/binary-whir-narrow-gpu-grind)",
+ "p3-poseidon2 0.8.0 (git+https://github.com/ProjectZKM/Plonky3?branch=feat/binary-whir-narrow-gpu-grind)",
+ "p3-symmetric 0.8.0 (git+https://github.com/ProjectZKM/Plonky3?branch=feat/binary-whir-narrow-gpu-grind)",
  "serde",
  "sha2 0.10.8",
  "tracing",
@@ -8291,12 +8291,12 @@ dependencies = [
  "p3-bn254",
  "p3-challenger",
  "p3-commit",
- "p3-field 0.8.0 (git+https://github.com/ProjectZKM/Plonky3?rev=bbeebecbe3ca44702bce3dc32a23a9055d2c5b74)",
- "p3-koala-bear 0.8.0 (git+https://github.com/ProjectZKM/Plonky3?rev=bbeebecbe3ca44702bce3dc32a23a9055d2c5b74)",
- "p3-matrix 0.8.0 (git+https://github.com/ProjectZKM/Plonky3?rev=bbeebecbe3ca44702bce3dc32a23a9055d2c5b74)",
- "p3-symmetric 0.8.0 (git+https://github.com/ProjectZKM/Plonky3?rev=bbeebecbe3ca44702bce3dc32a23a9055d2c5b74)",
+ "p3-field 0.8.0 (git+https://github.com/ProjectZKM/Plonky3?branch=feat/binary-whir-narrow-gpu-grind)",
+ "p3-koala-bear 0.8.0 (git+https://github.com/ProjectZKM/Plonky3?branch=feat/binary-whir-narrow-gpu-grind)",
+ "p3-matrix 0.8.0 (git+https://github.com/ProjectZKM/Plonky3?branch=feat/binary-whir-narrow-gpu-grind)",
+ "p3-symmetric 0.8.0 (git+https://github.com/ProjectZKM/Plonky3?branch=feat/binary-whir-narrow-gpu-grind)",
  "p3-uni-stark",
- "p3-util 0.8.0 (git+https://github.com/ProjectZKM/Plonky3?rev=bbeebecbe3ca44702bce3dc32a23a9055d2c5b74)",
+ "p3-util 0.8.0 (git+https://github.com/ProjectZKM/Plonky3?branch=feat/binary-whir-narrow-gpu-grind)",
  "rayon",
  "serde",
  "serde_json",
@@ -8325,13 +8325,13 @@ dependencies = [
  "p3-bn254",
  "p3-challenger",
  "p3-commit",
- "p3-dft 0.8.0 (git+https://github.com/ProjectZKM/Plonky3?rev=bbeebecbe3ca44702bce3dc32a23a9055d2c5b74)",
- "p3-field 0.8.0 (git+https://github.com/ProjectZKM/Plonky3?rev=bbeebecbe3ca44702bce3dc32a23a9055d2c5b74)",
+ "p3-dft 0.8.0 (git+https://github.com/ProjectZKM/Plonky3?branch=feat/binary-whir-narrow-gpu-grind)",
+ "p3-field 0.8.0 (git+https://github.com/ProjectZKM/Plonky3?branch=feat/binary-whir-narrow-gpu-grind)",
  "p3-fri",
- "p3-koala-bear 0.8.0 (git+https://github.com/ProjectZKM/Plonky3?rev=bbeebecbe3ca44702bce3dc32a23a9055d2c5b74)",
- "p3-matrix 0.8.0 (git+https://github.com/ProjectZKM/Plonky3?rev=bbeebecbe3ca44702bce3dc32a23a9055d2c5b74)",
- "p3-symmetric 0.8.0 (git+https://github.com/ProjectZKM/Plonky3?rev=bbeebecbe3ca44702bce3dc32a23a9055d2c5b74)",
- "p3-util 0.8.0 (git+https://github.com/ProjectZKM/Plonky3?rev=bbeebecbe3ca44702bce3dc32a23a9055d2c5b74)",
+ "p3-koala-bear 0.8.0 (git+https://github.com/ProjectZKM/Plonky3?branch=feat/binary-whir-narrow-gpu-grind)",
+ "p3-matrix 0.8.0 (git+https://github.com/ProjectZKM/Plonky3?branch=feat/binary-whir-narrow-gpu-grind)",
+ "p3-symmetric 0.8.0 (git+https://github.com/ProjectZKM/Plonky3?branch=feat/binary-whir-narrow-gpu-grind)",
+ "p3-util 0.8.0 (git+https://github.com/ProjectZKM/Plonky3?branch=feat/binary-whir-narrow-gpu-grind)",
  "rayon",
  "serde",
  "tracing",
@@ -8351,9 +8351,9 @@ dependencies = [
  "backtrace",
  "itertools 0.13.0",
  "p3-bn254",
- "p3-field 0.8.0 (git+https://github.com/ProjectZKM/Plonky3?rev=bbeebecbe3ca44702bce3dc32a23a9055d2c5b74)",
- "p3-koala-bear 0.8.0 (git+https://github.com/ProjectZKM/Plonky3?rev=bbeebecbe3ca44702bce3dc32a23a9055d2c5b74)",
- "p3-symmetric 0.8.0 (git+https://github.com/ProjectZKM/Plonky3?rev=bbeebecbe3ca44702bce3dc32a23a9055d2c5b74)",
+ "p3-field 0.8.0 (git+https://github.com/ProjectZKM/Plonky3?branch=feat/binary-whir-narrow-gpu-grind)",
+ "p3-koala-bear 0.8.0 (git+https://github.com/ProjectZKM/Plonky3?branch=feat/binary-whir-narrow-gpu-grind)",
+ "p3-symmetric 0.8.0 (git+https://github.com/ProjectZKM/Plonky3?branch=feat/binary-whir-narrow-gpu-grind)",
  "serde",
  "tracing",
  "vec_map",
@@ -8377,17 +8377,17 @@ dependencies = [
  "p3-bn254",
  "p3-challenger",
  "p3-commit",
- "p3-dft 0.8.0 (git+https://github.com/ProjectZKM/Plonky3?rev=bbeebecbe3ca44702bce3dc32a23a9055d2c5b74)",
- "p3-field 0.8.0 (git+https://github.com/ProjectZKM/Plonky3?rev=bbeebecbe3ca44702bce3dc32a23a9055d2c5b74)",
+ "p3-dft 0.8.0 (git+https://github.com/ProjectZKM/Plonky3?branch=feat/binary-whir-narrow-gpu-grind)",
+ "p3-field 0.8.0 (git+https://github.com/ProjectZKM/Plonky3?branch=feat/binary-whir-narrow-gpu-grind)",
  "p3-fri",
- "p3-koala-bear 0.8.0 (git+https://github.com/ProjectZKM/Plonky3?rev=bbeebecbe3ca44702bce3dc32a23a9055d2c5b74)",
- "p3-matrix 0.8.0 (git+https://github.com/ProjectZKM/Plonky3?rev=bbeebecbe3ca44702bce3dc32a23a9055d2c5b74)",
- "p3-maybe-rayon 0.8.0 (git+https://github.com/ProjectZKM/Plonky3?rev=bbeebecbe3ca44702bce3dc32a23a9055d2c5b74)",
+ "p3-koala-bear 0.8.0 (git+https://github.com/ProjectZKM/Plonky3?branch=feat/binary-whir-narrow-gpu-grind)",
+ "p3-matrix 0.8.0 (git+https://github.com/ProjectZKM/Plonky3?branch=feat/binary-whir-narrow-gpu-grind)",
+ "p3-maybe-rayon 0.8.0 (git+https://github.com/ProjectZKM/Plonky3?branch=feat/binary-whir-narrow-gpu-grind)",
  "p3-merkle-tree",
- "p3-monty-31 0.8.0 (git+https://github.com/ProjectZKM/Plonky3?rev=bbeebecbe3ca44702bce3dc32a23a9055d2c5b74)",
- "p3-poseidon2 0.8.0 (git+https://github.com/ProjectZKM/Plonky3?rev=bbeebecbe3ca44702bce3dc32a23a9055d2c5b74)",
- "p3-symmetric 0.8.0 (git+https://github.com/ProjectZKM/Plonky3?rev=bbeebecbe3ca44702bce3dc32a23a9055d2c5b74)",
- "p3-util 0.8.0 (git+https://github.com/ProjectZKM/Plonky3?rev=bbeebecbe3ca44702bce3dc32a23a9055d2c5b74)",
+ "p3-monty-31 0.8.0 (git+https://github.com/ProjectZKM/Plonky3?branch=feat/binary-whir-narrow-gpu-grind)",
+ "p3-poseidon2 0.8.0 (git+https://github.com/ProjectZKM/Plonky3?branch=feat/binary-whir-narrow-gpu-grind)",
+ "p3-symmetric 0.8.0 (git+https://github.com/ProjectZKM/Plonky3?branch=feat/binary-whir-narrow-gpu-grind)",
+ "p3-util 0.8.0 (git+https://github.com/ProjectZKM/Plonky3?branch=feat/binary-whir-narrow-gpu-grind)",
  "rand 0.8.6",
  "serde",
  "sha2 0.10.8",
@@ -8421,9 +8421,9 @@ dependencies = [
  "hex",
  "log",
  "num-bigint 0.5.1",
- "p3-field 0.8.0 (git+https://github.com/ProjectZKM/Plonky3?rev=bbeebecbe3ca44702bce3dc32a23a9055d2c5b74)",
- "p3-koala-bear 0.8.0 (git+https://github.com/ProjectZKM/Plonky3?rev=bbeebecbe3ca44702bce3dc32a23a9055d2c5b74)",
- "p3-symmetric 0.8.0 (git+https://github.com/ProjectZKM/Plonky3?rev=bbeebecbe3ca44702bce3dc32a23a9055d2c5b74)",
+ "p3-field 0.8.0 (git+https://github.com/ProjectZKM/Plonky3?branch=feat/binary-whir-narrow-gpu-grind)",
+ "p3-koala-bear 0.8.0 (git+https://github.com/ProjectZKM/Plonky3?branch=feat/binary-whir-narrow-gpu-grind)",
+ "p3-symmetric 0.8.0 (git+https://github.com/ProjectZKM/Plonky3?branch=feat/binary-whir-narrow-gpu-grind)",
  "serde",
  "serde_json",
  "sha2 0.10.8",
@@ -8450,9 +8450,9 @@ dependencies = [
  "itertools 0.13.0",
  "log",
  "num-bigint 0.5.1",
- "p3-field 0.8.0 (git+https://github.com/ProjectZKM/Plonky3?rev=bbeebecbe3ca44702bce3dc32a23a9055d2c5b74)",
+ "p3-field 0.8.0 (git+https://github.com/ProjectZKM/Plonky3?branch=feat/binary-whir-narrow-gpu-grind)",
  "p3-fri",
- "p3-koala-bear 0.8.0 (git+https://github.com/ProjectZKM/Plonky3?rev=bbeebecbe3ca44702bce3dc32a23a9055d2c5b74)",
+ "p3-koala-bear 0.8.0 (git+https://github.com/ProjectZKM/Plonky3?branch=feat/binary-whir-narrow-gpu-grind)",
  "prost 0.12.6",
  "reqwest 0.11.27",
  "serde",
@@ -8490,10 +8490,10 @@ dependencies = [
  "once_cell",
  "p3-bn254",
  "p3-commit",
- "p3-field 0.8.0 (git+https://github.com/ProjectZKM/Plonky3?rev=bbeebecbe3ca44702bce3dc32a23a9055d2c5b74)",
- "p3-koala-bear 0.8.0 (git+https://github.com/ProjectZKM/Plonky3?rev=bbeebecbe3ca44702bce3dc32a23a9055d2c5b74)",
- "p3-symmetric 0.8.0 (git+https://github.com/ProjectZKM/Plonky3?rev=bbeebecbe3ca44702bce3dc32a23a9055d2c5b74)",
- "p3-util 0.8.0 (git+https://github.com/ProjectZKM/Plonky3?rev=bbeebecbe3ca44702bce3dc32a23a9055d2c5b74)",
+ "p3-field 0.8.0 (git+https://github.com/ProjectZKM/Plonky3?branch=feat/binary-whir-narrow-gpu-grind)",
+ "p3-koala-bear 0.8.0 (git+https://github.com/ProjectZKM/Plonky3?branch=feat/binary-whir-narrow-gpu-grind)",
+ "p3-symmetric 0.8.0 (git+https://github.com/ProjectZKM/Plonky3?branch=feat/binary-whir-narrow-gpu-grind)",
+ "p3-util 0.8.0 (git+https://github.com/ProjectZKM/Plonky3?branch=feat/binary-whir-narrow-gpu-grind)",
  "rayon",
  "serde",
  "sha2 0.10.8",
@@ -8519,8 +8519,8 @@ dependencies = [
  "getrandom 0.2.17",
  "lazy_static",
  "libm",
- "p3-field 0.8.0 (git+https://github.com/ProjectZKM/Plonky3?rev=bbeebecbe3ca44702bce3dc32a23a9055d2c5b74)",
- "p3-koala-bear 0.8.0 (git+https://github.com/ProjectZKM/Plonky3?rev=bbeebecbe3ca44702bce3dc32a23a9055d2c5b74)",
+ "p3-field 0.8.0 (git+https://github.com/ProjectZKM/Plonky3?branch=feat/binary-whir-narrow-gpu-grind)",
+ "p3-koala-bear 0.8.0 (git+https://github.com/ProjectZKM/Plonky3?branch=feat/binary-whir-narrow-gpu-grind)",
  "rand 0.8.6",
  "serde",
  "sha2 0.10.8",
