@@ -72,7 +72,10 @@ fn commitment(arity: usize, schedule: &BinarySchedule) -> Result<TracedPcs, Mach
         cap_height,
     ));
     let prover = BooleanWhirProver::new(whir_config, domain, merkle);
-    let pcs = BooleanWhirPcs::new(prover, arity).map_err(MachineConfigError::Commitment)?;
+    let pcs = BooleanWhirPcs::new(prover, arity)
+        .map_err(MachineConfigError::Commitment)?
+        .with_merged_claims(true)
+        .with_joint_pair(true);
     Ok(BooleanWhirTracePcs::from_commitment(pcs))
 }
 
