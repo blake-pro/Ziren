@@ -22,7 +22,7 @@ export RUSTFLAGS="-C target-cpu=native"
 export GOMEMLIMIT=60GiB GOGC=50
 
 UNIT_BASE="zkm-core-executor zkm-cuda zkm-curves zkm-derive zkm-primitives zkm-pcs zkm-zkvm zkm-lib"
-UNIT_PROVER="zkm-prover zkm-recursion-circuit zkm-recursion-compiler zkm-recursion-core zkm-recursion-gnark-ffi"
+UNIT_PROVER="zkm-prover zkm-recursion-circuit zkm-recursion-compiler zkm-recursion-core zkm-recursion-gnark-ffi zkm-binary-stark zkm-binary-recursion"
 
 failed=()
 run() {
