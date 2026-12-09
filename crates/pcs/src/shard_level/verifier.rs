@@ -291,7 +291,7 @@ impl JaggedShardVerifier {
         }
 
         for (i, chip) in chips.iter().enumerate() {
-            if chip.instance() == 0 || p3_air::BaseAir::<Val<SC>>::preprocessed_width(chip) == 0 {
+            if chip.instance() == 0 || p3_air::BaseAir::<Val<SC>>::preprocessed_width(*chip) == 0 {
                 continue;
             }
             let base = chip.base_name();
@@ -740,6 +740,7 @@ where
     use crate::{InnerChallenge, InnerVal};
     use core::any::{Any, TypeId};
 
+    let pin_classes = crate::jagged::RecursionPins::classes_for::<SC>();
     if TypeId::of::<Val<SC>>() != TypeId::of::<InnerVal>()
         || TypeId::of::<Challenge<SC>>() != TypeId::of::<InnerChallenge>()
     {
@@ -931,15 +932,13 @@ where
         let pins = match claimed_prep_pad_columns {
             Some(_) if expected_preceding == 1 => {
                 let claimed = bundle.packing.padding_heights.first().map_or(0, |p| p.len());
-                let Some(class) = crate::jagged::RECURSION_PIN_CLASSES
-                    .iter()
-                    .position(|c| c.prep.pad_columns == claimed)
+                let Some(class) = pin_classes.iter().position(|c| c.prep.pad_columns == claimed)
                 else {
                     return Err(JaggedShardVerifyError::JaggedPcs(format!(
                         "outer preprocessed round: {claimed} padding columns name no pin class",
                     )));
                 };
-                Some(crate::jagged::RecursionPins::class(class))
+                Some(pin_classes[class])
             }
             _ => None,
         };
@@ -1109,15 +1108,13 @@ where
         let prep_natural = SC::WHIR_PROFILE.block_rounding().dense_len(prep_total, log_stack);
         match claimed_prep_pad_columns {
             Some(claimed) => {
-                let Some(class) = crate::jagged::RECURSION_PIN_CLASSES
-                    .iter()
-                    .position(|c| c.prep.pad_columns == claimed)
+                let Some(class) = pin_classes.iter().position(|c| c.prep.pad_columns == claimed)
                 else {
                     return Err(JaggedShardVerifyError::JaggedPcs(format!(
                         "preprocessed round: {claimed} padding columns name no pin class",
                     )));
                 };
-                let pin = crate::jagged::RecursionPins::class(class).prep;
+                let pin = pin_classes[class].prep;
                 if prep_natural > pin.area {
                     return Err(JaggedShardVerifyError::JaggedPcs(format!(
                         "preprocessed round: {prep_natural} committed cells exceed the claimed \
@@ -1323,7 +1320,7 @@ where
             )));
         }
         if let Some(class) = pin_class {
-            let pins = crate::jagged::RecursionPins::class(class);
+            let pins = pin_classes[class];
             let main_pads = chip_infos.len() - n_global_end - n_main_infos;
             if main_pads != pins.main.pad_columns {
                 return Err(JaggedShardVerifyError::JaggedPcs(format!(
@@ -1337,8 +1334,9 @@ where
                 .sum();
             let main_natural = crate::jagged::committed_dense_len(main_total, log_stack);
             let prep_natural = crate::jagged::committed_dense_len(prep_total_all, log_stack);
-            let Some(floor) =
-                crate::jagged::RecursionPins::class_for_committed(main_natural, prep_natural)
+            let Some(floor) = pin_classes
+                .iter()
+                .position(|p| main_natural <= p.main.area && prep_natural <= p.prep.area)
             else {
                 return Err(JaggedShardVerifyError::JaggedPcs("the rows fit no pin class".into()));
             };
@@ -1355,7 +1353,7 @@ where
         let main_pin = if global_proof {
             crate::jagged::global_round_pin(main_total, log_stack, cube)
         } else {
-            pin_class.map(|class| crate::jagged::RecursionPins::class(class).main)
+            pin_class.map(|class| pin_classes[class].main)
         };
         let claimed: Vec<usize> = chip_infos[main_end..].iter().map(|i| i.row_count).collect();
         if expected_round_padding(
