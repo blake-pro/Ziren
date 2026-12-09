@@ -636,9 +636,8 @@ mod tests {
         let msg = format!("{e}");
         assert!(msg.contains("prove_core") && msg.contains("version mismatch"), "got: {msg}");
 
-        let Err(e) =
-            bincode::deserialize::<zkm_prover::word_tree::WordCompressedProof>(&garbage)
-                .map_err(|e| rec_codec("compress_word", "decode the response", e))
+        let Err(e) = bincode::deserialize::<zkm_prover::word_tree::WordCompressedProof>(&garbage)
+            .map_err(|e| rec_codec("compress_word", "decode the response", e))
         else {
             panic!("garbage must not decode")
         };

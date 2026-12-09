@@ -22,7 +22,7 @@ use p3_blake3::Blake3;
 use p3_challenger::{CanObserve, CanSample, CanSampleBits, FieldChallenger, GrindingChallenger};
 use p3_commit::ExtensionMmcs;
 use p3_dft::Radix2DitParallel;
-use p3_field::extension::BinomialExtensionField;
+use p3_field::extension::QuinticTrinomialExtensionField;
 use p3_field::{BasedVectorSpace, PrimeCharacteristicRing, PrimeField32, PrimeField64};
 use p3_fri::{FriParameters, TwoAdicFriPcs};
 use p3_koala_bear::KoalaBear;
@@ -43,7 +43,7 @@ pub const BLAKE3_DIGEST_BYTES: usize = 32;
 pub const BLAKE3_DIGEST_FELTS: usize = 8;
 
 pub type Val = KoalaBear;
-pub type Challenge = BinomialExtensionField<Val, 4>;
+pub type Challenge = QuinticTrinomialExtensionField<Val>;
 pub type Blake3Digest = [u8; BLAKE3_DIGEST_BYTES];
 pub type Blake3Hash = CanonicalBlake3;
 pub type Blake3Compress = CompressionFunctionFromHasher<Blake3, 2, BLAKE3_DIGEST_BYTES>;
@@ -188,7 +188,7 @@ impl Blake3Challenger {
     #[must_use]
     pub fn word_snapshot(&self) -> Blake3WordSnapshot {
         let words = |bytes: &[u8]| -> Vec<u32> {
-            bytes.chunks_exact(4).map(|b| u32::from_le_bytes([b[0], b[1], b[2], b[3]])).collect()
+            bytes.as_chunks::<4>().0.iter().copied().map(u32::from_le_bytes).collect()
         };
         debug_assert_eq!(self.buffer.len() % 4, 0, "the transcript absorbs whole words");
         Blake3WordSnapshot {

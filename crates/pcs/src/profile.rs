@@ -164,6 +164,10 @@ pub fn transcript_profile_digest() -> [JaggedVal; 8] {
     );
     absorb_whir_config(
         &mut felts,
+        &crate::whir::jagged::blake3_whir_config(DEFAULT_LOG_STACKING_HEIGHT as usize),
+    );
+    absorb_whir_config(
+        &mut felts,
         &crate::whir::jagged::compress_whir_config(DEFAULT_LOG_STACKING_HEIGHT as usize),
     );
     felts.push(JaggedVal::from_usize(crate::jagged::RecursionPins::ROOT_CLASS));
@@ -330,7 +334,7 @@ mod tests {
     fn profile_digest_is_pinned() {
         assert_eq!(
             transcript_profile_digest_hex(),
-            "6d8c47961d9a29bf2353a46b137cf7c05d3430815bc8c4fd40eadc4b618ff1ed",
+            "0f81394a3bed3ee2063758024ff8ae57339946e62d3b2f3a503818f22bf33076",
             "the transcript profile changed -- see this test's documentation",
         );
     }

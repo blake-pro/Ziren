@@ -671,11 +671,11 @@ mod tests {
                 pc_start: KoalaBear::ZERO,
                 chip_information: vec![],
                 chip_ordering: Default::default(),
-                initial_global_cumulative_sum: zkm_pcs::septic_digest::SepticDigest::zero(),
             },
             proof: ShardProof {
                 public_values: vec![],
                 jagged_shard_proof: Box::new(JaggedShardProof::empty([KoalaBear::ZERO; 8], 0)),
+                global_chain_lane: 0,
             },
         };
         let mut stdin = ZKMStdin::new();

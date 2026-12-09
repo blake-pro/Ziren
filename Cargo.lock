@@ -6427,7 +6427,7 @@ dependencies = [
 
 [[package]]
 name = "zkm-binary-recursion"
-version = "2.0.0"
+version = "2.1.0"
 dependencies = [
  "blake3",
  "num-bigint 0.5.1",
@@ -6466,7 +6466,7 @@ dependencies = [
 
 [[package]]
 name = "zkm-binary-stark"
-version = "2.0.0"
+version = "2.1.0"
 dependencies = [
  "p3-air",
  "p3-binary-field",
@@ -6975,7 +6975,7 @@ dependencies = [
 
 [[package]]
 name = "zkm-recursion-r1cs"
-version = "2.0.0"
+version = "2.1.0"
 dependencies = [
  "blake3",
  "p3-binary-pcs",
