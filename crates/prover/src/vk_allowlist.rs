@@ -1,7 +1,7 @@
 //! The allowed recursion vk set: Merkle proofs of membership and the
 //! `ZIREN_VK_COLLECT` digest sink.
 
-use crate::poseidon2::*;
+use crate::*;
 
 /// Digest sink for `ZIREN_VK_COLLECT=<path>`.
 ///
@@ -12,7 +12,7 @@ use crate::poseidon2::*;
 /// `crates/prover/vk_map.bin` with the `merge_vk_maps` bin.
 ///
 /// Normalize keys depend on the chip set and the geometry of every committed
-/// round, including padding columns. `tests::normalize_vk_round_geometry_probe`
+/// round, including padding columns. `tests::shapes_vk::normalize_vk_round_geometry_probe`
 /// compares those quantities under the current machine layout.
 ///
 /// Collection should therefore be a DIAGNOSTIC, not a dependency: a key that

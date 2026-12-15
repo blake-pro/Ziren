@@ -1,5 +1,5 @@
 #![allow(unused_variables)]
-use zkm_core_executor::ZKMContext;
+use zkm_core_executor::{ZKMContext, ZKMReduceProof};
 use zkm_core_machine::io::ZKMStdin;
 
 use crate::{
@@ -8,7 +8,7 @@ use crate::{
 };
 use anyhow::Result;
 use p3_field::PrimeField;
-use zkm_prover::{
+use zkm_prover::binary::{
     components::DefaultProverComponents,
     verify::{verify_groth16_bn254_public_inputs, verify_plonk_bn254_public_inputs},
     DvSnarkBn254Proof, Groth16Bn254Proof, HashableKey, PlonkBn254Proof, ZKMProver,
@@ -52,6 +52,20 @@ impl Prover<DefaultProverComponents> for MockProver {
         _opts: zkm_pcs::ZKMProverOpts,
     ) -> Result<ShrinkProof> {
         Ok(strategy.mock())
+    }
+
+    fn prove_shrink_impl<'a>(
+        &'a self,
+        pk: &ZKMProvingKey,
+        stdin: ZKMStdin,
+        opts: ProofOpts,
+        context: ZKMContext<'a>,
+        mode: &ErasedShrinkMode,
+    ) -> Result<ZKMProofWithPublicValues> {
+        let (mut bundle, _) =
+            self.prove_impl(pk, stdin, opts, context, ZKMProofKind::Core, None)?;
+        bundle.proof = ZKMProof::Shrink(mode.mock());
+        Ok(bundle)
     }
 
     /// Executes the program and returns a placeholder proof. The proofs the
@@ -166,23 +180,47 @@ impl Default for MockProver {
 }
 
 #[cfg(test)]
+pub(crate) fn mock_compressed() -> ZKMReduceProof<zkm_prover::CompressedSC> {
+    use hashbrown::HashMap;
+    use p3_field::PrimeCharacteristicRing;
+    use p3_koala_bear::KoalaBear;
+    use zkm_pcs::{shard_level::shard_proof::JaggedShardProof, ShardProof, StarkVerifyingKey};
+
+    let shard_proof = ShardProof {
+        public_values: vec![],
+        jagged_shard_proof: Box::new(JaggedShardProof::empty([KoalaBear::ZERO; 8], 0)),
+        global_chain_lane: 0,
+    };
+
+    let reduce_vk = StarkVerifyingKey {
+        commit: vec![[KoalaBear::ZERO; 8]].into(),
+        pc_start: KoalaBear::ZERO,
+        chip_information: vec![],
+        chip_ordering: HashMap::new(),
+    };
+
+    ZKMReduceProof { vk: reduce_vk, proof: shard_proof }
+}
+
+#[cfg(test)]
 mod tests {
-    use crate::{HashableKey, ProverClient, ZKMProof, ZKMStdin};
+    use crate::{HashableKey, ProverClient, ZKMStdin};
 
     #[test]
     fn mock_proof_of_a_guest_that_verifies_a_mock_proof() {
         let client = ProverClient::mock();
-        let (inner_pk, inner_vk) = client.setup(test_artifacts::FIBONACCI_ELF);
+        let (inner_pk, _) = client.setup(test_artifacts::FIBONACCI_ELF);
+        let prover: zkm_prover::ZKMProver = zkm_prover::ZKMProver::uninitialized();
+        let (_, _, _, inner_vk) = prover.setup(test_artifacts::FIBONACCI_ELF);
         let mut inner_stdin = ZKMStdin::new();
         inner_stdin.write(&10u32);
-        let inner = client.prove(&inner_pk, inner_stdin).compressed().run().unwrap();
+        let inner = client.prove(&inner_pk, inner_stdin).run().unwrap();
 
         let (outer_pk, _) = client.setup(test_artifacts::VERIFY_PROOF_ELF);
         let mut stdin = ZKMStdin::new();
         stdin.write(&inner_vk.hash_u32());
         stdin.write(&vec![inner.public_values.to_vec()]);
-        let ZKMProof::Compressed(proof) = inner.proof else { panic!("not a compressed proof") };
-        stdin.write_proof(*proof, inner_vk.vk);
+        stdin.write_proof(super::mock_compressed(), inner_vk.vk);
 
         client.prove(&outer_pk, stdin).run().unwrap();
     }

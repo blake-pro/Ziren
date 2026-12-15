@@ -19,15 +19,15 @@ use twirp::{
     async_trait,
     reqwest::{self},
     url::Url,
-    Client, ClientError, Middleware, Next,
+    Client, ClientError, Middleware, Next, TwirpErrorCode,
 };
 use zkm_core_machine::{io::ZKMStdin, reduce::ZKMReduceProof, utils::ZKMCoreProverError};
 use zkm_prover::{
-    OuterSC, ShrinkSC, ZKMCoreProof, ZKMProvingKey, ZKMRecursionProverError, ZKMVerifyingKey,
+    binary, CompressedSC, HashableKey, NativeShrink, OuterSC, ShrinkSC, ShrinkStrategy,
+    ZKMCoreProof, ZKMProvingKey, ZKMRecursionProverError, ZKMVerifyingKey,
 };
 
 use crate::api::{ProverServiceClient, ReadyRequest};
-use zkm_prover::poseidon2::{self, CompressedSC, NativeShrink, ShrinkStrategy};
 
 pub mod api {
     include!(concat!(env!("OUT_DIR"), "/api.rs"));
@@ -54,6 +54,9 @@ pub struct ZKMCudaProver {
     /// have the next request in flight while the current one is still being
     /// proved.  The server times only its own work and reports it here.
     server_prove_ms: AtomicU64,
+    /// The server said it holds the proving key of the last core request and
+    /// takes [`KeyedProveCoreRequestPayload`] requests.
+    server_keyed: AtomicBool,
 }
 
 pub struct CudaProverContainer {
@@ -95,11 +98,11 @@ pub struct ProveCoreRequestPayload {
 /// The proving key is sent in the payload with the request to allow the GPU server to generate
 /// proofs without re-generating the proving key.
 #[derive(Serialize, Deserialize)]
-pub struct StatelessProveCoreRequestPayload {
+pub struct StatelessProveCoreRequestPayload<P = ZKMProvingKey> {
     /// The input stream.
     pub stdin: ZKMStdin,
     /// The proving key.
-    pub pk: ZKMProvingKey,
+    pub pk: P,
     /// The caller will send the core proof straight back in a `compress`
     /// request.  The server keeps the shard proofs (and the stdin) for that
     /// request and answers this one with an EMPTY proof body -- public values
@@ -109,20 +112,35 @@ pub struct StatelessProveCoreRequestPayload {
     pub retain_for_compress: bool,
 }
 
-/// The payload for the [zkm_prover::poseidon2::ZKMProver::compress] method.
+/// A core request for a proving key the server already holds: it carries the
+/// input stream, and the request names the key by [`proving_key_id`].
+#[derive(Serialize, Deserialize)]
+pub struct KeyedProveCoreRequestPayload {
+    /// The input stream.
+    pub stdin: ZKMStdin,
+    /// As [`StatelessProveCoreRequestPayload::retain_for_compress`].
+    pub retain_for_compress: bool,
+}
+
+/// The id a GPU server keeps a proving key under: its verifying key's digest.
+pub fn proving_key_id(vk: &ZKMVerifyingKey) -> Vec<u8> {
+    vk.hash_bytes().to_vec()
+}
+
+/// The payload for the [zkm_prover::ZKMProver::compress] method.
 ///
 /// This object is used to serialize and deserialize the payloads for the GPU server.
 #[derive(Serialize, Deserialize)]
 pub struct CompressRequestPayload {
     /// The verifying key.
-    pub vk: poseidon2::ZKMVerifyingKey,
+    pub vk: ZKMVerifyingKey,
     /// The core proof.
-    pub proof: poseidon2::ZKMCoreProof,
+    pub proof: ZKMCoreProof,
     /// The deferred proofs.
     pub deferred_proofs: Vec<ZKMReduceProof<CompressedSC>>,
 }
 
-/// The payload for the [zkm_prover::poseidon2::ZKMProver::shrink] method.
+/// The payload for the [zkm_prover::ZKMProver::shrink] method.
 ///
 /// This object is used to serialize and deserialize the payloads for the GPU server.
 #[derive(Serialize, Deserialize)]
@@ -130,7 +148,7 @@ pub struct ShrinkRequestPayload {
     pub reduced_proof: ZKMReduceProof<CompressedSC>,
 }
 
-/// The payload for a compact shrink: [zkm_prover::poseidon2::ZKMProver::shrink_with] with
+/// The payload for a compact shrink: [zkm_prover::ZKMProver::shrink_with] with
 /// `CompactShrink<S>`, where `suite` is the `HashSuite::ID` of `S` (for example
 /// `keccak256-v1`). The server proves it only with recursion-key admission on
 /// (`VERIFY_VK`, the default); a payload that does not decode or names an
@@ -143,15 +161,15 @@ pub struct CompactShrinkRequestPayload {
     pub suite: String,
 }
 
-/// The payload for the [zkm_prover::ZKMProver::compress_word] method.
+/// The payload for the [zkm_prover::binary::ZKMProver::compress_word] method.
 ///
 /// This object is used to serialize and deserialize the payloads for the GPU server.
 #[derive(Serialize, Deserialize)]
 pub struct CompressWordRequestPayload {
     /// The verifying key.
-    pub vk: ZKMVerifyingKey,
+    pub vk: binary::ZKMVerifyingKey,
     /// The core proof, every shard proof included.
-    pub proof: ZKMCoreProof,
+    pub proof: binary::ZKMCoreProof,
 }
 
 /// The payload for the [zkm_prover::ZKMProver::wrap_bn254] method.
@@ -251,6 +269,7 @@ impl ZKMCudaProver {
                     client,
                     managed_container: None,
                     server_prove_ms: AtomicU64::new(0),
+                    server_keyed: AtomicBool::new(false),
                 }
             }
             ZKMGpuServer::Local { visible_device_index, port } => {
@@ -390,6 +409,7 @@ impl ZKMCudaProver {
             client,
             managed_container: Some(CudaProverContainer { name: container_name, cleaned_up }),
             server_prove_ms: AtomicU64::new(0),
+            server_keyed: AtomicBool::new(false),
         })
     }
 
@@ -415,11 +435,11 @@ impl ZKMCudaProver {
         self.setup_as(elf)
     }
 
-    /// Decode the key pair from a Poseidon2 server for native or zk compression.
-    pub fn setup_poseidon2(
+    /// Decode the Blake3 keys for a binary or word proof.
+    pub fn setup_binary(
         &self,
         elf: &[u8],
-    ) -> Result<(poseidon2::ZKMProvingKey, poseidon2::ZKMVerifyingKey), Box<dyn StdError>> {
+    ) -> Result<(binary::ZKMProvingKey, binary::ZKMVerifyingKey), Box<dyn StdError>> {
         self.setup_as(elf)
     }
 
@@ -451,11 +471,11 @@ impl ZKMCudaProver {
         self.prove_core_as(stdin)
     }
 
-    /// Prove the current program using a Poseidon2 server.
-    pub fn prove_core_poseidon2(
+    /// Prove the current program on a Blake3 server.
+    pub fn prove_core_binary(
         &self,
         stdin: &ZKMStdin,
-    ) -> Result<poseidon2::ZKMCoreProof, ZKMCoreProverError> {
+    ) -> Result<binary::ZKMCoreProof, ZKMCoreProverError> {
         self.prove_core_as(stdin)
     }
 
@@ -467,7 +487,7 @@ impl ZKMCudaProver {
         let payload = ProveCoreRequestPayload { stdin: stdin.clone() };
         let data = bincode::serialize(&payload)
             .map_err(|e| core_codec("prove_core", "encode the request", e))?;
-        let request = crate::api::ProveCoreRequest { data };
+        let request = crate::api::ProveCoreRequest { data, key: Vec::new() };
         let response = block_on(async { self.client.prove_core(request).await })
             .map_err(|e| core_transport("prove_core", e))?;
         self.record_server_prove_ms(response.prove_ms);
@@ -492,36 +512,77 @@ impl ZKMCudaProver {
     /// proofs and the returned [`ZKMCoreProof`] carries an empty proof body
     /// (public values and cycles are real).  Hand that value to the compress
     /// unchanged; the server substitutes what it kept.
+    ///
+    /// Once the server says it holds the proving key, later requests name the
+    /// key instead of carrying it; a server that no longer holds it (it was
+    /// restarted) gets the key again.
     pub fn prove_core_stateless_retaining(
         &self,
         pk: &ZKMProvingKey,
         stdin: &ZKMStdin,
         retain_for_compress: bool,
     ) -> Result<ZKMCoreProof, ZKMCoreProverError> {
-        let payload = StatelessProveCoreRequestPayload {
-            pk: pk.clone(),
-            stdin: stdin.clone(),
-            retain_for_compress,
-        };
-        let data = bincode::serialize(&payload)
-            .map_err(|e| core_codec("prove_core_stateless", "encode the request", e))?;
-        let request = crate::api::ProveCoreRequest { data };
-        let response = block_on(async { self.client.prove_core_stateless(request).await })
-            .map_err(|e| core_transport("prove_core_stateless", e))?;
-        self.record_server_prove_ms(response.prove_ms);
-        let proof: ZKMCoreProof = bincode::deserialize(&response.result)
-            .map_err(|e| core_codec("prove_core_stateless", "decode the response", e))?;
-        Ok(proof)
+        if self.server_keyed.load(Ordering::Relaxed) {
+            let payload =
+                KeyedProveCoreRequestPayload { stdin: stdin.clone(), retain_for_compress };
+            let data = bincode::serialize(&payload)
+                .map_err(|e| core_codec("prove_core_stateless", "encode the request", e))?;
+            let request = crate::api::ProveCoreRequest { data, key: proving_key_id(&pk.vk) };
+            match block_on(async { self.client.prove_core_stateless(request).await }) {
+                Ok(response) => return self.core_proof(response),
+                Err(ClientError::TwirpError(e)) if e.code == TwirpErrorCode::NotFound => {
+                    tracing::info!("the GPU server does not hold the proving key: sending it");
+                }
+                Err(e) => return Err(core_transport("prove_core_stateless", e)),
+            }
+        }
+        self.prove_stateless_as(pk, stdin, retain_for_compress)
     }
 
-    /// Executes the [zkm_prover::ZKMProver::compress_word] method inside the container: the
+    /// Request a Blake3 core proof without retaining server state.
+    pub fn prove_core_stateless_binary(
+        &self,
+        pk: &binary::ZKMProvingKey,
+        stdin: &ZKMStdin,
+    ) -> Result<binary::ZKMCoreProof, ZKMCoreProverError> {
+        self.prove_stateless_as(pk, stdin, false)
+    }
+
+    /// The request and reply use matching proving-key and proof types.
+    fn prove_stateless_as<P: Serialize, T: serde::de::DeserializeOwned>(
+        &self,
+        pk: &P,
+        stdin: &ZKMStdin,
+        retain_for_compress: bool,
+    ) -> Result<T, ZKMCoreProverError> {
+        let payload =
+            StatelessProveCoreRequestPayload { pk, stdin: stdin.clone(), retain_for_compress };
+        let data = bincode::serialize(&payload)
+            .map_err(|e| core_codec("prove_core_stateless", "encode the request", e))?;
+        let request = crate::api::ProveCoreRequest { data, key: Vec::new() };
+        let response = block_on(async { self.client.prove_core_stateless(request).await })
+            .map_err(|e| core_transport("prove_core_stateless", e))?;
+        self.server_keyed.store(response.keyed, Ordering::Relaxed);
+        self.core_proof(response)
+    }
+
+    fn core_proof<T: serde::de::DeserializeOwned>(
+        &self,
+        response: crate::api::ProveCoreResponse,
+    ) -> Result<T, ZKMCoreProverError> {
+        self.record_server_prove_ms(response.prove_ms);
+        bincode::deserialize(&response.result)
+            .map_err(|e| core_codec("prove_core_stateless", "decode the response", e))
+    }
+
+    /// Executes the [zkm_prover::binary::ZKMProver::compress_word] method inside the container: the
     /// leaves and nodes over `GF(2^128)` proved on the device, the root under the root schedule.
     /// The server keeps the leaves' keys and checks every claim against them before answering.
     pub fn compress_word(
         &self,
-        vk: &ZKMVerifyingKey,
-        proof: ZKMCoreProof,
-    ) -> Result<zkm_prover::word_tree::WordCompressedProof, ZKMRecursionProverError> {
+        vk: &binary::ZKMVerifyingKey,
+        proof: binary::ZKMCoreProof,
+    ) -> Result<zkm_prover::binary::word_tree::WordCompressedProof, ZKMRecursionProverError> {
         let payload = CompressWordRequestPayload { vk: vk.clone(), proof };
         let data = bincode::serialize(&payload)
             .map_err(|e| rec_codec("compress_word", "encode the request", e))?;
@@ -533,13 +594,13 @@ impl ZKMCudaProver {
             .map_err(|e| rec_codec("compress_word", "decode the response", e))
     }
 
-    /// Executes the [zkm_prover::poseidon2::ZKMProver::compress] method inside the container.
+    /// Executes the [zkm_prover::ZKMProver::compress] method inside the container.
     ///
     /// You will need at least 24GB of VRAM to run this method.
     pub fn compress(
         &self,
-        vk: &poseidon2::ZKMVerifyingKey,
-        proof: poseidon2::ZKMCoreProof,
+        vk: &ZKMVerifyingKey,
+        proof: ZKMCoreProof,
         deferred_proofs: Vec<ZKMReduceProof<CompressedSC>>,
     ) -> Result<ZKMReduceProof<CompressedSC>, ZKMRecursionProverError> {
         let payload = CompressRequestPayload { vk: vk.clone(), proof, deferred_proofs };
@@ -554,7 +615,7 @@ impl ZKMCudaProver {
         Ok(proof)
     }
 
-    /// Executes [zkm_prover::poseidon2::ZKMProver::shrink_with] inside the container. The
+    /// Executes [zkm_prover::ZKMProver::shrink_with] inside the container. The
     /// strategy picks the server call: [NativeShrink] the native shrink, and
     /// `CompactShrink<S>` a compact byte-hash shrink,
     /// whose output is terminal and not accepted by [Self::wrap_bn254]. A compact
@@ -567,28 +628,28 @@ impl ZKMCudaProver {
         T::shrink_on_server(self, reduced_proof)
     }
 
-    /// Executes the [zkm_prover::poseidon2::ZKMProver::shrink] method inside the container:
+    /// Executes the [zkm_prover::ZKMProver::shrink] method inside the container:
     /// [Self::shrink_with] with [NativeShrink].
     ///
     /// You will need at least 24GB of VRAM to run this method.
     pub fn shrink(
         &self,
         reduced_proof: ZKMReduceProof<CompressedSC>,
-    ) -> Result<ZKMReduceProof<poseidon2::ShrinkSC>, ZKMRecursionProverError> {
+    ) -> Result<ZKMReduceProof<ShrinkSC>, ZKMRecursionProverError> {
         self.shrink_with::<NativeShrink>(reduced_proof)
     }
 
     fn native_shrink(
         &self,
         reduced_proof: ZKMReduceProof<CompressedSC>,
-    ) -> Result<ZKMReduceProof<poseidon2::ShrinkSC>, ZKMRecursionProverError> {
+    ) -> Result<ZKMReduceProof<ShrinkSC>, ZKMRecursionProverError> {
         let payload = ShrinkRequestPayload { reduced_proof };
         let data = bincode::serialize(&payload)
             .map_err(|e| rec_codec("shrink", "encode the request", e))?;
         let request = crate::api::ShrinkRequest { data };
         let response = block_on(async { self.client.shrink(request).await })
             .map_err(|e| rec_transport("shrink", e))?;
-        let proof: ZKMReduceProof<poseidon2::ShrinkSC> = bincode::deserialize(&response.result)
+        let proof: ZKMReduceProof<ShrinkSC> = bincode::deserialize(&response.result)
             .map_err(|e| rec_codec("shrink", "decode the response", e))?;
         Ok(proof)
     }
@@ -614,8 +675,8 @@ impl ZKMCudaProver {
 
 mod sealed {
     pub trait Sealed {}
-    impl Sealed for zkm_prover::poseidon2::NativeShrink {}
-    impl<S: zkm_prover::poseidon2::HashSuite> Sealed for zkm_prover::poseidon2::CompactShrink<S> {}
+    impl Sealed for zkm_prover::NativeShrink {}
+    impl<S: zkm_prover::HashSuite> Sealed for zkm_prover::CompactShrink<S> {}
 }
 
 /// A shrink strategy the GPU server proves: which server call carries it.
@@ -632,14 +693,12 @@ impl CudaShrinkStrategy for NativeShrink {
     fn shrink_on_server(
         prover: &ZKMCudaProver,
         reduced_proof: ZKMReduceProof<CompressedSC>,
-    ) -> Result<ZKMReduceProof<poseidon2::ShrinkSC>, ZKMRecursionProverError> {
+    ) -> Result<ZKMReduceProof<ShrinkSC>, ZKMRecursionProverError> {
         prover.native_shrink(reduced_proof)
     }
 }
 
-impl<S: zkm_prover::poseidon2::HashSuite> CudaShrinkStrategy
-    for zkm_prover::poseidon2::CompactShrink<S>
-{
+impl<S: zkm_prover::HashSuite> CudaShrinkStrategy for zkm_prover::CompactShrink<S> {
     fn shrink_on_server(
         prover: &ZKMCudaProver,
         reduced_proof: ZKMReduceProof<CompressedSC>,
@@ -650,6 +709,7 @@ impl<S: zkm_prover::poseidon2::HashSuite> CudaShrinkStrategy
         let request = crate::api::CompactShrinkRequest { data };
         let response = block_on(async { prover.client.compact_shrink(request).await })
             .map_err(|e| rec_transport("compact_shrink", e))?;
+        prover.record_server_prove_ms(response.prove_ms);
         bincode::deserialize(&response.result)
             .map_err(|e| rec_codec("compact_shrink", "decode the response", e))
     }
@@ -723,7 +783,12 @@ impl ZKMCudaProver {
             reqwest::Client::new(),
             vec![Box::new(LoggingMiddleware) as Box<dyn Middleware>],
         )?;
-        Ok(ZKMCudaProver { client, managed_container: None, server_prove_ms: AtomicU64::new(0) })
+        Ok(ZKMCudaProver {
+            client,
+            managed_container: None,
+            server_prove_ms: AtomicU64::new(0),
+            server_keyed: AtomicBool::new(false),
+        })
     }
 }
 
@@ -752,6 +817,28 @@ mod tests {
         };
         assert!(matches!(err, ZKMCoreProverError::IoError(_)), "got: {err}");
         assert!(format!("{err}").contains("prove_core"), "the operation is named: {err}");
+    }
+
+    /// A client without TLS refuses the scheme before it opens a connection; the listener
+    /// then gets the byte of the connection made after the call.
+    #[test]
+    fn an_https_endpoint_is_connected_to() {
+        let listener = std::net::TcpListener::bind("127.0.0.1:0").unwrap();
+        let address = listener.local_addr().unwrap();
+        let endpoint = format!("https://{address}/twirp/");
+        let connected = std::thread::spawn(move || {
+            let (mut stream, _) = listener.accept().unwrap();
+            let mut first = [0u8; 1];
+            std::io::Read::read_exact(&mut stream, &mut first).unwrap();
+            first[0]
+        });
+
+        let prover = ZKMCudaProver::connect_without_waiting(&endpoint).expect("the client builds");
+        assert!(prover.setup(&[]).is_err(), "the listener speaks no TLS");
+        if let Ok(mut other) = std::net::TcpStream::connect(address) {
+            let _ = std::io::Write::write_all(&mut other, &[0]);
+        }
+        assert_eq!(connected.join().unwrap(), 0x16, "the client opens with a TLS handshake");
     }
 
     /// An unpinned image is refused unless the insecure choice is made
@@ -806,8 +893,9 @@ mod tests {
         let msg = format!("{e}");
         assert!(msg.contains("prove_core") && msg.contains("version mismatch"), "got: {msg}");
 
-        let Err(e) = bincode::deserialize::<zkm_prover::word_tree::WordCompressedProof>(&garbage)
-            .map_err(|e| rec_codec("compress_word", "decode the response", e))
+        let Err(e) =
+            bincode::deserialize::<zkm_prover::binary::word_tree::WordCompressedProof>(&garbage)
+                .map_err(|e| rec_codec("compress_word", "decode the response", e))
         else {
             panic!("garbage must not decode")
         };

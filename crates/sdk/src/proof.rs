@@ -3,10 +3,13 @@ use std::{fmt::Debug, fs::File, path::Path};
 use anyhow::Result;
 use serde::{Deserialize, Serialize};
 use strum_macros::{EnumDiscriminants, EnumTryAs};
+use zkm_core_executor::ZKMReduceProof;
 use zkm_primitives::io::ZKMPublicValues;
 
 use zkm_pcs::{MachineVerificationError, ShardProof};
-use zkm_prover::{CompressedSC, CoreSC, DvSnarkBn254Proof, Groth16Bn254Proof, PlonkBn254Proof};
+use zkm_prover::binary::{
+    CompressedSC, CoreSC, DvSnarkBn254Proof, Groth16Bn254Proof, PlonkBn254Proof,
+};
 
 use zkm_prover::ShrinkStrategy;
 
@@ -98,9 +101,9 @@ pub enum ZKMProof {
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub enum CompressedProof {
     /// The root of a tree of binary-AIR proofs, one leaf per shard.
-    Binary(zkm_prover::binary_tree::BinaryCompressedProof),
+    Binary(zkm_prover::binary::binary_tree::BinaryCompressedProof),
     /// The root of a tree of compose nodes over word proofs, one leaf per shard.
-    Word(zkm_prover::word_tree::WordCompressedProof),
+    Word(zkm_prover::binary::word_tree::WordCompressedProof),
 }
 
 impl CompressedProof {

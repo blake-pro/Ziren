@@ -430,7 +430,7 @@ fn compose_program_emits_seqblock_parallel() {
     );
 
     let max_log_row_count = compress_machine.max_log_row_count();
-    let program = build_compose_program::<CompressAir<KoalaBear>>(
+    let program = build_compose_program(
         &compress_machine,
         &witness,
         max_log_row_count,

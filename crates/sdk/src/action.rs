@@ -1,7 +1,7 @@
 use zkm_core_executor::{ExecutionError, ExecutionReport, HookEnv, ZKMContextBuilder};
 use zkm_core_machine::io::ZKMStdin;
 use zkm_primitives::io::ZKMPublicValues;
-use zkm_prover::{components::DefaultProverComponents, ZKMProvingKey};
+use zkm_prover::binary::{components::DefaultProverComponents, ZKMProvingKey};
 
 use anyhow::{Ok, Result};
 use std::time::Duration;
@@ -88,6 +88,7 @@ pub struct Prove<'a> {
     core_opts: ZKMCoreOpts,
     recursion_opts: ZKMCoreOpts,
     timeout: Option<Duration>,
+    shrink: Option<crate::provers::ErasedShrinkMode>,
 }
 
 impl<'a> Prove<'a> {
@@ -109,6 +110,7 @@ impl<'a> Prove<'a> {
             core_opts: ZKMCoreOpts::default(),
             recursion_opts: ZKMCoreOpts::recursion(),
             timeout: None,
+            shrink: None,
         }
     }
 
@@ -123,6 +125,7 @@ impl<'a> Prove<'a> {
             core_opts,
             recursion_opts,
             timeout,
+            shrink,
         } = self;
         let opts = ZKMProverOpts { core_opts, recursion_opts };
         let proof_opts = ProofOpts { zkm_prover_opts: opts, timeout };
@@ -130,11 +133,15 @@ impl<'a> Prove<'a> {
 
         crate::utils::zkm_dump(&pk.elf, &stdin);
 
-        if kind != ZKMProofKind::Core && !stdin.proofs.is_empty() {
+        if shrink.is_none() && kind != ZKMProofKind::Core && !stdin.proofs.is_empty() {
             anyhow::bail!("deferred proofs are not supported by the binary compress");
         }
 
-        Ok(prover.prove_impl(pk, stdin, proof_opts, context, kind, None)?.0)
+        match shrink {
+            // The shrink mode, as the prover proves it.
+            Some(mode) => prover.prove_shrink_impl(pk, stdin, proof_opts, context, &mode),
+            None => Ok(prover.prove_impl(pk, stdin, proof_opts, context, kind, None)?.0),
+        }
     }
 
     /// Set the proof kind to the core mode. This is the default.
@@ -146,6 +153,17 @@ impl<'a> Prove<'a> {
     /// Set the proof kind to the compressed mode.
     pub fn compressed(mut self) -> Self {
         self.kind = ZKMProofKind::Compressed;
+        self
+    }
+
+    /// Use Poseidon2 compression and verify with [`Prover::verify_shrink`].
+    /// Set the proof kind to the shrink mode under the strategy `T`: the
+    /// compressed proof, shrunk by `T` ([`ZKMProof::Shrink`](crate::ZKMProof::Shrink)), as
+    /// `ZKMProver::shrink_with::<T>` does. `T` is
+    /// `CompactShrink<Keccak256Suite>` for the compact proof a contract
+    /// verifies.
+    pub fn shrink_with<T: crate::provers::ShrinkMode>(mut self) -> Self {
+        self.shrink = Some(crate::provers::ErasedShrinkMode::of::<T>());
         self
     }
 

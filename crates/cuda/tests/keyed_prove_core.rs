@@ -125,6 +125,14 @@ impl ProverService for KeyServer {
         unused()
     }
 
+    async fn compress_binary(
+        &self,
+        _: twirp::Context,
+        _: api::CompressRequest,
+    ) -> Result<api::CompressResponse, TwirpErrorResponse> {
+        unused()
+    }
+
     async fn shrink(
         &self,
         _: twirp::Context,

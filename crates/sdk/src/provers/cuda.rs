@@ -1,13 +1,15 @@
 use anyhow::Result;
 use tonic::async_trait;
-use zkm_core_executor::ZKMContext;
+use zkm_core_executor::{ZKMContext, ZKMReduceProof};
 use zkm_core_machine::io::ZKMStdin;
 use zkm_cuda::{ZKMCudaProver, ZKMGpuServer};
-use zkm_pcs::MachineProver;
-use zkm_prover::{components::DefaultProverComponents, ZKMProver};
+use zkm_pcs::{MachineProver, ZKMProverOpts};
+use zkm_prover::binary::{components::DefaultProverComponents, ZKMProver};
+use zkm_prover::CompressedSC;
 
 use crate::{
-    provers::ProofOpts, Prover, ZKMProof, ZKMProofKind, ZKMProofWithPublicValues, ZKMProvingKey,
+    provers::{ErasedShrinkMode, ProofOpts},
+    Prover, ShrinkProof, ZKMProof, ZKMProofKind, ZKMProofWithPublicValues, ZKMProvingKey,
     ZKMVerifyingKey,
 };
 
@@ -37,11 +39,15 @@ impl CudaProver {
         stdin: &ZKMStdin,
         kind: ZKMProofKind,
     ) -> Result<(ZKMProofWithPublicValues, u64)> {
+        anyhow::ensure!(
+            kind != ZKMProofKind::Shrink,
+            "the shrink mode names its strategy: `.shrink_with::<T>()`"
+        );
         if !matches!(kind, ZKMProofKind::Core | ZKMProofKind::Compressed) {
             anyhow::bail!(super::wrap_unsupported(kind));
         }
 
-        let proof = self.cuda_prover.prove_core_stateless_retaining(pk, stdin, false)?;
+        let proof = self.cuda_prover.prove_core_stateless_binary(pk, stdin)?;
         let cycles = proof.cycles;
         if kind == ZKMProofKind::Core {
             let proof_with_pv = ZKMProofWithPublicValues {
@@ -109,7 +115,7 @@ impl Prover<DefaultProverComponents> for CudaProver {
     /// from the ELF, and the server's reply is refused unless it carries that same key
     /// ([`check_served_keys`]).
     fn setup(&self, elf: &[u8]) -> (ZKMProvingKey, ZKMVerifyingKey) {
-        let (pk, served_vk) = self.cuda_prover.setup(elf).unwrap();
+        let (pk, served_vk) = self.cuda_prover.setup_binary(elf).unwrap();
         let program = self.cpu_prover.get_program(elf).unwrap();
         let (_, vk) = self.cpu_prover.core_prover.setup(&program);
         let vk = ZKMVerifyingKey { vk };
@@ -125,6 +131,39 @@ impl Prover<DefaultProverComponents> for CudaProver {
 
     fn take_prove_ms(&self) -> Option<u64> {
         self.cuda_prover.take_server_prove_ms()
+    }
+
+    /// On the server, which proves the compact shrink under Keccak-256 on
+    /// its device and under the other hashes on its host. It proves under
+    /// its own options, so `_opts` is not used.
+    fn shrink_erased(
+        &self,
+        reduced_proof: ZKMReduceProof<CompressedSC>,
+        strategy: &ErasedShrinkMode,
+        _opts: ZKMProverOpts,
+    ) -> Result<ShrinkProof> {
+        strategy.on_server(&self.cuda_prover, reduced_proof)
+    }
+
+    fn prove_shrink_impl<'a>(
+        &'a self,
+        pk: &ZKMProvingKey,
+        stdin: ZKMStdin,
+        opts: ProofOpts,
+        _context: ZKMContext<'a>,
+        mode: &ErasedShrinkMode,
+    ) -> Result<ZKMProofWithPublicValues> {
+        let (native_pk, _, _, vk) = super::SHRINK_PROVER.setup(&pk.elf);
+        let core = self.cuda_prover.prove_core_stateless_retaining(&native_pk, &stdin, true)?;
+        let public_values = core.public_values.clone();
+        let deferred = stdin.proofs.into_iter().map(|(proof, _)| proof).collect();
+        let reduced = self.cuda_prover.compress(&vk, core, deferred)?;
+        let proof = self.shrink_erased(reduced, mode, opts.zkm_prover_opts)?;
+        Ok(ZKMProofWithPublicValues {
+            proof: ZKMProof::Shrink(proof),
+            public_values,
+            zkm_version: self.version().to_string(),
+        })
     }
 
     fn prove_impl<'a>(
@@ -151,7 +190,7 @@ mod test {
     use super::check_served_keys;
     use crate::{utils, ProverClient};
     use zkm_core_machine::io::ZKMStdin;
-    use zkm_prover::{components::DefaultProverComponents, ZKMProver};
+    use zkm_prover::binary::{components::DefaultProverComponents, ZKMProver};
 
     /// The keys of the ELF that was sent pass. A reply is refused when its verifying key,
     /// the copy inside its proving key or its ELF belongs to another program, and when a

@@ -1,7 +1,7 @@
 use anyhow::Result;
 use zkm_core_executor::ZKMContext;
 use zkm_core_machine::io::ZKMStdin;
-use zkm_prover::{components::DefaultProverComponents, ZKMProver};
+use zkm_prover::binary::{components::DefaultProverComponents, ZKMProver};
 
 use crate::{
     provers::ProofOpts, Prover, ZKMProof, ZKMProofKind, ZKMProofWithPublicValues, ZKMProvingKey,
@@ -51,13 +51,17 @@ impl Prover<DefaultProverComponents> for CpuProver {
         kind: ZKMProofKind,
         _elf_id: Option<String>,
     ) -> Result<(ZKMProofWithPublicValues, u64)> {
+        anyhow::ensure!(
+            kind != ZKMProofKind::Shrink,
+            "the shrink mode names its strategy: `.shrink_with::<T>()`"
+        );
         if !matches!(kind, ZKMProofKind::Core | ZKMProofKind::Compressed) {
             anyhow::bail!(super::wrap_unsupported(kind));
         }
 
         let program = self.prover.get_program(&pk.elf).unwrap();
 
-        let proof: zkm_prover::ZKMProofWithMetadata<zkm_prover::ZKMCoreProofData> =
+        let proof: zkm_prover::binary::ZKMProofWithMetadata<zkm_prover::binary::ZKMCoreProofData> =
             self.prover.prove_core(&pk.pk, program, &stdin, opts.zkm_prover_opts, context)?;
         let cycles = proof.cycles;
         if kind == ZKMProofKind::Core {
@@ -74,7 +78,7 @@ impl Prover<DefaultProverComponents> for CpuProver {
         let compressed = self.prover.compress_binary(
             &pk.vk,
             &proof,
-            &zkm_prover::binary_tree::BinaryKeyStore::from_env(),
+            &zkm_prover::binary::binary_tree::BinaryKeyStore::from_env(),
         )?;
         Ok((
             ZKMProofWithPublicValues {
