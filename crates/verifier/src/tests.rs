@@ -120,7 +120,8 @@ fn test_verify_shrink() {
     use zkm_sdk::HashSuite;
 
     let client = ProverClient::cpu();
-    let (pk, vk) = client.setup(HELLO_WORLD_ELF);
+    let (pk, _) = client.setup(HELLO_WORLD_ELF);
+    let (_, vk) = zkm_sdk::poseidon2::ProverClient::cpu().setup(HELLO_WORLD_ELF);
 
     let proof_with_public_values = client
         .prove(&pk, ZKMStdin::new())

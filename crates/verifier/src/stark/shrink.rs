@@ -13,7 +13,6 @@ use p3_field::{PrimeCharacteristicRing, PrimeField32};
 use p3_koala_bear::KoalaBear;
 use p3_symmetric::CryptographicHasher;
 use serde::{Deserialize, Serialize};
-use zkm_core_executor::ZKMReduceProof;
 use zkm_pcs::jagged_pcs::jagged::JaggedPcsProofGeneric;
 use zkm_pcs::koala_bear_poseidon2::MyHash as InnerHash;
 use zkm_pcs::shard_level::shard_proof::EvaluationProof;
@@ -27,7 +26,7 @@ use zkm_recursion_core::air::{RecursionPublicValues, RECURSIVE_PROOF_NUM_PV_ELTS
 
 use super::error::StarkError;
 use super::verify::{recursion_vk_root, CompressAir};
-use super::{HashableKey, ZKMVerifyingKey};
+use super::{HashableKey, ZKMReduceProof, ZKMVerifyingKey};
 
 /// A proof of the shrink proof mode, as the SDK writes it
 /// (`ZKMProofWithPublicValues::bytes`): the id of the shrink strategy that
